@@ -1,0 +1,120 @@
+<svg width="760" height="1172" viewBox="0 0 760 1172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tibeb KSS mastery loop: fresh, missed and mastered questions, rounds, sets and the mastery meter">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2FF"/><stop offset="1" stop-color="#F8FAFF"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="accd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0284C7"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#4F46E5" fill-opacity=".07"/></pattern>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1E293B" flood-opacity=".10"/></filter>
+<clipPath id="page"><rect width="760" height="1172" rx="26"/></clipPath>
+<marker id="ah-0284C7" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#0284C7"/></marker><marker id="ah-7C3AED" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#7C3AED"/></marker><marker id="ah-C026D3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#C026D3"/></marker><marker id="ah-059669" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#059669"/></marker><marker id="ah-B45309" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#B45309"/></marker><marker id="ah-E11D48" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#E11D48"/></marker><marker id="ah-475569" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#475569"/></marker><marker id="ah-94A3B8" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#94A3B8"/></marker>
+</defs>
+<style>
+.f{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.p{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+<g clip-path="url(#page)">
+<rect width="760" height="1172" fill="url(#bg)"/><rect width="760" height="1172" fill="url(#dots)"/>
+<g filter="url(#blur)">
+<ellipse cx="80" cy="117" rx="220" ry="150" fill="#0284C7" fill-opacity=".20"/>
+<ellipse cx="700" cy="492" rx="230" ry="170" fill="#7C3AED" fill-opacity=".20"/>
+<ellipse cx="120" cy="914" rx="230" ry="150" fill="#C026D3" fill-opacity="0.14"/>
+<ellipse cx="680" cy="1125" rx="220" ry="140" fill="#0284C7" fill-opacity="0.16"/>
+</g>
+<rect x="20" y="24" width="350" height="118" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="38" width="4" height="90" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<text x="42" y="58" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="start">Set 1 · half of the meter</text>
+<text x="42" y="88" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">The teacher-reviewed questions</text>
+<text x="42" y="108" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">plus a hidden, deeper extra for each</text>
+<rect x="390" y="24" width="350" height="118" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="390" y="38" width="4" height="90" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<text x="412" y="58" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="start">Set 2 · the other half</text>
+<text x="412" y="88" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">A twin of every Set 1 question:</text>
+<text x="412" y="108" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">same fact, new wording and choices</text>
+<circle cx="380" cy="83" r="15" fill="#F8FAFF" stroke="#C7D2FE"/>
+<text x="380" y="89" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="20" font-weight="700" fill="#475569" text-anchor="middle">+</text>
+<text x="380" y="190" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="800" fill="#475569" text-anchor="middle" letter-spacing="2">EVERY QUESTION, FOR EVERY STUDENT</text>
+<rect x="40" y="250" width="170" height="70" rx="20" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" filter="url(#sh)"/>
+<rect x="40" y="250" width="170" height="70" rx="20" fill="#0284C7" stroke="none" stroke-width="1.2" opacity=".11"/>
+<text x="125" y="281" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="800" fill="#0284C7" text-anchor="middle">Fresh</text>
+<text x="125" y="302" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">never asked yet</text>
+<rect x="550" y="250" width="170" height="70" rx="20" fill="#FFFFFF" stroke="#059669" stroke-width="2" filter="url(#sh)"/>
+<rect x="550" y="250" width="170" height="70" rx="20" fill="#059669" stroke="none" stroke-width="1.2" opacity=".11"/>
+<text x="635" y="281" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="800" fill="#059669" text-anchor="middle">Mastered</text>
+<text x="635" y="302" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">never comes back</text>
+<rect x="295" y="440" width="170" height="70" rx="20" fill="#FFFFFF" stroke="#B45309" stroke-width="2" filter="url(#sh)"/>
+<rect x="295" y="440" width="170" height="70" rx="20" fill="#B45309" stroke="none" stroke-width="1.2" opacity=".11"/>
+<text x="380" y="471" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="800" fill="#B45309" text-anchor="middle">Missed</text>
+<text x="380" y="492" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">back in the next round</text>
+<path d="M214 285 H546" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-059669)"/>
+<rect x="319.25" y="273" width="121.5" height="24" rx="12" fill="#F8FAFF" stroke="#059669" stroke-opacity=".55"/>
+<text x="380" y="289.375" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#059669" text-anchor="middle">answered right</text>
+<path d="M110 324 C 110 420, 190 475, 291 475" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-B45309)"/>
+<rect x="59.25" y="398" width="121.5" height="24" rx="12" fill="#F8FAFF" stroke="#B45309" stroke-opacity=".55"/>
+<text x="120" y="414.375" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#B45309" text-anchor="middle">answered wrong</text>
+<path d="M469 475 C 585 475, 635 420, 635 324" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-059669)"/>
+<rect x="547.625" y="398" width="128.75" height="24" rx="12" fill="#F8FAFF" stroke="#059669" stroke-opacity=".55"/>
+<text x="612" y="414.375" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="600" fill="#059669" text-anchor="middle">right next time</text>
+<path d="M345 514 C 318 556, 442 556, 415 514" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-B45309)"/>
+<rect x="283.0" y="548" width="194.0" height="24" rx="12" fill="#F8FAFF" stroke="#B45309" stroke-opacity=".55"/>
+<text x="380" y="564.2" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#B45309" text-anchor="middle">wrong again: stays missed</text>
+<rect x="20" y="608" width="720" height="100" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="622" width="4" height="72" rx="2" fill="#C026D3" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="646" r="18" fill="#C026D3" fill-opacity=".11" stroke="#C026D3" stroke-opacity=".5"/>
+<g transform="translate(47.5 635.5) scale(0.875)" fill="none" stroke="#C026D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></g>
+<text x="88" y="652" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">One round</text>
+<rect x="588" y="632" width="132" height="26" rx="13.0" fill="#C026D3" fill-opacity=".11" stroke="#C026D3" stroke-opacity=".55"/>
+<text x="654.0" y="649.2" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="600" fill="#C026D3" text-anchor="middle">3 min per question</text>
+<text x="42" y="678" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Every missed question + up to N fresh ones, N = the teacher’s count</text>
+<text x="42" y="698" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Reviewed questions first, then extras · options shuffled every try</text>
+<rect x="20" y="734" width="720" height="196" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="748" width="4" height="168" rx="2" fill="#059669" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="772" r="18" fill="#059669" fill-opacity=".11" stroke="#059669" stroke-opacity=".5"/>
+<g transform="translate(47.5 761.5) scale(0.875)" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></g>
+<text x="88" y="778" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Mastery meter</text>
+<text x="716" y="778" font-family="ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace" font-size="12.5" font-weight="500" fill="#475569" text-anchor="end">mastered ÷ questions, rounded down</text>
+<rect x="40" y="818" width="680" height="20" rx="10" fill="none" stroke="#C7D2FE" stroke-width="1.2"/>
+<rect x="40" y="818" width="680" height="20" rx="10" fill="url(#acc)"/>
+<circle cx="46.8" cy="828" r="7" fill="#F8FAFF" stroke="#0F172A" stroke-width="2"/>
+<text x="46.8" y="866" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="start">Level 1</text>
+<text x="46.8" y="885" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#475569" text-anchor="start">1%</text>
+<circle cx="210.0" cy="828" r="7" fill="#F8FAFF" stroke="#0F172A" stroke-width="2"/>
+<text x="210.0" y="866" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Level 2</text>
+<text x="210.0" y="885" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">25%</text>
+<circle cx="380.0" cy="828" r="7" fill="#F8FAFF" stroke="#0F172A" stroke-width="2"/>
+<text x="380.0" y="866" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Level 3</text>
+<text x="380.0" y="885" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">50%</text>
+<circle cx="550.0" cy="828" r="7" fill="#F8FAFF" stroke="#0F172A" stroke-width="2"/>
+<text x="550.0" y="866" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="middle">Level 4</text>
+<text x="550.0" y="885" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#475569" text-anchor="middle">75%</text>
+<circle cx="720.0" cy="828" r="7" fill="#F8FAFF" stroke="#0F172A" stroke-width="2"/>
+<text x="720.0" y="866" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14.5" font-weight="700" fill="#0F172A" text-anchor="end">Mastery</text>
+<text x="720.0" y="885" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="500" fill="#475569" text-anchor="end">100%</text>
+<text x="380.0" y="806" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="middle">Set 1 done</text>
+<text x="380" y="918" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#059669" text-anchor="middle">A mastered question never comes back, so earned progress is kept.</text>
+<rect x="20" y="952" width="350" height="158" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="966" width="4" height="130" rx="2" fill="#B45309" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="988" r="18" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".5"/>
+<g transform="translate(47.5 977.5) scale(0.875)" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g>
+<text x="88" y="994" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Tests are separate</text>
+<text x="42" y="1030" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">10 questions = 20 min, 20 = 30 min</text>
+<text x="42" y="1049" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">One try · the server keeps the clock</text>
+<text x="42" y="1068" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Answers stay hidden until the end</text>
+<text x="42" y="1087" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Tests never move the meter</text>
+<rect x="390" y="952" width="350" height="158" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="390" y="966" width="4" height="130" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="428" cy="988" r="18" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".5"/>
+<g transform="translate(417.5 977.5) scale(0.875)" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></g>
+<text x="458" y="994" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Teacher insights</text>
+<text x="412" y="1030" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Real answers, counted by the server</text>
+<text x="412" y="1049" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">The AI sees counts only, never names</text>
+<text x="412" y="1068" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Saved: the same counts cost nothing twice</text>
+<text x="412" y="1087" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Teachers see only their own lessons</text>
+<path d="M28 1142 H62" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-0284C7)"/>
+<text x="74" y="1146.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="start">what happens next</text>
+<rect x="227.76" y="1135" width="14" height="14" rx="4" fill="#059669" stroke="none" stroke-width="1.2" opacity="0.9"/>
+<text x="251.76" y="1146.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="start">decided by the server</text>
+</g>
+</svg>

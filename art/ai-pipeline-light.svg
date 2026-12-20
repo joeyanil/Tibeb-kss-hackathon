@@ -1,0 +1,194 @@
+<svg width="760" height="1712" viewBox="0 0 760 1712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tibeb KSS AI lesson pipeline: eight resumable steps from upload to teacher review">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2FF"/><stop offset="1" stop-color="#F8FAFF"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="accd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0284C7"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#4F46E5" fill-opacity=".07"/></pattern>
+<filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="60"/></filter>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1E293B" flood-opacity=".10"/></filter>
+<clipPath id="page"><rect width="760" height="1712" rx="26"/></clipPath>
+<marker id="ah-0284C7" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#0284C7"/></marker><marker id="ah-7C3AED" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#7C3AED"/></marker><marker id="ah-C026D3" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#C026D3"/></marker><marker id="ah-059669" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#059669"/></marker><marker id="ah-B45309" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#B45309"/></marker><marker id="ah-E11D48" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#E11D48"/></marker><marker id="ah-475569" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#475569"/></marker><marker id="ah-94A3B8" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.2L9 5L1 8.8z" fill="#94A3B8"/></marker>
+</defs>
+<style>
+.f{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.p{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+<g clip-path="url(#page)">
+<rect width="760" height="1712" fill="url(#bg)"/><rect width="760" height="1712" fill="url(#dots)"/>
+<g filter="url(#blur)">
+<ellipse cx="80" cy="171" rx="220" ry="150" fill="#0284C7" fill-opacity=".20"/>
+<ellipse cx="700" cy="719" rx="230" ry="170" fill="#7C3AED" fill-opacity=".20"/>
+<ellipse cx="120" cy="1335" rx="230" ry="150" fill="#C026D3" fill-opacity="0.14"/>
+<ellipse cx="680" cy="1644" rx="220" ry="140" fill="#0284C7" fill-opacity="0.16"/>
+</g>
+<rect x="20" y="24" width="720" height="118" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="38" width="4" height="90" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<circle cx="64" cy="62" r="18" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".5"/>
+<g transform="translate(53.5 51.5) scale(0.875)" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></g>
+<text x="96" y="69" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" fill="#0F172A" text-anchor="start">A teacher uploads a lesson</text>
+<text x="716" y="69" font-family="ui-monospace,'SF Mono','Cascadia Code',Consolas,monospace" font-size="12.5" font-weight="500" fill="#475569" text-anchor="end">max 20 MB</text>
+<rect x="46" y="92" width="58" height="30" rx="15.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="75.0" y="111.725" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#0284C7" text-anchor="middle">PDF</text>
+<rect x="114" y="92" width="112" height="30" rx="15.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="170.0" y="111.725" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#0284C7" text-anchor="middle">Word .docx</text>
+<rect x="236" y="92" width="120" height="30" rx="15.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="296.0" y="111.725" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#0284C7" text-anchor="middle">Slides .pptx</text>
+<rect x="366" y="92" width="96" height="30" rx="15.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="414.0" y="111.725" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#0284C7" text-anchor="middle">Text .txt</text>
+<rect x="472" y="92" width="150" height="30" rx="15.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="547.0" y="111.725" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="600" fill="#0284C7" text-anchor="middle">Up to 10 photos</text>
+<path d="M56 142 V922" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+<path d="M56 142 V174" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-0284C7)"/>
+<rect x="96" y="178" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="192" width="4" height="60" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="222" r="19" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="228" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#0284C7" text-anchor="middle">1</text>
+<text x="120" y="210" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Upload</text>
+<rect x="646" y="190" width="78" height="24" rx="12.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="685.0" y="206.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#0284C7" text-anchor="middle">SERVER</text>
+<text x="120" y="233" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Type is read from the first bytes, not the file name</text>
+<text x="120" y="252" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Zip-bomb cap · up to 300 pages · text kept in chunks</text>
+<rect x="96" y="278" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="292" width="4" height="60" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="322" r="19" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-width="1.6"/>
+<text x="56" y="328" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#0284C7" text-anchor="middle">2</text>
+<text x="120" y="310" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Read</text>
+<rect x="646" y="290" width="78" height="24" rx="12.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="685.0" y="306.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#0284C7" text-anchor="middle">SERVER</text>
+<text x="120" y="333" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Text pulled out of PDF, Word, slides or plain text</text>
+<text x="120" y="352" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Photos are read by Gemini, then deleted</text>
+<rect x="96" y="378" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="392" width="4" height="60" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="422" r="19" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="428" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#7C3AED" text-anchor="middle">3</text>
+<text x="120" y="410" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Concepts</text>
+<rect x="678" y="390" width="46" height="24" rx="12.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="701.0" y="406.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7C3AED" text-anchor="middle">AI</text>
+<text x="120" y="433" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Lesson title and 3–10 key ideas, each with a weight</text>
+<text x="120" y="452" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Not teaching material? It stops with a plain message</text>
+<rect x="96" y="478" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="492" width="4" height="60" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="522" r="19" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="528" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#7C3AED" text-anchor="middle">4</text>
+<text x="120" y="510" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Write</text>
+<rect x="678" y="490" width="46" height="24" rx="12.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="701.0" y="506.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7C3AED" text-anchor="middle">AI</text>
+<text x="120" y="533" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Up to 5 questions per call, shared out by idea weight</text>
+<text x="120" y="552" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Each valid question is saved the moment it arrives</text>
+<rect x="96" y="578" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" filter="url(#sh)"/>
+<rect x="96" y="578" width="644" height="88" rx="16" fill="#059669" stroke="none" stroke-width="1.2" opacity=".07"/>
+<rect x="96" y="592" width="4" height="60" rx="2" fill="#059669" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="622" r="19" fill="#059669" fill-opacity=".11" stroke="#059669" stroke-width="1.6"/>
+<text x="56" y="628" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#059669" text-anchor="middle">5</text>
+<text x="120" y="610" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Check</text>
+<rect x="658" y="590" width="66" height="24" rx="12.0" fill="#059669" fill-opacity=".11" stroke="#059669" stroke-opacity=".55"/>
+<text x="691.0" y="606.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#059669" text-anchor="middle">NO AI</text>
+<text x="120" y="633" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Every question’s quote must appear word for word in the file</text>
+<text x="120" y="652" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">No match, or a repeat: the question is deleted</text>
+<text x="724" y="651" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="end">the trust step</text>
+<rect x="96" y="678" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="692" width="4" height="60" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="722" r="19" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="728" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#7C3AED" text-anchor="middle">6</text>
+<text x="120" y="710" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Extras</text>
+<rect x="678" y="690" width="46" height="24" rx="12.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="701.0" y="706.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7C3AED" text-anchor="middle">AI</text>
+<text x="120" y="733" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">A hidden, deeper question for every question</text>
+<text x="120" y="752" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Set 1 = the reviewed questions plus their extras</text>
+<rect x="96" y="778" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="792" width="4" height="60" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="822" r="19" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="828" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#7C3AED" text-anchor="middle">7</text>
+<text x="120" y="810" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Twins</text>
+<rect x="678" y="790" width="46" height="24" rx="12.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="701.0" y="806.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7C3AED" text-anchor="middle">AI</text>
+<text x="120" y="833" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Same fact, new wording, new choices</text>
+<text x="120" y="852" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">These twins become Set 2</text>
+<rect x="96" y="878" width="644" height="88" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="96" y="892" width="4" height="60" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="56" cy="922" r="19" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-width="1.6"/>
+<text x="56" y="928" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="800" fill="#7C3AED" text-anchor="middle">8</text>
+<text x="120" y="910" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Hints</text>
+<rect x="678" y="890" width="46" height="24" rx="12.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="701.0" y="906.025" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="800" fill="#7C3AED" text-anchor="middle">AI</text>
+<text x="120" y="933" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">A hint for every wrong option</text>
+<text x="120" y="952" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Dropped if it gives the right answer away</text>
+<path d="M56 966 V992" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+<path d="M56 982 V1002" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-7C3AED)"/>
+<rect x="20" y="1004" width="350" height="130" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="1018" width="4" height="102" rx="2" fill="#7C3AED" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="1040" r="18" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".5"/>
+<g transform="translate(47.5 1029.5) scale(0.875)" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></g>
+<text x="88" y="1046" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Teacher review</text>
+<text x="42" y="1078" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Swipe, chat to edit, or approve all</text>
+<text x="42" y="1097" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">The chat AI cannot publish</text>
+<text x="42" y="1116" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">or see students</text>
+<path d="M372 1069 H388" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6" opacity="1" class="f" marker-end="url(#ah-7C3AED)"/>
+<rect x="390" y="1004" width="350" height="130" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="390" y="1018" width="4" height="102" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<circle cx="428" cy="1040" r="18" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".5"/>
+<g transform="translate(417.5 1029.5) scale(0.875)" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g>
+<text x="458" y="1046" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18" font-weight="700" fill="#0F172A" text-anchor="start">Publish</text>
+<text x="412" y="1078" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">To a grade and a section</text>
+<text x="412" y="1097" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Optional test of 10 or 20 questions</text>
+<text x="412" y="1116" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Students practise on any phone</text>
+<rect x="20" y="1154" width="720" height="76" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="20" y="1168" width="4" height="48" rx="2" fill="#059669" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="1192" r="18" fill="#059669" fill-opacity=".11" stroke="#059669" stroke-opacity=".5"/>
+<g transform="translate(47.5 1181.5) scale(0.875)" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></g>
+<text x="88" y="1187" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16.5" font-weight="700" fill="#0F172A" text-anchor="start">Study note, written in the background</text>
+<text x="88" y="1210" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Never blocks publishing · large numbers and years must come from the teacher’s file</text>
+<rect x="20" y="1254" width="720" height="224" rx="22" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+<rect x="20" y="1254" width="720" height="224" rx="22" fill="#FFFFFF" stroke="none" stroke-width="1.2" opacity=".70"/>
+<circle cx="54" cy="1286" r="15" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".5"/>
+<g transform="translate(45.5 1277.5) scale(0.7083333333333334)" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></g>
+<text x="80" y="1292" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Safety rails on every AI answer</text>
+<rect x="40" y="1316" width="139.14999999999998" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="109.57499999999999" y="1334.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">Plain text only</text>
+<rect x="189.14999999999998" y="1316" width="168.79" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="273.54499999999996" y="1334.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">4 different options</text>
+<rect x="367.93999999999994" y="1316" width="183.60999999999999" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="459.74499999999995" y="1334.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">No “all of the above”</text>
+<rect x="40" y="1354" width="176.2" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="128.1" y="1372.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">One negation at most</text>
+<rect x="226.2" y="1354" width="161.38" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="306.89" y="1372.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">No made-up stories</text>
+<rect x="397.58" y="1354" width="242.89" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="519.025" y="1372.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">Hints never reveal the answer</text>
+<rect x="40" y="1392" width="242.89" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="161.445" y="1410.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">File text is data, not orders</text>
+<rect x="292.89" y="1392" width="168.79" height="28" rx="14.0" fill="#B45309" fill-opacity=".11" stroke="#B45309" stroke-opacity=".55"/>
+<text x="377.28499999999997" y="1410.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#B45309" text-anchor="middle">The AI never grades</text>
+<text x="40" y="1446" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start">Anything that fails a rail is thrown away, never shown to a student.</text>
+<rect x="20" y="1498" width="350" height="150" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="20" y="1512" width="4" height="122" rx="2" fill="#C026D3" stroke="none" stroke-width="1.2"/>
+<circle cx="58" cy="1534" r="18" fill="#C026D3" fill-opacity=".11" stroke="#C026D3" stroke-opacity=".5"/>
+<g transform="translate(47.5 1523.5) scale(0.875)" fill="none" stroke="#C026D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></g>
+<text x="88" y="1540" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Provider fallback</text>
+<rect x="40" y="1564" width="64" height="28" rx="14.0" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".55"/>
+<text x="72.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#0284C7" text-anchor="middle">Groq</text>
+<path d="M107 1578 H119" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#ah-475569)"/>
+<rect x="124" y="1564" width="82" height="28" rx="14.0" fill="#7C3AED" fill-opacity=".11" stroke="#7C3AED" stroke-opacity=".55"/>
+<text x="165.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#7C3AED" text-anchor="middle">Gemini</text>
+<path d="M209 1578 H221" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#ah-475569)"/>
+<rect x="232" y="1564" width="102" height="28" rx="14.0" fill="#C026D3" fill-opacity=".11" stroke="#C026D3" stroke-opacity=".55"/>
+<text x="283.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#C026D3" text-anchor="middle">Workers AI</text>
+<text x="42" y="1618" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Each key, each model, then the next</text>
+<text x="42" y="1636" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">provider. Busy or out of quota, it moves on.</text>
+<rect x="390" y="1498" width="350" height="150" rx="16" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2" filter="url(#sh)"/>
+<rect x="390" y="1512" width="4" height="122" rx="2" fill="#0284C7" stroke="none" stroke-width="1.2"/>
+<circle cx="428" cy="1534" r="18" fill="#0284C7" fill-opacity=".11" stroke="#0284C7" stroke-opacity=".5"/>
+<g transform="translate(417.5 1523.5) scale(0.875)" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></g>
+<text x="458" y="1540" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Never stuck</text>
+<text x="412" y="1576" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">3 tries per step, then a clear message</text>
+<text x="412" y="1594" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">One run per lesson at a time</text>
+<text x="412" y="1612" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">Resumes from the cron if the page closes</text>
+<text x="412" y="1630" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">One hard question cannot block publishing</text>
+<path d="M28 1682 H62" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 7" opacity="1" class="f" marker-end="url(#ah-0284C7)"/>
+<text x="74" y="1686.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="start">flow of work</text>
+<rect x="191.36" y="1675" width="14" height="14" rx="4" fill="#059669" stroke="none" stroke-width="1.2" opacity="0.9"/>
+<text x="215.36" y="1686.5" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="500" fill="#475569" text-anchor="start">checked by the server, no AI</text>
+</g>
+</svg>
