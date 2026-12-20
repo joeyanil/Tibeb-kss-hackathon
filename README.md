@@ -186,7 +186,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, and presentation** for hackathon judges and the school's pilot review. The production source code is kept in a private repository while the school pilot is live, to protect student and teacher data — but the app itself is fully functional and public at the live link above.
+This repo holds the **project documentation, proposal, and presentation** for hackathon judges and the school's pilot review, plus a trimmed **source code review copy** in [`/source`](source/). The review copy leaves out sign-in, the owner area, database files and settings to protect student and teacher data, and it is not meant to be run. The full production code stays in a private repository while the school pilot is live, and the app itself is fully functional and public at the live link above. All code is © 2026 Joey Anley, all rights reserved, shared for judging only. See [LICENSE](LICENSE) and [JUDGING-NOTICE.md](JUDGING-NOTICE.md).
 
 <br>
 
