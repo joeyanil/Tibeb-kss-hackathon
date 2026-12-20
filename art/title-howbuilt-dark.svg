@@ -1,0 +1,8 @@
+<svg width="728" height="96" viewBox="0 0 728 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How It's Built">
+<defs><linearGradient id="bgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070B18"/><stop offset="1" stop-color="#101736"/></linearGradient>
+<linearGradient id="accD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<filter id="glowD" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<text x="364" y="58" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#E2E8F0">How It's Built</text>
+<rect x="364" y="74" width="200" height="4" rx="2" fill="url(#accD)"><animate attributeName="width" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.83333;0.93333;0.995;1" values="0;0;200;200;0;0;0"/><animate attributeName="x" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.83333;0.93333;0.995;1" values="364;364;264;264;364;364;364"/></rect>
+<g transform="translate(364 76)"><g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.53333;0.83333;0.995;1" values="-110 0;-110 0;110 0;-110 0;110 0;110 0;-110 0"/><circle r="6" fill="#8B5CF6" filter="url(#glowD)"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.1;0.8;0.9;0.995;1" values="0;0;1;1;0;0;0"/></circle></g></g>
+</svg>

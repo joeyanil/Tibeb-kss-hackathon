@@ -1,29 +1,78 @@
-# Tibeb KSS
+<div align="center">
 
-**Practice every lesson until you know it.** A platform where students practise from their own teacher's notes — built for Kilinto Secondary School, Ethiopia.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/header-dark.svg">
+  <img alt="Tibeb KSS banner" src="art/header-light.svg" width="100%">
+</picture>
 
-🔗 **Live site:** https://tibeb.kssedu.workers.dev
-📄 **Full proposal:** [`docs/Tibeb KSS - Proposal.pdf`](docs/Tibeb%20KSS%20-%20Proposal.pdf)
-📊 **Presentation:** [`docs/Tibeb KSS - Presentation.pptx`](docs/Tibeb%20KSS%20-%20Presentation.pptx)
+<br><br>
 
-> Submitted to the **AI Generation Club — AIGEN Hackathon**, Education & Youth track.
+<a href="https://tibeb.kssedu.workers.dev"><img src="https://img.shields.io/badge/LIVE_SITE-tibeb.kssedu.workers.dev-22C55E?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0B1020" alt="Live site"></a>
+<a href="docs/Tibeb%20KSS%20-%20Proposal.pdf"><img src="https://img.shields.io/badge/PROPOSAL-PDF-8B5CF6?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=0B1020" alt="Proposal PDF"></a>
+<a href="docs/Tibeb%20KSS%20-%20Presentation.pptx"><img src="https://img.shields.io/badge/PRESENTATION-PPTX-38BDF8?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white&labelColor=0B1020" alt="Presentation"></a>
 
-## Screenshots
+</div>
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-demo-dark.svg">
+  <img alt="Demo Video" src="art/title-demo-light.svg">
+</picture>
+</div>
+
+<div align="center">
+
+<a href="https://github.com/joeyanil/tibeb-kss-hackathon/blob/main/media/tibeb-intro-1080p.mp4">
+  <img src="media/tibeb-demo.gif" width="720" alt="Tibeb KSS app tour preview — click to watch the full video with sound">
+</a>
+
+<sub>Preview above plays automatically. Click it to open the full 1080p video with sound on GitHub.</sub>
+
+</div>
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-screenshots-dark.svg">
+  <img alt="Screenshots" src="art/title-screenshots-light.svg">
+</picture>
+</div>
+
+<div align="center">
 
 | Desktop | Phone |
 |---|---|
 | ![Desktop landing page](screenshots/desktop-landing.png) | ![Phone landing page](screenshots/phone-landing.png) |
 | ![Desktop student setup](screenshots/desktop-student-setup.png) | ![Phone student setup](screenshots/phone-student-setup.png) |
 
-*Captured by running the app locally (`npm run dev`) at a 1440×900 desktop viewport and a 390×844 phone viewport.*
+<sub>Captured by running the app locally (`npm run dev`) at a 1440×900 desktop viewport and a 390×844 phone viewport.</sub>
 
-## The problem
+</div>
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-problem-dark.svg">
+  <img alt="The Problem" src="art/title-problem-light.svg">
+</picture>
+</div>
 
 - **Students** re-read notes, which isn't practice — and when an answer is wrong, nobody explains why.
 - **Teachers** have little time to write questions for every lesson, and only find out where the class is stuck after the exam.
 - **General chat tools** can introduce facts the teacher never actually taught.
 
-## What Tibeb does
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-whatitdoes-dark.svg">
+  <img alt="What Tibeb Does" src="art/title-whatitdoes-light.svg">
+</picture>
+</div>
 
 **For students**
 - Pick a topic and practise on any phone — nothing to install.
@@ -38,15 +87,38 @@
 - Publish to a grade and section, and turn on a test if wanted.
 - Insights dashboard shows who's doing well, who needs help, and which lessons the class is missing most.
 
-## Why the questions can be trusted
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-trust-dark.svg">
+  <img alt="Built On Trust" src="art/title-trust-light.svg">
+</picture>
+</div>
 
 Every generated question must carry a sentence copied **word-for-word** from the teacher's own uploaded file. The server checks the quote actually exists in the source — if it doesn't, the question is deleted automatically. The AI never grades anything; right/wrong, mastery, and test scores are all decided server-side. Text inside uploaded files is always treated as data, never as instructions.
 
-## How it's built
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-howbuilt-dark.svg">
+  <img alt="How It's Built" src="art/title-howbuilt-light.svg">
+</picture>
+</div>
 
 A single Cloudflare Worker serves both the site and the API, with data in Cloudflare D1 — chosen to stay fast and free to run even on weak school internet. Question generation is chained across three AI providers (tried in order) so the app keeps working even if one free tier runs out for the day. Transactional email runs on a free provider tier. Everything is covered by an automated test suite that runs before every update.
 
-## What's already live
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-live-dark.svg">
+  <img alt="What's Live" src="art/title-live-light.svg">
+</picture>
+</div>
+
+<div align="center">
 
 | Area | Status |
 |---|---|
@@ -58,16 +130,34 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 | Owner area: invite links, reports, management | ✅ Live |
 | Help chat for sign-up and support | ✅ Live |
 
-## About this repository
+</div>
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-aboutrepo-dark.svg">
+  <img alt="About This Repo" src="art/title-aboutrepo-light.svg">
+</picture>
+</div>
 
 This repo holds the **project documentation, proposal, and presentation** for hackathon judges and the school's pilot review. The production source code is kept in a private repository while the school pilot is live, to protect student and teacher data — but the app itself is fully functional and public at the live link above.
 
-## Team
+<br>
 
-Built by Grade 11 (Sections A & B), Web Design — Kilinto Secondary School:
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-team-dark.svg">
+  <img alt="Team" src="art/title-team-light.svg">
+</picture>
+</div>
 
-- Sara Bekana
-- Leul Petros
-- Yohannes Shenkut
-- Tokuma Mizanu
+Built by Grade 11 (Section B), Web Design — Kilinto Secondary School:
+
 - Joey Anley (lead developer)
+
+<br>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:38BDF8,100:8B5CF6&height=120&section=footer" width="100%" alt="footer">
+</div>
