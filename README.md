@@ -30,6 +30,13 @@
 
 <sub>Preview above plays automatically. Click it to open the full 1080p video with sound on GitHub.</sub>
 
+<a href="https://github.com/joeyanil/tibeb-kss-hackathon/raw/main/media/tibeb-intro-1080p.mp4">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/btn-download-dark.svg">
+  <img alt="Download the original 1080p video (MP4, 40 MB)" src="art/btn-download-light.svg" width="360" style="max-width:100%;height:auto">
+</picture>
+</a>
+
 </div>
 
 <br>
