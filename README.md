@@ -120,36 +120,30 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <div align="center">
 
-**The whole system on one page.** From a student's phone to the database and the AI providers, all inside one Cloudflare Worker. Tap a diagram to open it full size.
+**The whole system on one page.** From a student's phone to the database and the AI providers, all inside one Cloudflare Worker.
 
-<a href="art/architecture-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/architecture-dark.svg">
   <img alt="Tibeb KSS full system architecture: students, teachers, owner and visitors reach one Cloudflare Worker with a security gate, an API router, an AI lesson pipeline, a cron job and a D1 database, which calls Groq, Gemini, Workers AI, Brevo and Google Sign-In" src="art/architecture-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
-</a>
 
 <br><br>
 
 **From upload to review: the AI lesson pipeline.** Eight resumable steps, and one check the AI cannot skip: every question's quote must exist word for word in the teacher's file.
 
-<a href="art/ai-pipeline-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/ai-pipeline-dark.svg">
   <img alt="Tibeb KSS AI lesson pipeline: upload, read, concepts, write, check, extras, twins and hints, then teacher review and publish, with safety rails and provider fallback" src="art/ai-pipeline-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
-</a>
 
 <br><br>
 
 **How a student reaches mastery.** Questions move from fresh to mastered, missed ones come back in the next round, and the server decides every result.
 
-<a href="art/mastery-loop-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/mastery-loop-dark.svg">
   <img alt="Tibeb KSS mastery loop: fresh questions become mastered when answered right or missed when answered wrong, missed questions return in the next round, with Set 1 and Set 2, the mastery meter, tests and teacher insights" src="art/mastery-loop-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
-</a>
 
 </div>
 
