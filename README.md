@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/header-dark.svg">
-  <img alt="Tibeb KSS banner" src="art/header-light.svg" width="100%">
+  <img alt="Tibeb KSS banner" src="art/header-light.svg" width="100%" style="max-width:100%;height:auto">
 </picture>
 
 <br><br>
@@ -18,7 +18,7 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-demo-dark.svg">
-  <img alt="Demo Video" src="art/title-demo-light.svg">
+  <img alt="Demo Video" src="art/title-demo-light.svg" width="600" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -37,7 +37,7 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-screenshots-dark.svg">
-  <img alt="Screenshots" src="art/title-screenshots-light.svg">
+  <img alt="Screenshots" src="art/title-screenshots-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -57,7 +57,7 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-problem-dark.svg">
-  <img alt="The Problem" src="art/title-problem-light.svg">
+  <img alt="The Problem" src="art/title-problem-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -70,7 +70,7 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-whatitdoes-dark.svg">
-  <img alt="What Tibeb Does" src="art/title-whatitdoes-light.svg">
+  <img alt="What Tibeb Does" src="art/title-whatitdoes-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -92,7 +92,7 @@
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-trust-dark.svg">
-  <img alt="Built On Trust" src="art/title-trust-light.svg">
+  <img alt="Built On Trust" src="art/title-trust-light.svg" width="728" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -103,7 +103,7 @@ Every generated question must carry a sentence copied **word-for-word** from the
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-howbuilt-dark.svg">
-  <img alt="How It's Built" src="art/title-howbuilt-light.svg">
+  <img alt="How It's Built" src="art/title-howbuilt-light.svg" width="728" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -114,7 +114,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-live-dark.svg">
-  <img alt="What's Live" src="art/title-live-light.svg">
+  <img alt="What's Live" src="art/title-live-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -137,7 +137,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-aboutrepo-dark.svg">
-  <img alt="About This Repo" src="art/title-aboutrepo-light.svg">
+  <img alt="About This Repo" src="art/title-aboutrepo-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -148,13 +148,11 @@ This repo holds the **project documentation, proposal, and presentation** for ha
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-team-dark.svg">
-  <img alt="Team" src="art/title-team-light.svg">
+  <img alt="Team" src="art/title-team-light.svg" width="560" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-Built by Grade 11 (Section B), Web Design — Kilinto Secondary School:
-
-- Joey Anley (lead developer)
+Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 (Section B) Web Design student at Kilinto Secondary School — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI.
 
 <br>
 
