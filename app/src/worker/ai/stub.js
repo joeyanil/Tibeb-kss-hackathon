@@ -1,12 +1,23 @@
 // LOCAL TESTS ONLY (AI_STUB=1 in .dev.vars). A tiny rule-based writer so the whole flow can be tested without an AI key.
 // It builds fill-in-the-word questions from sentences of the lesson. It is not used in production.
 const between = (s, a, b) => { const i = s.indexOf(a); if (i < 0) return ''; const j = s.indexOf(b, i + a.length); return s.slice(i + a.length, j < 0 ? undefined : j).trim(); };
-const sentences = t => (t.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]/g) || []).map(x => x.trim()).filter(x => x.split(' ').length >= 8);
+// Headings (short lines with no end mark) stand alone; the lines of a paragraph are joined, so wrapped text still works.
+const sentences = t => {
+  const out = []; let buf = '';
+  const flush = () => { (buf.match(/[^.!?]+[.!?]/g) || []).forEach(x => out.push(x.trim())); buf = ''; };
+  for (const raw of String(t).split(/\n+/)) {
+    const l = raw.trim(); if (!l) continue;
+    if (l.split(' ').length <= 6 && !/[.!?:]$/.test(l)) { flush(); continue; }
+    buf += ' ' + l;
+  }
+  flush();
+  return out.filter(x => x.split(' ').length >= 8);
+};
 
 export async function stub({ user }) {
   const task = /^TASK:(\w+)/.exec(user)[1], text = between(user, '"""\n', '\n"""');
   if (task === 'concepts') {
-    const heads = text.split('\n').map(x => x.trim()).filter((x, i, a) => x && x.split(' ').length <= 6 && !/[.!?:]$/.test(x) && a[i + 1]);
+    const heads = text.split('\n').map(x => x.trim()).filter(Boolean).filter((x, i, a) => x.split(' ').length <= 6 && !/[.!?:]$/.test(x) && a[i + 1]);
     return JSON.stringify({ title: heads[0] || 'Lesson', concepts: (heads.length ? heads : ['Main ideas']).slice(0, 6).map(n => ({ name: n, summary: n })) });
   }
   if (task === 'write' || task === 'rewrite') {

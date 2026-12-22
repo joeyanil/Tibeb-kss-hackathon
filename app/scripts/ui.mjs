@@ -12,6 +12,17 @@ export const strip = s => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');
 export const vlen = s => [...strip(s)].length;
 export const pad = (s, n) => s + ' '.repeat(Math.max(0, n - vlen(s)));
 export const clip = (s, n) => (s.length > n ? s.slice(0, Math.max(0, n - 1)) + '…' : s);
+// Cut a line to n visible characters (keeps colour codes intact), adding an ellipsis
+export function fit(s, n) {
+  if (vlen(s) <= n) return s;
+  let o = '', vis = 0, i = 0; const re = /\x1b\[[0-9;?]*[A-Za-z]/y;
+  while (i < s.length && vis < n - 1) {
+    re.lastIndex = i; const m = re.exec(s);
+    if (m) { o += m[0]; i += m[0].length; continue; }
+    const cp = String.fromCodePoint(s.codePointAt(i)); o += cp; i += cp.length; vis++;
+  }
+  return o + '…' + (s.includes('\x1b') ? '\x1b[0m' : '');
+}
 export const cols = () => Math.max(60, Math.min(out.columns || 80, 100));
 
 // brand gradient: sky blue -> violet
@@ -66,7 +77,7 @@ export function panel(sections, w) {
   const lines = [c.gray(top(sections[0].title))];
   sections.forEach((s, i) => {
     if (i > 0) lines.push(c.gray('├' + (s.title ? '─ ' : '─') + (s.title ? s.title + ' ' : '') + '─'.repeat(Math.max(1, w - (s.title ? 5 : 3) - (s.title ? vlen(s.title) : 0))) + '┤'));
-    s.lines.forEach(l => lines.push(c.gray('│ ') + pad(l, inner) + c.gray(' │')));
+    s.lines.forEach(l => lines.push(c.gray('│ ') + pad(fit(l, inner), inner) + c.gray(' │')));
   });
   lines.push(c.gray('╰' + '─'.repeat(w - 2) + '╯'));
   return lines.map(l => '  ' + l);
@@ -75,5 +86,5 @@ export function panel(sections, w) {
 export const screen = {
   enter() { if (isTTY) out.write('\x1b[?1049h\x1b[?25l'); },
   leave() { if (isTTY) out.write('\x1b[?25h\x1b[?1049l'); },
-  draw(lines) { out.write('\x1b[H' + lines.map(l => l + '\x1b[K').join('\n') + '\x1b[J'); },
+  draw(lines) { const max = (out.columns || 80) - 1; out.write('\x1b[H' + lines.map(l => fit(l, max) + '\x1b[K').join('\n') + '\x1b[J'); },
 };

@@ -45,7 +45,7 @@ function openBrowser() {
 function header() { return ['', '  ' + gradient(LOGO[0]), '  ' + gradient(LOGO[1]) + c.gray('    self-hosted demo  ·  v' + pkg.version), '']; }
 function render() {
   if (!isTTY) return;
-  const w = cols() - 2, out = header();
+  const w = cols() - 4, out = header(), narrow = w < 78;
   if (phase === 'boot') {
     out.push(...tasks.lines(w), '', c.gray('  First start takes up to a minute. Nothing leaves your computer.'));
   } else {
@@ -62,9 +62,9 @@ function render() {
     out.push(...panel([
       { title: 'Open', lines: [row('Website', c.cyan(c.under(url())) + c.gray('   press O to open')), ...lan] },
       { title: 'Try these accounts', lines: [
-        row('Student', 'no account needed: tap ' + c.bold('Start practising') + ', then Grade 9, Section A'),
-        row('Teacher', c.bold(TEACHER.email) + c.gray('   password  ') + c.bold(TEACHER.password)),
-        row('Owner', c.bold(OWNER.email) + c.gray('     password  ') + c.bold(OWNER.password)) ] },
+        row('Student', narrow ? 'no account: ' + c.bold('Start practising') + ', Grade 9' : 'no account needed: tap ' + c.bold('Start practising') + ', then Grade 9, Section A'),
+        row('Teacher', c.bold(TEACHER.email) + c.gray(narrow ? '  ' : '   password  ') + c.bold(TEACHER.password)),
+        row('Owner', c.bold(OWNER.email) + c.gray(narrow ? '    ' : '     password  ') + c.bold(OWNER.password)) ] },
       { title: 'Demo data', lines: [dataNote || '', row('AI', realAI ? 'real AI (key found in .dev.vars)' : 'built-in sample questions, no keys needed')] },
       { title: view === 'log' ? 'Server log' : 'Live activity', lines: feed },
       { lines: [c.gray(`running ${clock}   ·   ${requests} requests   ·   port ${PORT}`), '', c.bold('[O]') + ' open   ' + c.bold('[L]') + ' ' + (view === 'log' ? 'activity' : 'server log') + '   ' + c.bold('[R]') + ' reset data   ' + c.bold('[Q]') + ' quit'] },
@@ -137,7 +137,7 @@ async function seed(report) {
     need(await teacher.call('POST', '/api/lessons/' + made.id + '/publish'), 'publishing ' + les.title);
     ids.push(made.id); tick(`"${les.title}" is live`);
   }
-  if (!ids.length) return 'Sample lessons were already there.';
+  if (!ids.length) return 'Your demo lessons and students are ready (kept from last time).';
   for (const [i, [first, gender, section, skill]] of STUDENTS.entries()) {
     const st = new Client();
     need(await st.call('POST', '/api/guests', { firstName: first, lastName: 'Demo', gender, grade: 9, section }), 'demo student');

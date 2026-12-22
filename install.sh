@@ -21,5 +21,5 @@ if ! curl -fsSL "$URL" -o "$TMP/get.mjs"; then
   printf '\n  Could not download the installer from GitHub.\n  Check your connection. If the repository is still private, ask Joey for access.\n\n' >&2
   exit 1
 fi
-# keep the keyboard connected, even when this script itself came through a pipe
-if [ -r /dev/tty ]; then node "$TMP/get.mjs" "$@" < /dev/tty; else node "$TMP/get.mjs" "$@"; fi
+# keep the keyboard connected, even when this script itself came through a pipe (and still work when no terminal exists)
+if ( : < /dev/tty ) 2>/dev/null; then node "$TMP/get.mjs" "$@" < /dev/tty; else node "$TMP/get.mjs" "$@"; fi
