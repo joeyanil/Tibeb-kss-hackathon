@@ -28,7 +28,7 @@ export function migrate(state) {
 export function startServer({ port, state, vars, ip = '127.0.0.1', onLine }) {
   const a = [wranglerBin, 'dev', '-c', 'wrangler.demo.jsonc', '--port', String(port), '--ip', ip, '--persist-to', state];
   for (const [k, v] of Object.entries(vars)) a.push('--var', `${k}:${v}`);
-  const proc = spawn(process.execPath, a, { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const proc = spawn(process.execPath, a, { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32', windowsHide: true });
   const log = [];
   let rest = '';
   const keep = d => {
@@ -59,9 +59,20 @@ export function migrateAsync(state) {
   });
 }
 
-// Stops the server and everything it started (also on Windows)
-export function killTree(proc) {
-  if (!proc || proc.exitCode !== null) return;
-  if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
-  else proc.kill();
+// Stops the server and everything it started, and waits until it is really gone (also on Windows)
+function signalTree(proc, sig) {
+  try {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-proc.pid, sig);
+  } catch { /* already gone */ }
 }
+export async function stopServer(proc) {
+  if (!proc || proc.pid == null) return;
+  const gone = () => proc.exitCode !== null || proc.signalCode !== null;
+  if (!gone()) signalTree(proc, 'SIGTERM');
+  const t0 = Date.now();
+  while (!gone() && Date.now() - t0 < 4000) await new Promise(r => setTimeout(r, 80));
+  signalTree(proc, 'SIGKILL'); // anything left in the group (workerd, esbuild)
+}
+// Last resort, synchronous: used when this process is exiting
+export function killNow(proc) { if (proc && proc.pid != null) signalTree(proc, 'SIGKILL'); }

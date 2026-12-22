@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import net from 'node:net';
 import os from 'node:os';
 import readline from 'node:readline';
-import { root, preflight, migrateAsync, startServer, waitUp, killTree } from './wr.mjs';
+import { root, preflight, migrateAsync, startServer, waitUp, stopServer, killNow } from './wr.mjs';
 import { c, isTTY, gradient, LOGO, bar, Tasks, panel, screen, cols, pad, clip } from './ui.mjs';
 
 preflight();
@@ -174,13 +174,14 @@ async function boot() {
   events = []; requests = 0; upAt = Date.now(); phase = 'dash';
 }
 
-function quit() {
+async function quit() {
   if (quitting) return; quitting = true;
-  killTree(srv && srv.proc); screen.leave();
+  if (isTTY && phase === 'dash') { note = c.yellow('Stopping the server...'); render(); }
+  await stopServer(srv && srv.proc); screen.leave();
   console.log('\n  ' + gradient('Tibeb KSS') + ' demo stopped. Your demo data is kept.\n  Start it again with:  ' + c.bold('npm run demo') + c.gray('   (clean slate: npm run demo:reset)') + '\n');
   process.exit(0);
 }
-process.on('SIGINT', quit); process.on('SIGTERM', quit); process.on('exit', () => killTree(srv && srv.proc));
+process.on('SIGINT', quit); process.on('SIGTERM', quit); process.on('SIGHUP', quit); process.on('exit', () => killNow(srv && srv.proc));
 
 if (args.has('--reset')) rmSync(STATE, { recursive: true, force: true });
 if (isTTY) { screen.enter(); setInterval(render, 90); process.stdout.on('resize', render); } else console.log('\n  Tibeb KSS demo: getting ready...');
@@ -194,7 +195,7 @@ if (isTTY && process.stdin.isTTY) {
     else if (k.name === 'l') view = view === 'log' ? 'activity' : 'log';
     else if (k.name === 'r') {
       if (Date.now() - resetAsked < 4000) {
-        resetAsked = 0; note = ''; quitting = true; killTree(srv.proc); await new Promise(r => setTimeout(r, 800)); quitting = false;
+        resetAsked = 0; note = ''; quitting = true; await stopServer(srv.proc); quitting = false;
         rmSync(STATE, { recursive: true, force: true }); await boot();
       } else { resetAsked = Date.now(); note = c.yellow('This deletes all demo data. Press R again to confirm.'); setTimeout(() => { if (Date.now() - resetAsked >= 3900) note = ''; }, 4100); }
     }
