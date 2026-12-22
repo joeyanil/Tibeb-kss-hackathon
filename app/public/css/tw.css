@@ -1,0 +1,97 @@
+/* Tibeb working page + floating pill (from the owner's design) */
+/* message: small logo + name on the left, everything under it starts at the left edge */
+.tw-msg{margin-top:18px}
+.tw-head{display:flex;align-items:center;gap:10px;padding-left:2px}
+.tw-av{position:relative;flex:none;width:28px;height:28px;margin:8px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.tw-av img{width:20px;height:20px;display:block}
+.tw-av::before,.tw-av::after{content:"";position:absolute;border-radius:50%;border:2px solid transparent;opacity:0;transition:opacity .4s}
+.tw-av::before{top:-5px;right:-5px;bottom:-5px;left:-5px;border-top-color:var(--gold);border-right-color:rgba(245,179,22,.28)}
+.tw-av::after{top:-9px;right:-9px;bottom:-9px;left:-9px;border-bottom-color:#6F94FF;border-left-color:rgba(111,148,255,.25)}
+.tw-on .tw-av::before{opacity:1;animation:spin 1.1s linear infinite}
+.tw-on .tw-av::after{opacity:1;animation:spin 1.9s linear infinite reverse}
+.tw-body{min-width:0;margin-top:2px}
+.tw-who{display:flex;align-items:center;gap:8px;font:800 15px var(--font);color:var(--ink)}
+.tw-live{display:none;align-items:center;gap:6px;font:700 12.5px var(--font);color:var(--blue-600)}
+.tw-on .tw-live{display:inline-flex}
+.tw-live i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:twp 1.2s ease-in-out infinite}
+@keyframes twp{50%{transform:scale(1.7);opacity:.45}}
+.tw-say{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.tw-say.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-3px;background:var(--blue);animation:twc .8s steps(2) infinite}
+@keyframes twc{50%{opacity:0}}
+/* steps, like tool calls: small and quiet */
+.tw-card{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;animation:in .3s var(--ease)}
+.tw-card[hidden]{display:none}
+.tw-sum{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;padding:0 12px;font-weight:700;font-size:13.5px;color:var(--ink-2);text-align:left}
+.tw-sum[hidden]{display:none}
+.tw-sum .n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.tw-sum .n.pop{animation:twpop .5s var(--ease)}
+@keyframes twpop{40%{transform:scale(1.35)}}
+.tw-sum svg{margin-left:auto;width:16px;height:16px;transform:rotate(90deg);transition:transform .2s;color:var(--ink-3)}
+.tw-sum[aria-expanded=true] svg{transform:rotate(-90deg)}
+.tw-list{list-style:none;margin:0;padding:0 12px 4px;border-top:1px solid var(--line);display:grid;max-height:340px;overflow:auto}
+.tw-list[hidden]{display:none}
+.tw-list li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.tw-list li:first-child{border-top:0}
+.tw-list li>span{flex:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.tw-list li>span svg{width:10px;height:10px;stroke-width:4}
+.tw-list li div{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tw-list li b{font-size:13px;font-weight:700}.tw-list li small{font-size:12px;color:var(--ink-3)}
+.tw-list li em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tw-run{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s var(--ease),opacity .25s;border-top:1px solid var(--line)}
+.tw-run[hidden]{display:none}
+.tw-sum[hidden]+.tw-list[hidden]+.tw-run{border-top:0}
+.tw-run>div{overflow:hidden;min-height:0}
+.tw-run .tw-in{padding:10px 12px;display:grid;gap:7px}
+.tw-run.fin{grid-template-rows:0fr;opacity:0}
+.tw-run .top{display:flex;align-items:center;gap:10px}
+.tw-spin{flex:none;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--blue-100);border-top-color:var(--blue);animation:spin .9s linear infinite;display:grid;place-items:center}
+.tw-run.ok .tw-spin{animation:none;border:0;background:var(--ok);color:#fff}
+.tw-run.ok .tw-spin svg{width:11px;height:11px;stroke-width:4;display:block!important}
+.tw-run .tt{min-width:0;flex:1}.tw-run .tt b{display:block;font-size:14px;line-height:1.3}.tw-run .tt small{display:block;font:700 11.5px var(--font);color:var(--ink-3);margin-top:1px}
+.tw-run .jbar{height:4px;margin:0}
+@keyframes twf{from{opacity:0;transform:translateY(4px)}}
+.tw-sheen{position:relative;overflow:hidden}
+.tw-sheen u{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);background-size:60px 100%;background-repeat:no-repeat;animation:twsh 1.4s linear infinite}
+@keyframes twsh{from{background-position:-60px 0}to{background-position:260px 0}}
+.tw-ideas{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tw-ideas span{background:var(--blue-50);color:var(--blue-600);font-weight:700;font-size:12px;padding:3px 9px;border-radius:99px;animation:twpop .5s var(--ease)}
+.tw-ideas small{width:100%;font:800 10.5px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.tw-foot{display:flex;align-items:center;gap:10px;margin-top:14px;font:700 12px var(--font);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tw-foot .jbar{flex:1;margin:0;height:5px}
+.tw-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tw-act .btn{min-height:48px;font-size:16px}
+/* floating pill when you leave the page */
+.tw-pill .tw-av{margin:8px 10px 8px 6px}.tw-pill.tw-ready .tw-av{background:var(--navy-2)}
+.tw-pill{position:fixed;left:0;right:0;margin:0 auto;width:max-content;text-align:left;white-space:nowrap;bottom:calc(24px + var(--safe-b));z-index:95;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);padding:9px 16px 9px 10px;border-radius:99px;background:var(--navy);color:#fff;box-shadow:0 14px 28px rgba(7,20,80,.4);font-weight:700;font-size:14px;animation:in .3s var(--ease)}
+.tw-pill[hidden]{display:none}
+.tw-pill small{display:block;font-weight:600;font-size:12px;color:#B9C9F3;margin-top:1px}
+.tw-pill.tw-ready{background:var(--gold);color:var(--navy-2)}.tw-pill.tw-ready small{color:#6B4700}
+@media (prefers-reduced-motion:reduce){.tw-on .tw-av::before,.tw-on .tw-av::after,.tw-sheen u,.tw-live i,.tw-spin{animation:none}.tw-say.typing::after{animation:none}}
+
+/* live line under the step: two lines, then tap to read all of it; never makes the card jump */
+.tw-tick{display:block;width:100%;text-align:left;padding:0;font:500 12.5px/1.4 var(--font);color:var(--ink-2);min-height:35px;max-height:35px;overflow:hidden;overflow-wrap:anywhere;word-break:normal;hyphens:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;cursor:pointer;animation:twf .35s var(--ease)}
+.tw-tick:empty{display:none}
+.tw-tick.open{display:block;max-height:132px;overflow:auto;-webkit-line-clamp:unset}
+.tw-run .tt b,.tw-run .tt small{overflow-wrap:anywhere}
+.tw-list li div{overflow-wrap:anywhere}.tw-list li b{min-width:0}
+.tw-say,.tw-who,.lfile .meta b,.hd .who b{overflow-wrap:anywhere}
+
+/* in the real app */
+.tw-msg{margin-top:18px}
+.tw-pill{left:12px;right:auto;margin:0;width:max-content;max-width:calc(100vw - 92px);bottom:calc(92px + var(--safe-b));text-decoration:none}
+.tw-pill>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:900px){.tw-pill{left:284px;bottom:24px}}
+.tw-pill.tw-on .tw-av{margin:8px 10px 8px 6px}
+.chip.tw-c{background:var(--blue-50);color:var(--blue-600)}
+
+.tw-ideas span.more{background:none;color:var(--ink-3);padding:3px 4px}
+/* ask Tibeb (from the owner's design) */
+.tw-thread{display:grid;gap:4px;margin-top:10px}
+.tw-you{justify-self:end;margin:6px 0 0;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--blue);color:#fff;font-weight:700;font-size:14.5px;max-width:92%;overflow-wrap:anywhere}
+.tw-ask{margin-top:12px}
+#twForm{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface)}
+#twForm:focus-within{border-color:var(--blue)}
+#twForm input{flex:1;min-width:0;min-height:40px;font:600 15px var(--font);color:var(--ink);background:none;border:0;outline:0}
+#twForm button{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--navy-2);display:grid;place-items:center}
+#twForm button svg{width:18px;height:18px}
+.tw-spin svg{display:none}

@@ -1,0 +1,67 @@
+/* =====================================================================
+   TIBEB KSS  -  student, first visit  (welcome > setup > ready > home)
+   Palette comes from the school logo: deep navy, royal blue, gold.
+   Green and red are reserved for right / wrong answers only.
+   No external fonts or libraries: the file opens anywhere.
+   ===================================================================== */
+:root{
+  --navy:#0A1D6B; --navy-2:#071450; --blue:#1A47C9; --blue-600:#153BA8; --blue-100:#DCE6FB; --blue-50:#EEF2FC;
+  --gold:#F5B316; --gold-600:#D99A06; --gold-50:#FFF3D1; --gold-ink:#6B4700;
+  --fill:#EEF1FB; --surface-2:#F4F6FD; --bg:#EEECE5; --surface:#FFFFFF; --ink:#0B1233; --ink-2:#444B6C; --ink-3:#575E7D; --line:#E2DFD4; --line-2:#CDC9BB;
+  --ok:#14804A; --ok-50:#E3F5EB; --bad:#C23A2B; --bad-50:#FCEAE7;
+  --r-sm:12px; --r:18px; --r-lg:26px;
+  --shadow-1:0 1px 2px rgba(40,36,20,.06),0 4px 14px rgba(40,36,20,.05);
+  --shadow-2:0 16px 36px rgba(10,29,107,.16),0 3px 8px rgba(10,29,107,.08);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Noto Sans Ethiopic",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --ring:var(--blue);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .12s var(--ease),background .15s,box-shadow .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:var(--navy-2);box-shadow:0 3px 0 var(--gold-600)}
+.btn.gold:hover{background:#FFC02E}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--navy)}
+.btn.blue:hover{background:var(--blue-600)}
+.btn.ghost{background:var(--surface);border:1.5px solid var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-3)}
+.btn.link{min-height:48px;padding:0 14px;font-weight:600;font-size:15.5px;color:var(--blue);background:none}
+.btn.link:hover{text-decoration:underline}
+.btn[disabled]{background:#E4E9F5;color:#6B7590;box-shadow:none;cursor:not-allowed}
+.btn.block{width:100%}
+.icon-btn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.icon-btn:hover{border-color:var(--line-2)}
+
+/* ---------- shared ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-1)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--blue-50);color:var(--blue-600);font-size:13px;font-weight:700}
+.chip.gold{background:var(--gold-50);color:var(--gold-ink)}
+.chip.w{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.bar{height:8px;border-radius:99px;background:var(--blue-100);overflow:hidden;position:relative}
+.bar>i{position:absolute;top:0;bottom:0;left:0;inset:0 auto 0 0;border-radius:99px;background:var(--blue);transition:width .6s var(--ease)}
+.sk{display:block;border-radius:10px;background:linear-gradient(90deg,rgba(10,29,107,.11) 25%,rgba(10,29,107,.22) 37%,rgba(10,29,107,.11) 63%);background-size:400% 100%;animation:sk 1.35s ease infinite}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.page{animation:in .32s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.banner{display:none;align-items:center;gap:10px;padding:10px 16px;background:var(--gold);color:var(--navy-2);font-weight:700;font-size:14.5px;position:sticky;top:0;z-index:50}
+.banner.show{display:flex}
+
+
+html[data-theme=dark] .sk{background:linear-gradient(90deg,rgba(255,255,255,.08) 25%,rgba(255,255,255,.18) 37%,rgba(255,255,255,.08) 63%);background-size:400% 100%}
+
+a,button,[role=button],[role=radio],[role=switch],[role=menuitem],input,select,textarea,summary,label{touch-action:manipulation}

@@ -1,0 +1,17 @@
+# Tibeb KSS: only the public welcome page is meant to appear in search.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot
+Disallow: /reset/
+Disallow: /confirm/
+Disallow: /invite/
+Disallow: /setup
+Disallow: /practice/
+Disallow: /test/
+Disallow: /subject/
+Disallow: /ready
+
+Sitemap: https://tibeb.kssedu.workers.dev/sitemap.xml

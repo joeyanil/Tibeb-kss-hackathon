@@ -1,0 +1,26 @@
+{
+  "name": "tibeb-kss",
+  "version": "0.31.8",
+  "private": true,
+  "type": "module",
+  "description": "Tibeb KSS: AI practice and mastery platform for Kilinto Secondary School",
+  "license": "MIT",
+  "author": "Joey Anley",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "demo:reset": "node scripts/demo.mjs --reset",
+    "start": "node scripts/demo.mjs",
+    "test": "node test/unit.mjs && node scripts/test-e2e.mjs",
+    "test:unit": "node test/unit.mjs",
+    "db:remote": "wrangler d1 migrations apply tibeb-kss --remote",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "unpdf": "^3.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

@@ -10,8 +10,54 @@
 <a href="https://tibeb.kssedu.workers.dev"><img src="https://img.shields.io/badge/LIVE_SITE-tibeb.kssedu.workers.dev-22C55E?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0B1020" alt="Live site"></a>
 <a href="docs/Tibeb%20KSS%20-%20Proposal.pdf"><img src="https://img.shields.io/badge/PROPOSAL-PDF-8B5CF6?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=0B1020" alt="Proposal PDF"></a>
 <a href="docs/Tibeb%20KSS%20-%20Presentation.pptx"><img src="https://img.shields.io/badge/PRESENTATION-PPTX-38BDF8?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white&labelColor=0B1020" alt="Presentation"></a>
+<a href="#try-it"><img src="https://img.shields.io/badge/RUN_IT_YOURSELF-one_command-F59E0B?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0B1020" alt="Run it yourself"></a>
 
 </div>
+
+<br>
+
+<a id="try-it"></a>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-tryit-dark.svg">
+  <img alt="Try It Two Ways" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+### Option A. Use the live platform
+
+Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.workers.dev)** on a phone or computer.
+
+- **Student:** tap **Start practising**, enter a name, grade and section, and pick a topic. No account and no email.
+- **Teacher:** teacher accounts on the live site are invite-only, because it runs a real school pilot with real student and teacher data. To try the teacher side, use Option B, which comes with a ready demo teacher.
+
+### Option B. Run your own copy (everything, including teacher and owner)
+
+One command. It needs only [Node.js 20+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
+
+**macOS / Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/install.sh | sh
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/install.ps1 | iex
+```
+
+The command checks your computer, downloads the app (only the app, about 1.5 MB, every file checked against GitHub's checksums), installs it, builds a local database, creates demo data, starts the server and opens your browser. The terminal shows each step with live progress, then a dashboard with your link and the demo accounts. Run the same command later to update. Press **Q** to stop.
+
+| Role | How to sign in |
+|---|---|
+| Student | No account: **Start practising**, then Grade 9, Section A or B |
+| Teacher | `teacher@tibeb.demo` / `Demo-Teacher-2026!` |
+| Owner | `owner@tibeb.demo` / `Demo-Owner-2026!` |
+
+**What comes with the demo:** three published Grade 9 lessons (Biology, Physics, Chemistry), six demo students with practice history so the teacher's Insights are not empty, and four sample files in [`app/demo-files`](app/demo-files/) to upload as the teacher. Offline, the app uses a built-in sample question writer. The live platform uses real AI.
+
+Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `git clone` this repo, then `cd app && npm install && npm run demo`. To host your own copy on Cloudflare, see the [deployment guide](app/DEPLOY.md).
 
 <br>
 
@@ -186,7 +232,20 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, and presentation** for hackathon judges and the school's pilot review, plus a trimmed **source code review copy** in [`/source`](source/). The review copy leaves out sign-in, the owner area, database files and settings to protect student and teacher data, and it is not meant to be run. The full production code stays in a private repository while the school pilot is live, and the app itself is fully functional and public at the live link above. All code is © 2026 Joey Anley, all rights reserved, shared for judging only. See [LICENSE](LICENSE) and [JUDGING-NOTICE.md](JUDGING-NOTICE.md).
+This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email, for the school's pilot. Student and teacher data never leave that live system, and the demo uses only fictional accounts and data on your own computer.
+
+```text
+.
+├── app/        the platform: website, API, migrations, tests, demo data
+├── docs/       proposal (PDF) and presentation (PPTX)
+├── media/      demo video and GIF
+├── screenshots/
+├── art/        README graphics
+├── get.mjs     the installer (install.sh and install.ps1 call it)
+└── LICENSE     MIT, with a short note on names and branding
+```
+
+Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit, and do not use the Tibeb KSS name or the school's name to suggest your own work is the original.
 
 <br>
 

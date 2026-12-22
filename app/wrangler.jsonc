@@ -1,0 +1,42 @@
+{
+  // Used by `npm run deploy` (your own Cloudflare account). See DEPLOY.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tibeb-kss",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The website (public/) is served by the same Worker as the API (/api/*).
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/*", "!/css/*", "!/js/*", "!/img/*"]
+  },
+
+  // Step 1 of DEPLOY.md creates this database. Paste its id here.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tibeb-kss", "database_id": "PASTE-YOUR-D1-DATABASE-ID", "migrations_dir": "migrations" }
+  ],
+
+  // Cloudflare's own AI (free tier) is the last fallback after Groq and Gemini.
+  "ai": { "binding": "AI" },
+
+  // Runs every minute: moves along AI jobs that nobody is watching.
+  "triggers": { "crons": ["* * * * *"] },
+
+  "observability": { "enabled": true },
+  "keep_vars": true,
+
+  "vars": {
+    "SCHOOL_NAME": "Kilinto Secondary School",
+    "SCHOOL_SHORT": "KSS",
+    "AI_ORDER": "groq,gemini,cloudflare",
+    // Only used when BREVO_API_KEY is set. The sender must be verified in Brevo.
+    "MAIL_FROM": "Tibeb KSS <you@example.com>"
+  }
+
+  // Secrets (set with `npx wrangler secret put NAME`, NEVER in this file):
+  //   OWNER_EMAIL, OWNER_PASSWORD, GROQ_API_KEY, GEMINI_API_KEY (recommended),
+  //   GROQ_API_KEY_2, BREVO_API_KEY, GOOGLE_CLIENT_ID (optional)
+}

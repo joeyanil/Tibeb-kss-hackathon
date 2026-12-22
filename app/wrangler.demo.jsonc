@@ -1,0 +1,22 @@
+{
+  // Used by `npm run demo` and `npm test`. Runs fully on your computer: no Cloudflare account, no cloud services.
+  "name": "tibeb-kss-demo",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/*", "!/css/*", "!/js/*", "!/img/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tibeb-kss", "database_id": "local-demo", "migrations_dir": "migrations" }
+  ],
+  "vars": {
+    "SCHOOL_NAME": "Kilinto Secondary School",
+    "SCHOOL_SHORT": "KSS",
+    "AI_ORDER": "groq,gemini,cloudflare",
+    "MAIL_FROM": "Tibeb KSS <no-reply@example.com>"
+  }
+}

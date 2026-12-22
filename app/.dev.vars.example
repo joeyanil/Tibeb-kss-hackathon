@@ -1,0 +1,4 @@
+# OPTIONAL. The demo works without this file, using built-in sample questions.
+# To try real AI instead, copy this file to .dev.vars and add a free key. Never commit .dev.vars.
+# GROQ_API_KEY=
+# GEMINI_API_KEY=

@@ -1,0 +1,21 @@
+# Tibeb KSS one-line installer for Windows (PowerShell).
+#   irm https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/install.ps1 | iex
+$ErrorActionPreference = 'Stop'
+$url = if ($env:TIBEB_GET_URL) { $env:TIBEB_GET_URL } else { 'https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/get.mjs' }
+
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+  Write-Host "`n  Node.js is not installed.`n  Install the LTS version from https://nodejs.org, then run this command again.`n" -ForegroundColor Yellow
+  return
+}
+$major = [int](node -p "process.versions.node.split('.')[0]")
+if ($major -lt 20) {
+  Write-Host "`n  Node.js 20 or newer is needed (you have $(node -v)).`n  Install the LTS version from https://nodejs.org, then run this command again.`n" -ForegroundColor Yellow
+  return
+}
+$tmp = Join-Path ([System.IO.Path]::GetTempPath()) 'tibeb-get.mjs'
+try { Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing }
+catch {
+  Write-Host "`n  Could not download the installer from GitHub.`n  Check your connection. If the repository is still private, ask Joey for access.`n" -ForegroundColor Yellow
+  return
+}
+node $tmp

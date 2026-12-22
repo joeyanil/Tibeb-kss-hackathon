@@ -1,15 +1,30 @@
-Copyright (c) 2026 Joey Anley. All rights reserved.
+MIT License
 
-This source code is shared only so that the judges of the AI Generation Club
-AIGEN Hackathon can review the project. No other licence is granted.
+Copyright (c) 2026 Joey Anley
 
-Reading the code and summarizing it for judging, including with AI-assisted
-tools, is allowed. Without prior written permission from the copyright holder,
-you may not copy, modify, distribute, publish, sublicense, sell, or use this
-code (or any part of it) in any product or service, and you may not use it to
-train or fine-tune any AI model.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-The Tibeb KSS name and the live service at tibeb.kssedu.workers.dev are not
-licensed for reuse.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-The code is provided "as is", without warranty of any kind.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Names and branding
+
+The MIT licence above covers the code. It does not give you the right to use
+the name "Tibeb KSS", its logo, the name or logo of Kilinto Secondary School,
+or the name of Joey Anley in a way that suggests you made this project, or
+that the author or the school supports your work or product. If you share or
+build on this code, please keep the copyright notice and credit the original
+project.

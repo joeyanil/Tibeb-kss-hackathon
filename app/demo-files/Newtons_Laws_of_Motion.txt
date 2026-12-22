@@ -1,0 +1,19 @@
+Newton's Laws of Motion
+
+The First Law: Inertia
+
+An object stays at rest, or keeps moving in a straight line at a steady speed, unless a force acts on it. This property of matter is called inertia. A passenger lurches forward when a bus brakes suddenly because the body tends to keep moving.
+
+The Second Law: Force and Acceleration
+
+The acceleration of an object depends on the force acting on it and on its mass. The relationship is written as force equals mass multiplied by acceleration. A heavier object needs a bigger force than a lighter object to speed up by the same amount.
+
+Force is measured in newtons. One newton is the force that gives a mass of one kilogram an acceleration of one metre per second squared.
+
+The Third Law: Action and Reaction
+
+When one object pushes on another, the second object pushes back on the first with an equal force in the opposite direction. A rocket moves upward because it pushes hot gas downward, and the gas pushes the rocket upward.
+
+Everyday Examples
+
+A football keeps rolling until friction slows it down. A loaded cart is harder to push than an empty cart. A swimmer moves forward by pushing the water backward.

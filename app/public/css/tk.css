@@ -1,0 +1,66 @@
+/* Subject medals (from the owner's design). Header card rules come in the next step. */
+/* ===== subject row: your original row, medal buttons ===== */
+.sj{width:88px}
+.sj .c{width:74px;height:74px;background:none;border:0;box-shadow:none;border-radius:50%;overflow:visible}
+.sj .c svg{width:100%;height:auto;display:block;overflow:visible}
+.sj:hover .c{box-shadow:none;filter:drop-shadow(0 8px 10px rgba(60,80,200,.28))}
+.sj[aria-current] .c{background:none;box-shadow:none;filter:drop-shadow(0 6px 12px rgba(245,179,22,.65))}
+.sj[aria-current] .n{color:#B87800}
+html[data-theme=dark] .sj[aria-current] .n{color:#F6CB57}
+
+/* ===== top card (from the owner's design) ===== */
+/* ===== top card: same size as the original header ===== */
+.tk-hd{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;padding:9px 8px 9px 12px;margin-top:2px}
+.tk-hd button,.tk-hd a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+.tk-card{position:absolute;inset:0;border-radius:26px;background:linear-gradient(170deg,#FDFDFF 0%,#F1F2FF 55%,#E6E9FD 100%);box-shadow:0 10px 22px rgba(90,104,200,.22),0 2px 5px rgba(90,104,200,.12),inset 0 2px 3px #fff,inset 0 -3px 6px rgba(130,140,220,.14)}
+.tk-hd>*:not(.tk-card):not(.tk-swoosh){position:relative}
+.tk-swoosh{position:absolute;left:-3px;top:-10px;width:78px;height:52px;pointer-events:none;overflow:visible}
+.tk-sky{width:40px;height:38px;overflow:visible}
+.tk-sky .sc{display:none}.tk-hd[data-time=morn] .s-morn,.tk-hd[data-time=aft] .s-aft,.tk-hd[data-time=eve] .s-eve,.tk-hd[data-time=night] .s-night{display:inline}
+.tk-back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0A1A70;box-shadow:0 4px 10px rgba(80,90,180,.25)}
+.tk-back svg{width:20px;height:20px}
+.tk-hello{min-width:0;overflow:hidden}
+.tk-hello small{display:block;font-size:12.5px;line-height:1.2;font-weight:700;color:#4B5592;white-space:nowrap}
+.tk-hello b{display:flex;align-items:center;gap:5px;font-size:20px;line-height:1.15;font-weight:800;color:#0A1A70;letter-spacing:-.01em}
+.tk-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-wave{flex:none;font-size:16px;font-style:normal;transform-origin:70% 80%;animation:tk-wave 2.6s ease-in-out 2}
+@keyframes tk-wave{0%,60%,100%{transform:none}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.tk-me{position:relative;display:block;width:52px;height:44px}
+.tk-ava{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:2.5px solid #fff;background:#FFC01F;overflow:hidden;box-shadow:0 4px 10px rgba(80,90,180,.28)}
+.tk-ava .ava{width:100%;height:100%;box-shadow:none;border-radius:0}.tk-ava .ph,.tk-ava img{display:block;width:100%;height:100%;object-fit:cover}
+.tk-chev{position:absolute;right:0;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0A1A70;display:grid;place-items:center;box-shadow:0 3px 8px rgba(80,90,180,.28)}
+.tk-chev svg{width:55%;height:55%;transition:transform .2s}
+.tk-me[aria-expanded=true] .tk-chev svg{transform:rotate(180deg)}
+.tk-grade{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:10.5px;font-weight:600;color:#4D5791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-grade svg{display:none}
+.tk-grade p{display:flex;align-items:center;gap:4px;min-width:0}
+.tk-grade i{width:3px;height:3px;border-radius:50%;background:currentColor;flex:none}
+html[data-theme=dark] .tk-card{background:linear-gradient(170deg,#1C254A,#131A33);box-shadow:0 14px 28px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.08)}
+html[data-theme=dark] .tk-hello small,html[data-theme=dark] .tk-grade{color:#B6C0E8}
+html[data-theme=dark] .tk-hello b{color:#F1F4FF}
+html[data-theme=dark] .tk-ava{border-color:#2A3562}
+html[data-theme=dark] .tk-chev,html[data-theme=dark] .tk-back{background:#222C55;color:#F1F4FF}
+/* ===== profile menu, smaller ===== */
+/* compact profile menu: about 60% of the original */
+.pm{width:min(210px,calc(100vw - 16px))!important;padding:0 5px 5px;border-radius:20px;max-height:calc(100dvh - 120px)}
+.pm-me{gap:8px;padding:8px 6px 8px 9px;margin:0 -5px;border-radius:20px 20px 0 0}
+.pm-me .ava,.pm-me .ava.l{width:30px;height:30px;margin:0;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--gold)}
+.pm-me b{font-size:13.5px}.pm-me small{font-size:11px;margin-top:0}
+.pm-me small:nth-of-type(n+2){display:none}
+.pm-x{width:24px;height:24px}.pm-x svg{width:12px;height:12px}
+.pm-i{min-height:32px;gap:8px;padding:0 8px;border-radius:10px;font-size:13px}
+.pm-i svg{width:16px;height:16px}.pm-i small{font-size:11px;max-width:70px}
+.pm hr{margin:3px 5px}
+.th-seg{padding:2px;margin:2px 1px 3px;border-radius:10px;gap:2px}.th-seg button{min-height:28px;font-size:11.5px;gap:3px;border-radius:8px}.th-seg button svg{width:12px;height:12px}
+/* extras for the real app */
+.sj .k{font-size:10.5px;margin-top:-5px}
+.tk-ava{display:grid;place-items:center;font:800 16px var(--font);color:#0A1A70}
+.tk-right{display:flex;align-items:center;gap:8px}
+.tk-right .btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.tk-grade{white-space:nowrap}
+.tk-right .hr{display:flex;align-items:center;gap:8px}
+.tk-ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#17308F,#0A1A70);color:#FFC93C;box-shadow:inset 0 0 0 2px rgba(255,201,60,.55);align-self:center;justify-self:center}
+.tk-ico svg{width:26px;height:26px}
+.tk-sub{margin:2px 0 0;font-size:12px;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn.only{width:42px;min-width:42px;padding:0;justify-content:center;border-radius:50%}
+.btn.only svg{margin:0}
