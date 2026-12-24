@@ -8,9 +8,20 @@
 <br><br>
 
 <a href="https://tibeb.kssedu.workers.dev"><img src="https://img.shields.io/badge/LIVE_SITE-tibeb.kssedu.workers.dev-22C55E?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0B1020" alt="Live site"></a>
+<a href="#try-it"><img src="https://img.shields.io/badge/RUN_IT_YOURSELF-one_command-F59E0B?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0B1020" alt="Run it yourself"></a>
+<br>
 <a href="docs/Tibeb%20KSS%20-%20Proposal.pdf"><img src="https://img.shields.io/badge/PROPOSAL-PDF-8B5CF6?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=0B1020" alt="Proposal PDF"></a>
 <a href="docs/Tibeb%20KSS%20-%20Presentation.pptx"><img src="https://img.shields.io/badge/PRESENTATION-PPTX-38BDF8?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white&labelColor=0B1020" alt="Presentation"></a>
-<a href="#try-it"><img src="https://img.shields.io/badge/RUN_IT_YOURSELF-one_command-F59E0B?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0B1020" alt="Run it yourself"></a>
+
+<br>
+
+<sub><a href="#try-it">Try it</a> · <a href="#demo">Demo video</a> · <a href="#screenshots">Screenshots</a> · <a href="#how-it-works">How it works</a> · <a href="#architecture">Architecture</a> · <a href="#whats-live">What's live</a> · <a href="#developer">Developer</a></sub>
+
+<br>
+
+<p>Tibeb KSS turns a teacher's own notes into practice questions for the students of Kilinto Secondary School.<br>
+Every question quotes the teacher's file, and the server decides every result.<br>
+Built solo by Joey Anley for the AIGEN Hackathon.</p>
 
 </div>
 
@@ -28,12 +39,12 @@
 
 Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.workers.dev)** on a phone or computer.
 
-- **Student:** tap **Start practising**, enter a name, grade and section, and pick a topic. No account and no email.
+- **Student:** tap **Continue as a guest**, enter your name, gender and grade, then pick a topic. No account and no email.
 - **Teacher:** teacher accounts on the live site are invite-only, because it runs a real school pilot with real student and teacher data. To try the teacher side, use Option B, which comes with a ready demo teacher.
 
 ### Option B. Run your own copy (everything, including teacher and owner)
 
-One command. It needs only [Node.js 20+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
+One command, about a minute. It needs only [Node.js 20+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
 
 **macOS / Linux**
 
@@ -47,20 +58,46 @@ curl -fsSL https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/i
 irm https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/install.ps1 | iex
 ```
 
-The command checks your computer, downloads the app (only the app, about 1.5 MB, every file checked against GitHub's checksums), installs it, builds a local database, creates demo data, starts the server and opens your browser. The terminal shows each step with live progress, then a dashboard with your link and the demo accounts. Run the same command later to update. Press **Q** to stop.
+**What the command does**
+
+1. Checks your computer (Node.js version, a writable folder).
+2. Downloads only the app (about 1.5 MB) and checks every file against GitHub's checksums.
+3. Installs the dependencies.
+4. Builds a local database on your disk and starts the server on your computer.
+5. Creates the demo accounts and demo data.
+6. Opens your browser and shows a live dashboard in the terminal.
+
+Run the same command later to update. Press **Q** in the terminal to stop. Your demo data is kept between runs (press **R** in the dashboard to reset it). On Windows, use PowerShell rather than Command Prompt.
+
+**What you will see**
+
+<p align="center"><img src="screenshots/terminal-dashboard.png" width="760" alt="The terminal dashboard: website link, demo accounts, demo data and a live activity feed"></p>
+
+<details>
+<summary>The installer and setup screens</summary>
+<br>
+<p align="center"><img src="screenshots/terminal-install.png" width="760" alt="The installer checking the computer, downloading the app and installing dependencies"></p>
+<p align="center"><img src="screenshots/terminal-setup.png" width="760" alt="Setup progress: local database, server and demo data"></p>
+</details>
+
+**Sign in on your own copy** (these accounts exist only on your computer)
 
 | Role | How to sign in |
 |---|---|
-| Student | No account: **Start practising**, then Grade 9, Section A or B |
-| Teacher | `teacher@tibeb.demo` / `Demo-Teacher-2026!` |
-| Owner | `owner@tibeb.demo` / `Demo-Owner-2026!` |
+| Student | Tap **Continue as a guest**, then pick Grade 9 and Section A or B |
+| Teacher | Tap **Log in with email**: `teacher@tibeb.demo` / `Demo-Teacher-2026!` |
+| Owner | Tap **Log in with email**: `owner@tibeb.demo` / `Demo-Owner-2026!` |
 
-**What comes with the demo:** three published Grade 9 lessons (Biology, Physics, Chemistry), six demo students with practice history so the teacher's Insights are not empty, and four sample files in [`app/demo-files`](app/demo-files/) to upload as the teacher. Offline, the app uses a built-in sample question writer. The live platform uses real AI.
+**What comes with the demo:** three published Grade 9 lessons (Biology, Physics, Chemistry), six demo students with practice history so the teacher's Insights are not empty, and four sample files in [`app/demo-files`](app/demo-files/) to upload as the teacher.
 
-Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `git clone` this repo, then `cd app && npm install && npm run demo`. To host your own copy on Cloudflare, see the [deployment guide](app/DEPLOY.md).
+> [!NOTE]
+> On your own copy, email is off (accounts are confirmed automatically) and the AI is a built-in sample question writer, so the questions are simpler. The live platform uses real AI and real email.
+
+Prefer to read the code first? Everything is in [`app/`](app/). If the one-line command is blocked on your network, start it by hand: `git clone` this repo, then `cd app && npm install && npm run demo`. To host your own copy on Cloudflare, see the [deployment guide](app/DEPLOY.md).
 
 <br>
 
+<a id="demo"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-demo-dark.svg">
@@ -87,6 +124,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `g
 
 <br>
 
+<a id="screenshots"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-screenshots-dark.svg">
@@ -96,17 +134,28 @@ Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `g
 
 <div align="center">
 
-| Desktop | Phone |
-|---|---|
-| ![Desktop landing page](screenshots/desktop-landing.png) | ![Phone landing page](screenshots/phone-landing.png) |
-| ![Desktop student setup](screenshots/desktop-student-setup.png) | ![Phone student setup](screenshots/phone-student-setup.png) |
+<div align="center">
 
-<sub>Captured by running the app locally (`npm run dev`) at a 1440×900 desktop viewport and a 390×844 phone viewport.</sub>
+<table>
+<tr>
+<td align="center"><img src="screenshots/desktop-landing.png" width="430" alt="Desktop landing page"><br><sub>Landing page, desktop</sub></td>
+<td align="center"><img src="screenshots/desktop-student-setup.png" width="430" alt="Desktop student setup"><br><sub>Student setup, desktop</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/phone-landing.png" width="210" alt="Phone landing page"><br><sub>Landing page, phone</sub></td>
+<td align="center"><img src="screenshots/phone-student-setup.png" width="210" alt="Phone student setup"><br><sub>Student setup, phone</sub></td>
+</tr>
+</table>
+
+<sub>Captured by running the app locally (<code>npm run demo</code>) at a 1440×900 desktop viewport and a 390×844 phone viewport.</sub>
+
+</div>
 
 </div>
 
 <br>
 
+<a id="problem"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-problem-dark.svg">
@@ -120,6 +169,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `g
 
 <br>
 
+<a id="how-it-works"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-whatitdoes-dark.svg">
@@ -142,6 +192,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). Manual start: `g
 
 <br>
 
+<a id="trust"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-trust-dark.svg">
@@ -153,6 +204,7 @@ Every generated question must carry a sentence copied **word-for-word** from the
 
 <br>
 
+<a id="built"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-howbuilt-dark.svg">
@@ -164,6 +216,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <br>
 
+<a id="architecture"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-architecture-dark.svg">
@@ -202,6 +255,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <br>
 
+<a id="whats-live"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-live-dark.svg">
@@ -223,8 +277,12 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 </div>
 
+> [!NOTE]
+> On your own copy (Option B), email is off and the AI is a built-in sample writer. Everything else works the same.
+
 <br>
 
+<a id="repo"></a>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-aboutrepo-dark.svg">
@@ -239,7 +297,7 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 ├── app/        the platform: website, API, migrations, tests, demo data
 ├── docs/       proposal (PDF) and presentation (PPTX)
 ├── media/      demo video and GIF
-├── screenshots/
+├── screenshots/ app and terminal screenshots
 ├── art/        README graphics
 ├── get.mjs     the installer (install.sh and install.ps1 call it)
 └── LICENSE     MIT, with a short note on names and branding
@@ -249,14 +307,15 @@ Released under the [MIT licence](LICENSE). You are welcome to read, run and lear
 
 <br>
 
+<a id="developer"></a>
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/title-team-dark.svg">
-  <img alt="Team" src="art/title-team-light.svg" width="560" style="max-width:100%;height:auto">
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-developer-dark.svg">
+  <img alt="Developer" src="art/title-developer-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 (Section B) Web Design student at Kilinto Secondary School — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI.
+Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 (Section B) Web Design student at Kilinto Secondary School — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI. GitHub: [@joeyanil](https://github.com/joeyanil).
 
 <br>
 

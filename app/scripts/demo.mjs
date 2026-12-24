@@ -42,7 +42,7 @@ function openBrowser() {
 }
 
 // ---------- drawing ----------
-function header() { return ['', '  ' + gradient(LOGO[0]), '  ' + gradient(LOGO[1]) + c.gray('    self-hosted demo  ·  v' + pkg.version), '']; }
+function header() { return ['', '  ' + gradient(LOGO[0]), '  ' + gradient(LOGO[1]) + c.gray('    self-hosted demo  ·  v' + pkg.version), '  ' + gradient(LOGO[2]), '']; }
 function render() {
   if (!isTTY) return;
   const w = cols() - 4, out = header(), narrow = w < 78;
@@ -62,10 +62,10 @@ function render() {
     out.push(...panel([
       { title: 'Open', lines: [row('Website', c.cyan(c.under(url())) + c.gray('   press O to open')), ...lan] },
       { title: 'Try these accounts', lines: [
-        row('Student', narrow ? 'no account: ' + c.bold('Start practising') + ', Grade 9' : 'no account needed: tap ' + c.bold('Start practising') + ', then Grade 9, Section A'),
+        row('Student', narrow ? 'no account: ' + c.bold('Continue as a guest') + ', Grade 9' : 'no account needed: tap ' + c.bold('Continue as a guest') + ', then pick Grade 9'),
         row('Teacher', c.bold(TEACHER.email) + c.gray(narrow ? '  ' : '   password  ') + c.bold(TEACHER.password)),
         row('Owner', c.bold(OWNER.email) + c.gray(narrow ? '    ' : '     password  ') + c.bold(OWNER.password)) ] },
-      { title: 'Demo data', lines: [dataNote || '', row('AI', realAI ? 'real AI (key found in .dev.vars)' : 'built-in sample questions, no keys needed')] },
+      { title: 'Demo data', lines: [row('Data', dataNote || ''), row('AI', realAI ? 'real AI (key found in .dev.vars)' : 'built-in sample questions, no keys needed')] },
       { title: view === 'log' ? 'Server log' : 'Live activity', lines: feed },
       { lines: [c.gray(`running ${clock}   ·   ${requests} requests   ·   port ${PORT}`), '', c.bold('[O]') + ' open   ' + c.bold('[L]') + ' ' + (view === 'log' ? 'activity' : 'server log') + '   ' + c.bold('[R]') + ' reset data   ' + c.bold('[Q]') + ' quit'] },
     ], w));
@@ -203,6 +203,6 @@ if (isTTY && process.stdin.isTTY) {
 }
 try { await boot(); } catch (e) { screen.leave(); console.error('\n  ' + e.message + '\n'); process.exit(1); }
 if (!isTTY) {
-  console.log(`\n  Tibeb KSS is running:  ${url()}\n  Student  no account needed: Start practising, then Grade 9, Section A\n  Teacher  ${TEACHER.email}  ${TEACHER.password}\n  Owner    ${OWNER.email}  ${OWNER.password}\n  Stop     press Ctrl+C\n`);
+  console.log(`\n  Tibeb KSS is running:  ${url()}\n  Student  no account needed: tap Continue as a guest, then pick Grade 9\n  Teacher  ${TEACHER.email}  ${TEACHER.password}\n  Owner    ${OWNER.email}  ${OWNER.password}\n  Stop     press Ctrl+C\n`);
 }
 if (!args.has('--no-open')) openBrowser();

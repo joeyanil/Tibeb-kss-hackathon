@@ -26,9 +26,9 @@ Options for `npm run demo -- <option>`: `--no-open` (do not open the browser), `
 
 | Role | Sign in |
 |---|---|
-| Student | No account. Tap **Start practising**, then use Grade 9, Section A or B |
-| Teacher | `teacher@tibeb.demo` / `Demo-Teacher-2026!` |
-| Owner | `owner@tibeb.demo` / `Demo-Owner-2026!` |
+| Student | No account. Tap **Continue as a guest**, then pick Grade 9 and Section A or B |
+| Teacher | Tap **Log in with email**: `teacher@tibeb.demo` / `Demo-Teacher-2026!` |
+| Owner | Tap **Log in with email**: `owner@tibeb.demo` / `Demo-Owner-2026!` |
 
 Sample lesson files to upload as the teacher are in [`demo-files/`](demo-files/): three text lessons and one PDF.
 

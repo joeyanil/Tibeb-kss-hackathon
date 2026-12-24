@@ -82,7 +82,7 @@ async function main() {
   if (args.includes('--help') || args.includes('-h')) {
     console.log(`\n  Tibeb KSS installer\n\n  Options:\n    --dir <folder>   where to install (default: ${DIR})\n    --reset          start with fresh demo data\n    --no-open        do not open the browser\n    --lan            also allow phones on your Wi-Fi\n    --no-launch      install only\n`); return;
   }
-  console.log('\n  ' + grad('▀█▀ █ █▀▄ █▀▀ █▀▄   █▄▀ █▀ █▀') + '\n  ' + grad(' █  █ █▄▀ ██▄ █▄▀   █ █ ▄█ ▄█') + gray('    installer') + '\n');
+  console.log('\n  ' + grad('╔╦╗╦╔╗ ╔═╗╔╗   ╦╔═╔═╗╔═╗') + '\n  ' + grad(' ║ ║╠╩╗║╣ ╠╩╗  ╠╩╗╚═╗╚═╗') + gray('    installer') + '\n  ' + grad(' ╩ ╩╚═╝╚═╝╚═╝  ╩ ╩╚═╝╚═╝') + '\n');
 
   await step('Checking your computer', async ctx => {
     const major = Number(process.versions.node.split('.')[0]);
