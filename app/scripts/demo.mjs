@@ -28,6 +28,8 @@ const devVars = existsSync(join(root, '.dev.vars')) ? readFileSync(join(root, '.
 const realAI = /^\s*(GROQ_API_KEY|GEMINI_API_KEY)\s*=\s*\S+/m.test(devVars);
 const lanIp = () => Object.values(os.networkInterfaces()).flat().find(i => i && i.family === 'IPv4' && !i.internal)?.address;
 
+const lanHosts = () => Object.values(os.networkInterfaces()).flat().filter(i => i && i.family === 'IPv4' && !i.internal).map(i => i.address).join(',');
+
 let PORT = Number(process.env.PORT || 8787), BASE = '', srv = null, tasks = null, phase = 'boot', view = 'activity', note = '';
 let events = [], rawLog = [], requests = 0, upAt = Date.now(), resetAsked = 0, quitting = false, dataNote = '';
 
@@ -158,7 +160,7 @@ async function boot() {
   tasks.start(2, 'starting the local runtime');
   srv = startServer({
     port: PORT, state: STATE, ip: args.has('--lan') ? '0.0.0.0' : '127.0.0.1',
-    vars: { OWNER_EMAIL: OWNER.email, OWNER_PASSWORD: OWNER.password, ...(realAI ? {} : { AI_STUB: '1' }) },
+    vars: { OWNER_EMAIL: OWNER.email, OWNER_PASSWORD: OWNER.password, ...(realAI ? {} : { AI_STUB: '1' }), ...(args.has('--lan') ? { DEMO_LAN_HOSTS: lanHosts() } : {}) },
     onLine: l => {
       const t = l.replace(/\x1b\[[0-9;]*m/g, '').trim(); if (!t) return;
       rawLog.push(t); if (rawLog.length > 80) rawLog.shift();

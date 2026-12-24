@@ -27,6 +27,16 @@ async function ensureOwner(env) {                       // the first start makes
 
 const SAFE = new Set(['GET', 'HEAD']);
 const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']);
+// `npm run demo -- --lan` lets phones on the same Wi-Fi open the demo by the computer's address, over plain http.
+// Only the demo script sets DEMO_LAN_HOSTS, so a deployed site never takes this path.
+const isLanDemo = (env, url) => url.protocol === 'http:' && String(env.DEMO_LAN_HOSTS || '').split(',').includes(url.hostname);
+// Browsers drop Secure cookies on plain http, and upgrade-insecure-requests would send the CSS and scripts to https.
+function forLanDemo(res) {
+  const r = new Response(res.body, res);
+  const cookie = r.headers.get('set-cookie'); if (cookie) r.headers.set('set-cookie', cookie.replace(/;\s*Secure/i, ''));
+  const csp = r.headers.get('content-security-policy'); if (csp) r.headers.set('content-security-policy', csp.replace(/;\s*upgrade-insecure-requests/i, ''));
+  return r;
+}
 function sameSiteOk(req) {                               // a form on another website must not be able to act for a signed-in user
   if (SAFE.has(req.method)) return true;
   if (req.headers.get('x-tibeb') !== '1') return false;
@@ -44,12 +54,13 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     // The site is HTTPS only. Plain http is sent to https (pages) or refused (API calls), except on the developer's own computer.
-    if (url.protocol !== 'https:' && !LOCAL.has(url.hostname)) {
+    const lanDemo = isLanDemo(env, url);
+    if (url.protocol !== 'https:' && !LOCAL.has(url.hostname) && !lanDemo) {
       if (SAFE.has(req.method) && !url.pathname.startsWith('/api/')) return Response.redirect('https://' + url.host + url.pathname + url.search, 308);
       return hardened(json({ error: { code: 'https_required' } }, 426));
     }
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
-    return hardened(await api(req, env, ctx, url));
+    const res = url.pathname.startsWith('/api/') ? hardened(await api(req, env, ctx, url)) : await env.ASSETS.fetch(req);
+    return lanDemo ? forLanDemo(res) : res;
   },
   async scheduled(event, env, ctx) { return cron(event, env, ctx); }
 };
