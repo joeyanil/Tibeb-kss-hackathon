@@ -333,10 +333,10 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 ├── screenshots/ app and terminal screenshots
 ├── art/        README graphics
 ├── get.mjs     the installer (install.sh and install.ps1 call it)
-└── LICENSE     MIT, with a short note on names and branding
+└── LICENSE     All rights reserved, with permission for judges to evaluate
 ```
 
-Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit.
+© 2026 Joey Anley. All rights reserved. Hackathon judges and organizers may read, run, test and modify this project for evaluation. Any other use, copying or selling needs written permission. See [LICENSE](LICENSE).
 
 <br>
 

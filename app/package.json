@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Tibeb KSS: AI practice and mastery platform for Kilinto Secondary School",
-  "license": "MIT",
+  "license": "SEE LICENSE IN ../LICENSE",
   "author": "Joey Anley",
   "engines": { "node": ">=20" },
   "scripts": {
