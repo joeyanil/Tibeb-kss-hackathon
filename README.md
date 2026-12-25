@@ -19,7 +19,7 @@
 
 <br>
 
-<p>Tibeb KSS turns a teacher's own notes into practice questions for the students of Kilinto Secondary School.<br>
+<p>Tibeb KSS turns a teacher's own notes into practice questions for their students.<br>
 Every question quotes the teacher's file, and the server decides every result.<br>
 Built solo by Joey Anley for the AIGEN Hackathon.</p>
 
@@ -39,7 +39,7 @@ Built solo by Joey Anley for the AIGEN Hackathon.</p>
 
 Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.workers.dev)** on a phone or computer.
 
-- **Student:** tap **Continue as a guest**, enter your name, gender and grade, then pick a topic. No account and no email.
+- **Student:** tap **Continue as a guest**, enter your name, gender and grade, then pick a topic. No account and no email. You can also sign up for a student account to try the whole process from the start.
 - **Teacher:** teacher accounts on the live site are invite-only, because it runs a real school pilot with real student and teacher data. To try the teacher side, use Option B, which comes with a ready demo teacher.
 
 ### Option B. Run your own copy (everything, including teacher and owner)
@@ -323,7 +323,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email, for the school's pilot. Student and teacher data never leave that live system, and the demo uses only fictional accounts and data on your own computer.
+This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email, for a school pilot. Student and teacher data never leave that live system, and the demo uses only fictional accounts and data on your own computer.
 
 ```text
 .
@@ -336,7 +336,7 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 └── LICENSE     MIT, with a short note on names and branding
 ```
 
-Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit, and do not use the Tibeb KSS name or the school's name to suggest your own work is the original.
+Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit, and do not use the Tibeb KSS name to suggest your own work is the original.
 
 <br>
 
@@ -348,7 +348,7 @@ Released under the [MIT licence](LICENSE). You are welcome to read, run and lear
 </picture>
 </div>
 
-Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 (Section B) Web Design student at Kilinto Secondary School — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI. GitHub: [@joeyanil](https://github.com/joeyanil).
+Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 Web Design student — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI. GitHub: [@joeyanil](https://github.com/joeyanil).
 
 <br>
 

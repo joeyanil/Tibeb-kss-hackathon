@@ -28,7 +28,7 @@
 <rect x="48" y="36" width="1104" height="228" rx="22" fill="#FFFFFF" fill-opacity=".55"/>
 <g clip-path="url(#panel)"><rect x="-300" y="26" width="260" height="248" fill="url(#shine)" transform="skewX(-20)"><animateTransform attributeName="transform" type="translate" values="0 0;1700 0;1700 0" keyTimes="0;.45;1" dur="9s" repeatCount="indefinite" additive="sum"/></rect></g>
 <rect x="48.5" y="36.5" width="1103" height="227" rx="22" fill="none" stroke="url(#gs)" stroke-width="1.5"/>
-<g class="r" style="animation-delay:.2s"><text x="100" y="92" font-family="'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="17" fill="#0369A1">~/kilinto-ssa <tspan fill="#475569">$</tspan> ./tibeb --status</text></g>
+<g class="r" style="animation-delay:.2s"><text x="100" y="92" font-family="'Fira Code','SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="17" fill="#0369A1">~/tibeb-kss <tspan fill="#475569">$</tspan> ./tibeb --status</text></g>
 <g class="r" style="animation-delay:.45s"><text x="94" y="168" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="82" font-weight="800" letter-spacing="-3" fill="url(#acc)">Tibeb KSS</text></g>
 <g class="r" style="animation-delay:.8s"><text x="100" y="206" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" fill="#0F172A" fill-opacity=".9">Practice every lesson until you know it.</text></g>
 <g class="r" style="animation-delay:1.1s">
