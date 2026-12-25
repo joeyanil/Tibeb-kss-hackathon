@@ -31,7 +31,7 @@ Built solo by Joey Anley for the AIGEN Hackathon.</p>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-tryit-dark.svg">
-  <img alt="Try It Two Ways" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="Try It In Two Ways" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
