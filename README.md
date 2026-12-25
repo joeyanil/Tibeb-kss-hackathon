@@ -163,9 +163,42 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 </picture>
 </div>
 
-- **Students** re-read notes, which isn't practice — and when an answer is wrong, nobody explains why.
-- **Teachers** have little time to write questions for every lesson, and only find out where the class is stuck after the exam.
-- **General chat tools** can introduce facts the teacher never actually taught.
+### Students read, but don't practise
+
+Hana has a biology test on Friday. She reads her notes on cell division three times and feels ready. In the test, she confuses *mitosis* with *meiosis*. She spent time reading, but never checked if she really understood.
+
+### Teachers don't have time to make questions
+
+Her teacher has many students and many lessons to prepare. Writing 20 good questions for every topic takes a long time. So the teacher may not find out what students didn't understand until the exam.
+
+### General chatbots may not match the lesson
+
+If Hana asks a general AI chatbot, it might teach things her teacher hasn't covered, or explain them differently from the class.
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-helps-dark.svg">
+  <img alt="How It Helps" src="art/title-helps-light.svg" width="632" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+<div align="center">
+
+**From notes to mastery, one lesson from start to finish.**
+
+</div>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/flow-notes-to-mastery-dark.svg">
+  <img alt="1. The teacher uploads the lesson. 2. Tibeb writes questions from it and deletes any without a real source sentence. 3. The teacher checks and publishes. 4. Hana practises on her phone as a guest. 5. Wrong answers are explained and return until correct. 6. A meter shows progress from Level 1 to Mastery. 7. Insights shows the teacher the most missed questions before the exam." src="art/flow-notes-to-mastery-light.svg" width="600" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+> [!TIP]
+> A teacher can also add a **timed test**. Each student gets one try, and the server keeps the time.
 
 <br>
 

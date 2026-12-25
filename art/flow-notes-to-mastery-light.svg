@@ -1,0 +1,46 @@
+<svg width="600" height="1100" viewBox="0 0 600 1100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="From notes to mastery in seven steps">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2FF"/><stop offset="1" stop-color="#F8FAFF"/></linearGradient></defs>
+<style>.f{animation:d 1.6s linear infinite}@keyframes d{to{stroke-dashoffset:-24}}</style>
+<rect width="600" height="1100" rx="24" fill="url(#bg)"/>
+<path class="f" d="M56 114.0 V216.0" stroke="#0284C7" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="24" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="42" width="5" height="92" rx="2.5" fill="#7C3AED"/>
+<circle cx="56" cy="88.0" r="24" fill="#F8FAFF" stroke="#7C3AED" stroke-width="2.5"/><text x="56" y="96.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#7C3AED">1</text>
+<text x="120" y="54" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#7C3AED">TEACHER</text><text x="120" y="83" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Uploads the lesson</text>
+<text x="120" y="112" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">Notes, a PDF, slides or photos</text>
+<text x="120" y="136" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">about cell division.</text>
+<path class="f" d="M56 268.0 V370.0" stroke="#7C3AED" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="178" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="196" width="5" height="92" rx="2.5" fill="#0284C7"/>
+<circle cx="56" cy="242.0" r="24" fill="#F8FAFF" stroke="#0284C7" stroke-width="2.5"/><text x="56" y="250.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#0284C7">2</text>
+<text x="120" y="208" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#0284C7">TIBEB</text><text x="120" y="237" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Writes the questions</text>
+<text x="120" y="266" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">Each comes from a sentence in the file.</text>
+<text x="120" y="290" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">If it is not there, the question is deleted.</text>
+<path class="f" d="M56 422.0 V524.0" stroke="#047857" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="332" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="350" width="5" height="92" rx="2.5" fill="#7C3AED"/>
+<circle cx="56" cy="396.0" r="24" fill="#F8FAFF" stroke="#7C3AED" stroke-width="2.5"/><text x="56" y="404.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#7C3AED">3</text>
+<text x="120" y="362" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#7C3AED">TEACHER</text><text x="120" y="391" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Checks and publishes</text>
+<text x="120" y="420" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">Approves or edits the questions,</text>
+<text x="120" y="444" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">then picks the grade and section.</text>
+<path class="f" d="M56 576.0 V678.0" stroke="#047857" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="486" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="504" width="5" height="92" rx="2.5" fill="#047857"/>
+<circle cx="56" cy="550.0" r="24" fill="#F8FAFF" stroke="#047857" stroke-width="2.5"/><text x="56" y="558.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#047857">4</text>
+<text x="120" y="516" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#047857">HANA</text><text x="120" y="545" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Practises on her phone</text>
+<text x="120" y="574" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">Joins as a guest, with no email,</text>
+<text x="120" y="598" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">picks “Cell Division” and answers.</text>
+<path class="f" d="M56 730.0 V832.0" stroke="#047857" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="640" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="658" width="5" height="92" rx="2.5" fill="#047857"/>
+<circle cx="56" cy="704.0" r="24" fill="#F8FAFF" stroke="#047857" stroke-width="2.5"/><text x="56" y="712.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#047857">5</text>
+<text x="120" y="670" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#047857">HANA</text><text x="120" y="699" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Learns from mistakes</text>
+<text x="120" y="728" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">A wrong answer gets a short explanation.</text>
+<text x="120" y="752" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">It returns until she gets it right.</text>
+<path class="f" d="M56 884.0 V986.0" stroke="#7C3AED" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"/>
+<rect x="96" y="794" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="812" width="5" height="92" rx="2.5" fill="#047857"/>
+<circle cx="56" cy="858.0" r="24" fill="#F8FAFF" stroke="#047857" stroke-width="2.5"/><text x="56" y="866.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#047857">6</text>
+<text x="120" y="824" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#047857">HANA</text><text x="120" y="853" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Sees her progress</text>
+<text x="120" y="882" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">A meter rises with each question</text>
+<text x="120" y="906" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">she masters: Level 1 to Mastery.</text>
+<rect x="96" y="948" width="480" height="128" rx="18" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/><rect x="96" y="966" width="5" height="92" rx="2.5" fill="#7C3AED"/>
+<circle cx="56" cy="1012.0" r="24" fill="#F8FAFF" stroke="#7C3AED" stroke-width="2.5"/><text x="56" y="1020.0" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="23" font-weight="800" fill="#7C3AED">7</text>
+<text x="120" y="978" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2" fill="#7C3AED">TEACHER</text><text x="120" y="1007" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#0F172A">Sees what is hard</text>
+<text x="120" y="1036" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">Insights shows the most missed questions,</text>
+<text x="120" y="1060" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="18.5" fill="#475569">so it can be taught again before the exam.</text>
+</svg>
