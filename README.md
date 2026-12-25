@@ -336,7 +336,7 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 └── LICENSE     MIT, with a short note on names and branding
 ```
 
-Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit, and do not use the Tibeb KSS name to suggest your own work is the original.
+Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit.
 
 <br>
 
