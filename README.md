@@ -336,7 +336,7 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 └── LICENSE     All rights reserved, with permission for judges to evaluate
 ```
 
-© 2026 Joey Anley. All rights reserved. Hackathon judges and organizers may read, run, test and modify this project for evaluation. Any other use, copying or selling needs written permission. See [LICENSE](LICENSE).
+© 2026 Joey Anley. All rights reserved. Hackathon judges and organizers may read, run, test and modify this project for evaluation.
 
 <br>
 
