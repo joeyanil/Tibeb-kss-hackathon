@@ -298,15 +298,10 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <div align="center">
 
-| Area | Status |
-|---|---|
-| Student practice, mastery meter, Study Notes | ✅ Live |
-| Timed tests with server-kept time | ✅ Live |
-| Teacher upload, swipe review, chat editing, publishing | ✅ Live |
-| Teacher Insights with written summaries | ✅ Live |
-| Sign-up with email codes, password reset | ✅ Live |
-| Owner area: invite links, reports, management | ✅ Live |
-| Help chat for sign-up and support | ✅ Live |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/live-status-dark.svg">
+  <img alt="Live now: Student practice (Mastery meter and Study Notes); Timed tests (Time kept by the server); Teacher lessons (Upload, review, chat edits, publish); Teacher Insights (With written summaries); Accounts (Email codes and password reset); Owner area (Invite links, reports, management); Help chat (For sign-up and support)" src="art/live-status-light.svg" width="600" style="max-width:100%;height:auto">
+</picture>
 
 </div>
 
