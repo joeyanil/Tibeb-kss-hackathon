@@ -16,15 +16,105 @@
 
 <br>
 
-<sub><a href="#try-it">Try it</a> · <a href="#demo">Demo video</a> · <a href="#screenshots">Screenshots</a> · <a href="#how-it-works">How it works</a> · <a href="#architecture">Architecture</a> · <a href="#whats-live">What's live</a> · <a href="#developer">Developer</a></sub>
+<a href="https://youtu.be/hK8WynNKYj0">
+  <img src="media/tibeb-demo.gif" width="720" alt="A short preview of the Tibeb app. Tap to watch the introduction on YouTube.">
+</a>
+
+<br><br>
+
+<sub><a href="#problem">Why Tibeb</a> · <a href="#helps">How it helps</a> · <a href="#try-it">Try it</a> · <a href="#demo">Videos</a> · <a href="#screenshots">Screenshots</a> · <a href="#how-it-works">Features</a> · <a href="#journey">Built with AI</a> · <a href="#developer">Developer</a></sub>
 
 <br>
 
-<p>Tibeb KSS turns a teacher's own notes into practice questions for their students.<br>
-Every question quotes the teacher's file, and the server decides every result.<br>
+<h3>Turn a teacher's lesson into practice students can actually use</h3>
+
+<p>Students often read their notes but do not practise. Teachers rarely have time to write questions for every lesson.<br>
+Tibeb KSS takes the teacher's own file, writes checked practice questions from it, and shows the teacher<br>
+what the class still finds hard, before the exam.</p>
+
+<p><b>A real school problem, studied at Kilinto Secondary School.</b><br>
 Built solo by Joey Anley for the AIGEN Hackathon.</p>
 
 </div>
+
+<br>
+
+<a id="problem"></a>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-problem-dark.svg">
+  <img alt="The Problem" src="art/title-problem-light.svg" width="632" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+This project started with everyday revision at **Kilinto Secondary School**. Looking into it, I found four gaps:
+
+| Gap | What it means |
+|---|---|
+| **Passive revision** | Students read notes again and again, which feels like learning. |
+| **Little practice** | There are not enough questions on the exact lesson taught in class. |
+| **Late feedback** | The teacher often learns what was not understood only after the exam. |
+| **Open AI chatbots** | They can answer with things the teacher never taught. |
+
+**An example.** (Hana is made up to show the problem.)
+
+### Students read, but don't practise
+
+Hana has a biology test on Friday. She reads her notes on cell division three times and feels ready. In the test, she confuses *mitosis* with *meiosis*. She spent time reading, but never checked if she really understood.
+
+### Teachers don't have time to make questions
+
+Her teacher has many students and many lessons to prepare. Writing 20 good questions for every topic takes a long time. So the teacher may not find out what students didn't understand until the exam.
+
+### General chatbots may not match the lesson
+
+If Hana asks a general AI chatbot, it might teach things her teacher hasn't covered, or explain them differently from the class.
+
+<br>
+
+### Why I built it as a website
+
+- **Nothing to install.** It opens on any phone or computer.
+- **Light on weak school internet.**
+- **Free to run today**, using the free plans of its services, which have daily limits.
+- **The teacher stays in charge.** Questions come from the teacher's own file, and the teacher can edit or delete them.
+
+<br>
+
+<a id="helps"></a>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-helps-dark.svg">
+  <img alt="How It Helps" src="art/title-helps-light.svg" width="632" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+<div align="center">
+
+**From notes to mastery, one lesson from start to finish.**
+
+</div>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/flow-notes-to-mastery-dark.svg">
+  <img alt="1. The teacher uploads the lesson. 2. Tibeb writes questions from it and deletes any without a real source sentence. 3. The teacher checks and publishes. 4. Hana practises on her phone as a guest. 5. Wrong answers are explained and return until correct. 6. A meter shows progress from Level 1 to Mastery. 7. Insights shows the teacher the most missed questions before the exam." src="art/flow-notes-to-mastery-light.svg" width="600" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+> [!TIP]
+> A teacher can also add a **timed test**. Each student gets one try, and the server keeps the time.
+
+<br>
+
+### Where it can be useful
+
+- **Revision before tests and exams**, one lesson at a time.
+- **Homework practice** on a phone, with an explanation for every wrong answer.
+- **Lesson planning:** the teacher sees which ideas to teach again.
+- **Other subjects and schools:** any lesson with written notes can become practice.
+
+The next step is a three-week pilot with two or three teachers.
 
 <br>
 
@@ -32,18 +122,18 @@ Built solo by Joey Anley for the AIGEN Hackathon.</p>
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-tryit-dark.svg">
-  <img alt="Try It In Two Ways" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="How To Try Tibeb" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-**New to Tibeb?** [Watch how to use it](https://youtu.be/dFZxzjPfeCI) (1:40), then try either option.
+Choose the live website for the quickest look, or run your own copy to see every role.
 
 ### Option A. Use the live platform
 
 Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.workers.dev)** on a phone or computer.
 
 - **Student:** tap **Continue as a guest**, enter your name, gender and grade, then pick a topic. No account and no email. You can also sign up for a student account to try the whole process from the start.
-- **Teacher:** teacher accounts on the live site are invite-only, because the site is in early use at the school and holds real accounts. To try the teacher side, use Option B, which comes with a ready demo teacher.
+- **Teacher:** teacher accounts on the live site are invite-only, because the live site holds real accounts. To try the teacher side, use Option B, which comes with a ready demo teacher.
 - **Hackathon judges:** a live teacher login is included in our submission.
 
 ### Option B. Run your own copy (everything, including teacher and owner)
@@ -128,21 +218,6 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 
 <sub>The how-to video is recorded on a demo copy with sample data and uses an AI voice.</sub>
 
-<br><br>
-
-<a href="https://github.com/joeyanil/tibeb-kss-hackathon/blob/main/media/tibeb-intro-1080p.mp4">
-  <img src="media/tibeb-demo.gif" width="720" alt="Tibeb KSS app tour preview — click to watch the full video with sound">
-</a>
-
-<sub>Preview above plays automatically. Click it to open the full 1080p video with sound on GitHub.</sub>
-
-<a href="https://github.com/joeyanil/tibeb-kss-hackathon/raw/main/media/tibeb-intro-1080p.mp4">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/btn-download-dark.svg">
-  <img alt="Download the original 1080p video (MP4, 40 MB)" src="art/btn-download-light.svg" width="360" style="max-width:100%;height:auto">
-</picture>
-</a>
-
 </div>
 
 <br>
@@ -175,53 +250,6 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 </div>
 
 </div>
-
-<br>
-
-<a id="problem"></a>
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/title-problem-dark.svg">
-  <img alt="The Problem" src="art/title-problem-light.svg" width="632" style="max-width:100%;height:auto">
-</picture>
-</div>
-
-### Students read, but don't practise
-
-Hana has a biology test on Friday. She reads her notes on cell division three times and feels ready. In the test, she confuses *mitosis* with *meiosis*. She spent time reading, but never checked if she really understood.
-
-### Teachers don't have time to make questions
-
-Her teacher has many students and many lessons to prepare. Writing 20 good questions for every topic takes a long time. So the teacher may not find out what students didn't understand until the exam.
-
-### General chatbots may not match the lesson
-
-If Hana asks a general AI chatbot, it might teach things her teacher hasn't covered, or explain them differently from the class.
-
-<br>
-
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/title-helps-dark.svg">
-  <img alt="How It Helps" src="art/title-helps-light.svg" width="632" style="max-width:100%;height:auto">
-</picture>
-</div>
-
-<div align="center">
-
-**From notes to mastery, one lesson from start to finish.**
-
-</div>
-
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="art/flow-notes-to-mastery-dark.svg">
-  <img alt="1. The teacher uploads the lesson. 2. Tibeb writes questions from it and deletes any without a real source sentence. 3. The teacher checks and publishes. 4. Hana practises on her phone as a guest. 5. Wrong answers are explained and return until correct. 6. A meter shows progress from Level 1 to Mastery. 7. Insights shows the teacher the most missed questions before the exam." src="art/flow-notes-to-mastery-light.svg" width="600" style="max-width:100%;height:auto">
-</picture>
-</div>
-
-> [!TIP]
-> A teacher can also add a **timed test**. Each student gets one try, and the server keeps the time.
 
 <br>
 
@@ -311,6 +339,45 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <br>
 
+<a id="journey"></a>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/title-journey-dark.svg">
+  <img alt="Built In Five Days With AI" src="art/title-journey-light.svg" width="728" style="max-width:100%;height:auto">
+</picture>
+</div>
+
+I am the only developer. I used AI as my assistant: I decided what to build, checked the results and sent back what was wrong.
+
+**Day 1 · The problem and the design**
+- Used ChatGPT to study the revision problems at Kilinto Secondary School.
+- Planned the technology, database, screens and sign-in.
+- Set the main rule: questions must come from the teacher's own material.
+
+**Day 2 · The core**
+- Built the server, database, sign-in, teacher uploads and student practice with AI help.
+- Created the steps that turn PDF, Word, slides and photos into questions.
+- Added practice rounds, mastery tracking and instant explanations.
+
+**Day 3 · The screens**
+- Built the student practice screens and feedback.
+- Built the teacher's upload, lesson and Insights screens.
+- Joined everything into one app for phones and computers.
+
+**Day 4 · Trust and reliability**
+- Made the server check that each question's quote really is in the teacher's file.
+- Fixed scoring, mastery and unusual cases.
+- Chained three AI services, so one reaching its daily limit does not stop the app.
+
+**Day 5 · Polish and launch**
+- Improved the design, mastery meter and Insights.
+- Reviewed the AI checks, database, security and settings.
+- Put the app live on Cloudflare Workers and D1.
+
+The full story of how AI was used is in [How Tibeb KSS was built with AI](AI_BUILD_PROCESS.md).
+
+<br>
+
 <a id="whats-live"></a>
 <div align="center">
 <picture>
@@ -341,7 +408,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email. It is at an early stage, and a three-week school pilot is the next step. Lesson text is sent to the AI providers to write questions; student names are not. The demo uses only fictional accounts and data on your own computer.
+This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [How to try Tibeb](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email. It is at an early stage. Lesson text is sent to the AI providers to write questions; student names are not. The demo uses only fictional accounts and data on your own computer.
 
 ```text
 .
@@ -357,8 +424,6 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit.
 
 <br>
-
-Built with an AI coding assistant. See [how it was built](AI_BUILD_PROCESS.md).
 
 <a id="developer"></a>
 <div align="center">
