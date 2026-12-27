@@ -7,7 +7,12 @@
 
 <br><br>
 
-<b><a href="https://tibeb.kssedu.workers.dev">Live site</a></b> · <a href="https://youtu.be/dFZxzjPfeCI">How-to video</a> · <a href="#try-it">Run it yourself</a> · <a href="docs/Tibeb%20KSS%20-%20Proposal.pdf">Proposal</a> · <a href="docs/Tibeb%20KSS%20-%20Presentation.pptx">Presentation</a>
+<a href="https://tibeb.kssedu.workers.dev"><img src="https://img.shields.io/badge/LIVE_SITE-tibeb.kssedu.workers.dev-22C55E?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0B1020" alt="Live site"></a>
+<a href="https://youtu.be/dFZxzjPfeCI"><img src="https://img.shields.io/badge/HOW_TO_VIDEO-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0B1020" alt="How-to video on YouTube"></a>
+<a href="#try-it"><img src="https://img.shields.io/badge/RUN_IT_YOURSELF-one_command-F59E0B?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0B1020" alt="Run it yourself"></a>
+<br>
+<a href="docs/Tibeb%20KSS%20-%20Proposal.pdf"><img src="https://img.shields.io/badge/PROPOSAL-PDF-8B5CF6?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=0B1020" alt="Proposal PDF"></a>
+<a href="docs/Tibeb%20KSS%20-%20Presentation.pptx"><img src="https://img.shields.io/badge/PRESENTATION-PPTX-38BDF8?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white&labelColor=0B1020" alt="Presentation"></a>
 
 <br>
 
@@ -196,8 +201,18 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 
 <p><b>Watch on YouTube</b></p>
 
-<a href="https://youtu.be/dFZxzjPfeCI">How to use Tibeb (1:40)</a>: teacher and student<br>
-<a href="https://youtu.be/hK8WynNKYj0">Introducing Tibeb (0:40)</a>: short introduction
+<a href="https://youtu.be/dFZxzjPfeCI">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/btn-video-howto-dark.svg">
+  <img alt="Watch on YouTube: How to use Tibeb (1:40)" src="art/btn-video-howto-light.svg" width="360" style="max-width:100%;height:auto">
+</picture>
+</a>
+<a href="https://youtu.be/hK8WynNKYj0">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/btn-video-intro-dark.svg">
+  <img alt="Watch on YouTube: Introducing Tibeb (0:40)" src="art/btn-video-intro-light.svg" width="360" style="max-width:100%;height:auto">
+</picture>
+</a>
 
 <sub>The how-to video is recorded on a demo copy with sample data and uses an AI voice.</sub>
 
