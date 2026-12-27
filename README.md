@@ -8,6 +8,7 @@
 <br><br>
 
 <a href="https://tibeb.kssedu.workers.dev"><img src="https://img.shields.io/badge/LIVE_SITE-tibeb.kssedu.workers.dev-22C55E?style=for-the-badge&logo=cloudflare&logoColor=white&labelColor=0B1020" alt="Live site"></a>
+<a href="https://youtu.be/dFZxzjPfeCI"><img src="https://img.shields.io/badge/HOW_TO_VIDEO-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0B1020" alt="How-to video on YouTube"></a>
 <a href="#try-it"><img src="https://img.shields.io/badge/RUN_IT_YOURSELF-one_command-F59E0B?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=0B1020" alt="Run it yourself"></a>
 <br>
 <a href="docs/Tibeb%20KSS%20-%20Proposal.pdf"><img src="https://img.shields.io/badge/PROPOSAL-PDF-8B5CF6?style=for-the-badge&logo=adobeacrobatreader&logoColor=white&labelColor=0B1020" alt="Proposal PDF"></a>
@@ -35,16 +36,19 @@ Built solo by Joey Anley for the AIGEN Hackathon.</p>
 </picture>
 </div>
 
+**New to Tibeb?** [Watch how to use it](https://youtu.be/dFZxzjPfeCI) (1:40), then try either option.
+
 ### Option A. Use the live platform
 
 Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.workers.dev)** on a phone or computer.
 
 - **Student:** tap **Continue as a guest**, enter your name, gender and grade, then pick a topic. No account and no email. You can also sign up for a student account to try the whole process from the start.
-- **Teacher:** teacher accounts on the live site are invite-only, because it runs a real school pilot with real student and teacher data. To try the teacher side, use Option B, which comes with a ready demo teacher.
+- **Teacher:** teacher accounts on the live site are invite-only, because the site is in early use at the school and holds real accounts. To try the teacher side, use Option B, which comes with a ready demo teacher.
+- **Hackathon judges:** a live teacher login is included in our submission.
 
 ### Option B. Run your own copy (everything, including teacher and owner)
 
-One command, about a minute. It needs only [Node.js 20+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
+One command, about a minute. It needs only [Node.js 22.12+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
 
 **macOS / Linux**
 
@@ -106,6 +110,25 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 </div>
 
 <div align="center">
+
+<p><b>Watch on YouTube</b></p>
+
+<a href="https://youtu.be/dFZxzjPfeCI">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/btn-video-howto-dark.svg">
+  <img alt="Watch on YouTube: How to use Tibeb (1:40)" src="art/btn-video-howto-light.svg" width="360" style="max-width:100%;height:auto">
+</picture>
+</a>
+<a href="https://youtu.be/hK8WynNKYj0">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/btn-video-intro-dark.svg">
+  <img alt="Watch on YouTube: Introducing Tibeb (0:40)" src="art/btn-video-intro-light.svg" width="360" style="max-width:100%;height:auto">
+</picture>
+</a>
+
+<sub>The how-to video is recorded on a demo copy with sample data and uses an AI voice.</sub>
+
+<br><br>
 
 <a href="https://github.com/joeyanil/tibeb-kss-hackathon/blob/main/media/tibeb-intro-1080p.mp4">
   <img src="media/tibeb-demo.gif" width="720" alt="Tibeb KSS app tour preview — click to watch the full video with sound">
@@ -233,7 +256,7 @@ If Hana asks a general AI chatbot, it might teach things her teacher hasn't cove
 </picture>
 </div>
 
-Every generated question must carry a sentence copied **word-for-word** from the teacher's own uploaded file. The server checks the quote actually exists in the source — if it doesn't, the question is deleted automatically. The AI never grades anything; right/wrong, mastery, and test scores are all decided server-side. Text inside uploaded files is always treated as data, never as instructions.
+Every generated question must carry a sentence copied **word-for-word** from the teacher's own uploaded file. The server checks the quote actually exists in the source — if it doesn't, the question is deleted automatically (capitals, spacing and quote marks are ignored when matching). A second AI check then answers each new question without being told the marked answer, and the question is thrown away if the two disagree. AI can still make mistakes, so teachers review and can edit or delete questions. The AI never grades anything; right/wrong, mastery, and test scores are all decided server-side. Text inside uploaded files is always treated as data, never as instructions.
 
 <br>
 
@@ -245,7 +268,7 @@ Every generated question must carry a sentence copied **word-for-word** from the
 </picture>
 </div>
 
-A single Cloudflare Worker serves both the site and the API, with data in Cloudflare D1 — chosen to stay fast and free to run even on weak school internet. Question generation is chained across three AI providers (tried in order) so the app keeps working even if one free tier runs out for the day. Transactional email runs on a free provider tier. Everything is covered by an automated test suite that runs before every update.
+A single Cloudflare Worker serves both the site and the API, with data in Cloudflare D1 — chosen to stay fast and free to run even on weak school internet. Question generation is chained across three AI providers (tried in order) so the app keeps working even if one free tier runs out for the day. Transactional email runs on a free provider tier. An automated test suite covers the app and runs on GitHub for every change. It uses a built-in sample AI, not the live providers.
 
 <br>
 
@@ -318,7 +341,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email, for a school pilot. Student and teacher data never leave that live system, and the demo uses only fictional accounts and data on your own computer.
+This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [Try It Two Ways](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email. It is at an early stage, and a three-week school pilot is the next step. Lesson text is sent to the AI providers to write questions; student names are not. The demo uses only fictional accounts and data on your own computer.
 
 ```text
 .
@@ -334,6 +357,8 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit.
 
 <br>
+
+Built with an AI coding assistant. See [how it was built](AI_BUILD_PROCESS.md).
 
 <a id="developer"></a>
 <div align="center">

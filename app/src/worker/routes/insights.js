@@ -8,6 +8,25 @@ import * as P from '../ai/prompts.js';
 const who = (r, alias) => ({ id: alias[r.uid], name: (r.first_name || 'Student') + (r.last_name ? ' ' + r.last_name.charAt(0) + '.' : ''), section: r.section || '', grade: r.grade || null, stream: r.stream || null });
 const jparse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } };
 
+// The browser sends the counts. Every word that goes to the AI is replaced by the matching text from this teacher's own
+// lessons in the database, and anything that does not match is dropped, so no other text (such as a student's name) can get in.
+async function fromDatabase(env, teacherId, facts) {
+  const rows = (await env.DB.prepare(`SELECT l.title, q.concept, q.text, q.options, q.answer FROM lessons l JOIN questions q ON q.lesson_id = l.id WHERE l.teacher_id = ?`).bind(teacherId).all()).results;
+  const cut = (x, n) => String(x || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  facts.lessons = facts.lessons.filter(l => {
+    const mine = rows.filter(r => cut(r.title, 80) === l.lesson);
+    if (!mine.length) return false;
+    const concepts = new Set(mine.map(r => cut(r.concept, 60)).filter(Boolean).concat('Other questions'));
+    l.concepts = l.concepts.filter(c => concepts.has(c.name));
+    l.mostMissedQuestions = l.mostMissedQuestions.flatMap(m => {
+      const r = mine.find(x => cut(x.text, 160) === m.question); if (!r) return [];
+      const opts = jparse(r.options, []).map(o => cut(o, 80));
+      return [{ ...m, concept: cut(r.concept, 60), rightAnswer: opts[r.answer] || '', commonWrongAnswer: opts.includes(m.commonWrongAnswer) ? m.commonWrongAnswer : '' }];
+    });
+    return true;
+  });
+}
+
 export const routes = [
   // the answers to this teacher's lessons, in the shape the Insights page reads
   ['GET', '/api/insights/events', async ({ env, req }) => {
@@ -40,6 +59,7 @@ export const routes = [
       lessons: f.lessons.slice(0, 8).map(l => ({ lesson: str(l.lesson, 80), answers: num(l.answers), wrongAnswers: num(l.wrong), studentsWhoMissedSomething: num(l.studentsMissed),
         concepts: (Array.isArray(l.concepts) ? l.concepts : []).slice(0, 8).map(c => ({ name: str(c.name, 60), answers: num(c.answers), wrongAnswers: num(c.wrong), studentsWhoMissedIt: num(c.studentsMissed) })).filter(c => c.name),
         mostMissedQuestions: (Array.isArray(l.mostMissed) ? l.mostMissed : []).slice(0, 4).map(q => ({ question: str(q.question, 160), concept: str(q.concept, 60), wrongAnswers: num(q.wrong), answers: num(q.answers), commonWrongAnswer: str(q.commonWrongAnswer, 80), rightAnswer: str(q.rightAnswer, 80) })) })).filter(l => l.lesson) };
+    await fromDatabase(env, u.id, facts);
     if (facts.answers < 10 || !facts.lessons.length) fail(422, 'not_enough');
     const key = await sha256(u.id + JSON.stringify(facts)), hit = await env.DB.prepare('SELECT result FROM insight_cache WHERE key = ?').bind(key).first();
     if (hit) return json(JSON.parse(hit.result));

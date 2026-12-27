@@ -7,9 +7,9 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
   Write-Host "`n  Node.js is not installed.`n  Install the LTS version from https://nodejs.org, then run this command again.`n" -ForegroundColor Yellow
   return
 }
-$major = [int](node -p "process.versions.node.split('.')[0]")
-if ($major -lt 20) {
-  Write-Host "`n  Node.js 20 or newer is needed (you have $(node -v)).`n  Install the LTS version from https://nodejs.org, then run this command again.`n" -ForegroundColor Yellow
+node -e 'const [a,b]=process.versions.node.split(`.`).map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)'
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "`n  Node.js 22.12 or newer is needed (you have $(node -v)).`n  Install the LTS version from https://nodejs.org, then run this command again.`n" -ForegroundColor Yellow
   return
 }
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) 'tibeb-get.mjs'

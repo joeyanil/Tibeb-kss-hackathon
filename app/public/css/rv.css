@@ -70,7 +70,6 @@
 .rv-row .btn.gold{min-width:0}
 .rv-row .btn svg{flex:none}
 .rv-row .btn{font-size:14.5px;padding:0 12px}.rv-row{gap:8px}
-.rv-tag.k{right:auto;left:14px;transform:rotate(-6deg)}.rv-tag.d{left:auto;right:14px;transform:rotate(6deg)}
 /* in the real app */
 .rv{height:auto;min-height:0;margin-top:6px;padding-bottom:6px}
 .rv-stage{overflow:visible;flex:none;padding:4px 2px}

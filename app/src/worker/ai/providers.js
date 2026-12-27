@@ -1,4 +1,5 @@
-// The AI providers. Order comes from AI_ORDER (default: groq, then gemini, then Cloudflare's own AI).
+// The AI providers. Writing questions goes to the STRONGEST model first (CHAIN below), and moves down only if that one cannot answer.
+// Every other task skips the two strongest (STRONG): their free allowance is tiny, so it is kept for writing.
 // If one is out of free usage, busy, too slow, or returns something unusable, the next one is tried.
 // A provider with no key is skipped. Nothing here knows about lessons.
 
@@ -27,19 +28,20 @@ export function aiStatus(env) {
 // Spread the load: start from a different key each minute so two keys share the free usage.
 function ring(list) { const n = list.length, o = n ? Math.floor(Date.now() / 60000) % n : 0; return list.map((_, i) => list[(i + o) % n]); }
 
-// Models, best first. Each model has its OWN free limit, so when one is used up the next one still works.
-// Change them with the GROQ_MODELS / GEMINI_MODELS / CF_MODELS variables (comma separated). See docs/AI.md for why these.
-const MODELS = {
-  groq: 'openai/gpt-oss-120b,llama-3.3-70b-versatile',
-  gemini: 'gemini-3.5-flash-lite,gemini-3.8-flash',
-  cloudflare: '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
-};
-const modelsOf = (env, name) => String(env[name.toUpperCase().replace('CLOUDFLARE', 'CF') + '_MODELS'] || MODELS[name]).split(',').map(x => x.trim()).filter(Boolean);
+// Strongest first, across all providers. Each model has its OWN free limit, so when one is used up the next one still works.
+// Change the order with the AI_CHAIN variable ("provider:model, ..."). See docs/AI.md for why this order.
+const CHAIN = 'gemini:gemini-4-hydrogen,gemini:gemini-3.8-flash,groq:openai/gpt-oss-120b,gemini:gemini-3.5-flash-lite,groq:openai/gpt-oss-20b,cloudflare:@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+export const chainOf = env => String(env.AI_CHAIN || CHAIN).split(',').map(x => x.trim()).filter(Boolean).map(x => { const i = x.indexOf(':'); return { name: x.slice(0, i), model: x.slice(i + 1) }; });
+const STRONG = /hydrogen|3\.8-flash/;
+export const chainFor = (env, writing) => writing ? chainOf(env) : chainOf(env).filter(x => !STRONG.test(x.model));
+// photos: the everyday Gemini models first, a strong one only if they all fail (nothing else can read pictures). GEMINI_MODELS can replace them.
+const geminiModels = env => env.GEMINI_MODELS ? String(env.GEMINI_MODELS).split(',').map(x => x.trim()).filter(Boolean)
+  : chainOf(env).filter(x => x.name === 'gemini').map(x => x.model).sort((a, b) => STRONG.test(a) - STRONG.test(b));
 
 async function groq(env, { system, user, max }, key, model) {
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
-    body: JSON.stringify({ model, temperature: 0.3, max_tokens: /gpt-oss/.test(model) ? max * 2 : max, response_format: { type: 'json_object' }, ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}),
+    body: JSON.stringify({ model, temperature: 0.3, max_tokens: /gpt-oss/.test(model) ? max * 2 : max, response_format: { type: 'json_object' }, ...(/gpt-oss/.test(model) ? { reasoning_effort: 'medium' } : {}),
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
   });
   if (!r.ok) throw new Error('groq ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 300));
@@ -49,7 +51,7 @@ async function gemini(env, { system, user, max }, key, model) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
-      generationConfig: { temperature: 0.3, maxOutputTokens: max, responseMimeType: 'application/json' } })
+      generationConfig: { temperature: 0.3, maxOutputTokens: Math.max(8000, max * 4), responseMimeType: 'application/json' } })
   });
   if (!r.ok) throw new Error('gemini ' + r.status + ' ' + (await r.text().catch(() => '')).slice(0, 300));
   const j = await r.json(); return j.candidates[0].content.parts.map(p => p.text).join('');
@@ -64,7 +66,7 @@ async function cloudflare(env, { system, user, max }, _key, model) {
 const IMAGE_PROMPT = 'This is a photo or screenshot of a page from a school lesson. Write out ALL the text on it exactly as printed, in reading order: each heading on its own line, each bullet or numbered point on its own line. Describe every diagram, picture, chart, table or formula in plain words so a student could study from your description (for a table, list its rows). Do not add anything that is not on the page. Do not explain or comment. If the picture is too blurry to read, or has no lesson content, reply with exactly: UNREADABLE';
 export const imagesReady = env => env.AI_STUB === '1' || keysOf(env, 'GEMINI_API_KEY').length > 0;   // photos are read by Gemini only
 async function geminiImage(env, { mime, data }, tried) {
-  for (const key of ring(keysOf(env, 'GEMINI_API_KEY'))) for (const model of modelsOf(env, 'gemini')) {
+  for (const key of ring(keysOf(env, 'GEMINI_API_KEY'))) for (const model of geminiModels(env)) {
     try {
       const r = await withTimeout(fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST', headers: { 'x-goog-api-key': key, 'content-type': 'application/json' },
@@ -111,25 +113,27 @@ export async function aiLimit(env) {
   return { state: hit.length >= names.length ? 'out' : 'near', at, time: eatTime(at) };
 }
 
-// Ask for JSON. `check(json)` must return the cleaned result or throw. Returns {data, provider}.
-export async function askJson(env, { system, user, max = 3000, check }) {
-  const order = (env.AI_STUB === '1' ? 'stub' : env.AI_ORDER || 'groq,gemini,cloudflare').split(',').map(s => s.trim()).filter(Boolean);
-  const tried = [];
-  for (const name of order) {
+// Ask for JSON. `check(json)` must return the cleaned result or throw. Returns {data, provider}. `writing`: this call writes questions.
+export async function askJson(env, { system, user, max = 3000, check, writing = false }) {
+  const chain = env.AI_STUB === '1' ? [{ name: 'stub', model: '' }] : chainFor(env, writing);
+  const tried = [], worked = new Set(), limited = new Set();
+  for (const { name, model } of chain) {
     const p = PROVIDERS[name]; if (!p) continue;
-    const models = name === 'stub' ? [''] : modelsOf(env, name);
-    let n = 0, hitLimit = false;
+    let n = 0;
     for (const key of p.keys(env)) {
       n++;
-      for (const model of models) {
-        try {
-          const raw = await withTimeout(p.run(env, { system, user, max }, key, model), 40_000);
-          const data = check ? check(extractJson(raw)) : extractJson(raw);
-          return { data, provider: name + (model ? ':' + model.split('/').pop() : '') };
-        } catch (e) { if (LIMIT_RE.test(String(e.message || e))) { hitLimit = true; } tried.push(name + '#' + n + ' ' + model.split('/').pop() + ': ' + String(e.message || e).slice(0, 60)); }
+      try {
+        // the strong models think before they answer, so they get more time
+        const raw = await withTimeout(p.run(env, { system, user, max }, key, model), STRONG.test(model) ? 60_000 : 40_000);
+        const data = check ? check(extractJson(raw)) : extractJson(raw);
+        return { data, provider: name + (model ? ':' + model.split('/').pop() : '') };
+      } catch (e) {
+        const msg = String(e.message || e);
+        if (LIMIT_RE.test(msg)) limited.add(name); else if (!/ 404 /.test(msg)) worked.add(name);
+        tried.push(name + '#' + n + ' ' + model.split('/').pop() + ': ' + msg.slice(0, 60));
       }
     }
-    if (hitLimit) await markLimit(env, name);
   }
+  for (const name of limited) if (!worked.has(name)) await markLimit(env, name);   // only when none of that provider's models could be used
   throw new AiError(!tried.length ? 'ai_off' : (await aiLimit(env)).state === 'out' ? 'ai_limit' : 'ai_unavailable', tried);
 }

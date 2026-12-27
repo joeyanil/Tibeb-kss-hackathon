@@ -9,9 +9,8 @@ if ! command -v node >/dev/null 2>&1; then
   printf '\n  Node.js is not installed.\n  Install the LTS version from https://nodejs.org, then run this command again.\n\n' >&2
   exit 1
 fi
-MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-if [ "$MAJOR" -lt 20 ]; then
-  printf '\n  Node.js 20 or newer is needed (you have %s).\n  Install the LTS version from https://nodejs.org, then run this command again.\n\n' "$(node -v)" >&2
+if ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)'; then
+  printf '\n  Node.js 22.12 or newer is needed (you have %s).\n  Install the LTS version from https://nodejs.org, then run this command again.\n\n' "$(node -v)" >&2
   exit 1
 fi
 

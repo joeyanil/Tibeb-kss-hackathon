@@ -88,6 +88,12 @@ ok(L.questions.length >= 3, 'questions written: ' + L.questions.length);
 ok(L.questions.every(q => q.options.length === 4 && q.quote && q.hints), 'every question has 4 options, a quote and hints');
 ok(Object.values(L.job.steps).every(s => s.state === 'done'), 'every job step is done');
 ok(L.title && L.title !== '', 'the AI gave a title: ' + L.title);
+{ // a short file cannot fill a big request: the lesson still arrives, with what could be written
+  let q = await teacher.call('POST', '/api/lessons', undefined, form({ group: '9', subject: 'biology', sections: ['A'], count: 20 }));
+  let S = q.j; for (let i = 0; i < 90 && S.status === 'generating'; i++) { await sleep(700); S = (await teacher.call('GET', '/api/lessons/' + q.j.id)).j; }
+  ok(S.status === 'review' && S.questions.length > 0 && S.questions.length < 20 && S.short, 'a short file gives a shorter lesson, not a failed one: ' + S.status + ' ' + (S.failure || '') + ' ' + (S.questions || []).length);
+  await teacher.call('DELETE', '/api/lessons/' + q.j.id);
+}
 { // photos instead of a file: read one by one, then thrown away
   const jpg = () => new Blob([new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, ...Array(60).fill(7)])], { type: 'image/jpeg' });
   const pf = (n, meta) => { const f = new FormData(); for (let i = 0; i < n; i++) f.append('images', jpg(), 'p' + i + '.jpg'); f.append('meta', JSON.stringify(meta)); return f; };
@@ -240,9 +246,11 @@ r = await student.call('GET', '/api/insights/events'); ok(r.s === 403, 'a studen
 const t2 = new Client(); const inv2 = (await owner.call('POST', '/api/owner/invites')).j; await t2.call('POST', '/api/auth/teacher/signup', { token: inv2.token, email: 'other'+RUN+'@school.test', password: 'Correct-Horse-42' });
 r = await t2.call('GET', '/api/insights/events'); ok(r.j.length === 0, 'another teacher sees none of these answers');
 r = await t2.call('GET', '/api/lessons/' + lid); ok(r.s === 404, 'another teacher cannot open this lesson');
-const facts = { answers: 20, wrong: 12, students: 3, lessons: [{ lesson: 'Cells', answers: 20, wrong: 12, studentsMissed: 3, concepts: [{ name: 'Mitosis', answers: 11, wrong: 8, studentsMissed: 3 }], mostMissed: [] }] };
-r = await teacher.call('POST', '/api/insights/analyze', { facts }); ok(r.s === 200 && r.j.summary && r.j.lessons.every(l => l.lesson === 'Cells'), 'AI analysis reads wrong answers per lesson: ' + (r.j.summary || JSON.stringify(r.j)));
+const real = (await teacher.call('GET', '/api/lessons/' + lid)).j, title = (real.lesson || real).title;
+const facts = { answers: 20, wrong: 12, students: 3, lessons: [{ lesson: title, answers: 20, wrong: 12, studentsMissed: 3, concepts: [{ name: 'Mitosis', answers: 11, wrong: 8, studentsMissed: 3 }], mostMissed: [] }] };
+r = await teacher.call('POST', '/api/insights/analyze', { facts }); ok(r.s === 200 && r.j.summary && r.j.lessons.every(l => l.lesson === title), 'AI analysis reads wrong answers per lesson: ' + (r.j.summary || JSON.stringify(r.j)));
 const again = await teacher.call('POST', '/api/insights/analyze', { facts }); ok(JSON.stringify(again.j) === JSON.stringify(r.j), 'same counts are answered from the saved copy');
+r = await teacher.call('POST', '/api/insights/analyze', { facts: { ...facts, lessons: [{ ...facts.lessons[0], lesson: 'Abel Bekele' }] } }); ok(r.s === 422, 'text that is not from the teacher\'s own lessons never reaches the AI');
 r = await teacher.call('POST', '/api/insights/analyze', { facts: { ...facts, answers: 4 } }); ok(r.s === 422, 'too few answers: no AI call');
 
 console.log('7. accounts');

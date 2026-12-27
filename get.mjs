@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Tibeb KSS installer. Downloads (or updates) the self-hosted demo, installs it, and starts it.
-// Zero dependencies. Needs Node.js 20+.   Options: --dir <folder>  --reset  --no-open  --lan  --no-launch
+// Zero dependencies. Needs Node.js 22.12+.   Options: --dir <folder>  --reset  --no-open  --lan  --no-launch
 import { mkdirSync, rmSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { homedir, platform } from 'node:os';
@@ -85,8 +85,8 @@ async function main() {
   console.log('\n  ' + grad('╔╦╗╦╔╗ ╔═╗╔╗   ╦╔═╔═╗╔═╗') + '\n  ' + grad(' ║ ║╠╩╗║╣ ╠╩╗  ╠╩╗╚═╗╚═╗') + gray('    installer') + '\n  ' + grad(' ╩ ╩╚═╝╚═╝╚═╝  ╩ ╩╚═╝╚═╝') + '\n');
 
   await step('Checking your computer', async ctx => {
-    const major = Number(process.versions.node.split('.')[0]);
-    if (major < 20) throw new Fail(`Node.js 20 or newer is needed (you have ${process.versions.node}).`, 'Install the LTS version from https://nodejs.org and run this command again.');
+    const [major, minor] = process.versions.node.split('.').map(Number);
+    if (major < 22 || (major === 22 && minor < 12)) throw new Fail(`Node.js 22.12 or newer is needed (you have ${process.versions.node}).`, 'Install the LTS version from https://nodejs.org and run this command again.');
     try { mkdirSync(DIR, { recursive: true }); writeFileSync(join(DIR, '.write-test'), 'x'); rmSync(join(DIR, '.write-test')); }
     catch (e) { throw new Fail('Cannot write to ' + DIR + '.', 'Pick another folder with  --dir <folder>.'); }
     ctx.set({ note: `Node ${process.versions.node}  ·  ${platform()}  ·  ${DIR}` });

@@ -77,13 +77,13 @@ function pageHome(el, subjectId){
     var has = typeof t.mastery === 'number';
     var sub = mode === 'popular' ? esc(t.subjectName)+' · '+t.count+' questions' : t.count+' questions · '+esc(t.teacher);
     return withNote(t, '<button class="lrow" data-topic="'+t.id+'"><span class="tile2 '+t.cls+'" aria-hidden="true">'+ic(subIcon(t.subject))+'</span>'+
-      '<span class="meta"><span class="name">'+esc(t.title)+'</span><span class="sub">'+sub+(t.bestStreak >= 2 ? ' · best streak '+t.bestStreak : '')+'</span>'+
+      '<span class="meta"><span class="name">'+esc(t.title)+'</span><span class="sub">'+sub+'</span>'+
       '<span class="bar" style="display:block"><i style="width:'+(has ? t.mastery : 0)+'%"></i></span></span>'+
-      (has ? '<span class="pct num">'+t.mastery+'%</span>' : '<span class="go">'+ic('chev')+'</span>')+'</button>');
+      '<span class="rcol">'+fireHtml(t.bestStreak || 0, true)+(has ? '<span class="pct num">'+t.mastery+'%</span>' : '<span class="go">'+ic('chev')+'</span>')+'</span></button>');
   }
   function feature(t){
     var m = typeof t.mastery === 'number' ? t.mastery : 0;
-    return withNote(t, '<button class="feat" data-topic="'+t.id+'"><span class="tag">Suggested</span><span class="top"><span class="ft" aria-hidden="true">'+ic(subIcon(t.subject))+'</span>'+
+    return withNote(t, '<button class="feat" data-topic="'+t.id+'">'+(t.bestStreak > 0 ? '<span class="ft-fire">'+fireHtml(t.bestStreak, true)+'</span>' : '')+'<span class="tag">Suggested</span><span class="top"><span class="ft" aria-hidden="true">'+ic(subIcon(t.subject))+'</span>'+
       '<span class="meta"><b>'+esc(t.title)+'</b><small>'+esc(t.subjectName)+' · '+t.count+' questions</small></span>'+(typeof t.mastery === 'number' ? '<span class="fp num"><span class="cnt" data-to="'+m+'">'+m+'</span>%</span>' : '<span class="fp fnew">New</span>')+'</span>'+
       '<span class="fbar" role="img" aria-label="Your mastery '+m+' percent"><i style="width:'+m+'%"></i></span></button>');
   }
@@ -104,7 +104,7 @@ function pageHome(el, subjectId){
     if(!sub && d.subjects.length){
       if(cont){
         var cm = cont.mastery, lv = levelName(cm), tpl = d.topics.filter(function(t){ return typeof t.mastery === 'number' && t.id !== cont.id; });
-        hero = '<section class="hero" aria-label="Continue where you stopped">'+ORBS+'<p class="eyebrow">Where you stopped</p><h2 class="hh">'+esc(cont.title)+'</h2><p class="hs">'+esc(cont.subjectName)+' · '+esc(cont.teacher)+'</p>'+
+        hero = '<section class="hero" aria-label="Continue where you stopped">'+ORBS+''+(cont.bestStreak > 0 ? '<span class="h-fire">'+fireHtml(cont.bestStreak, true)+'</span>' : '')+'<p class="eyebrow">Where you stopped</p><h2 class="hh">'+esc(cont.title)+'</h2><p class="hs">'+esc(cont.subjectName)+' · '+esc(cont.teacher)+'</p>'+
           '<div class="hm"><div class="bar" role="img" aria-label="Your meter for this topic: '+cm+' percent"><i style="width:'+cm+'%"></i></div><b class="num"><span class="cnt" data-to="'+cm+'">'+cm+'</span><small>%</small></b></div>'+
           '<span class="hlvl">'+ic(cm >= 100 ? 'medal' : cm >= 70 ? 'star' : cm >= 40 ? 'target' : 'spark')+esc(lv)+'</span>'+
           '<div class="hrow"><button class="btn gold block" data-topic="'+cont.id+'">'+(cm >= 100 ? 'Practice again' : 'Continue')+' '+ic('arrow')+'</button></div></section>';

@@ -24,7 +24,7 @@ function pageProgress(el){
   function prow(t, note){
     var has = typeof t.mastery === 'number';
     return withNote(t, '<button class="lrow" data-topic="'+t.id+'"><span class="tile2 '+t.cls+'" aria-hidden="true">'+ic(subIcon(t.subject))+'</span><span class="meta"><span class="name">'+esc(t.title)+'</span><span class="sub">'+note+'</span>'+
-      (has ? '<span class="bar" style="display:block"><i style="width:'+t.mastery+'%"></i></span>' : '')+'</span>'+(has ? '<span class="pct num">'+t.mastery+'%</span>' : '<span class="go">'+ic('chev')+'</span>')+'</button>');
+      (has ? '<span class="bar" style="display:block"><i style="width:'+t.mastery+'%"></i></span>' : '')+'</span>'+'<span class="rcol">'+fireHtml(t.bestStreak || 0, true)+(has ? '<span class="pct num">'+t.mastery+'%</span>' : '<span class="go">'+ic('chev')+'</span>')+'</span></button>');
   }
   function draw(){
     var T = D.topics, started = T.filter(function(t){ return typeof t.mastery === 'number'; }), n = T.length;

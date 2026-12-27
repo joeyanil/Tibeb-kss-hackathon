@@ -392,3 +392,13 @@ html[data-theme=dark] .btn.bad-btn{color:#2b0a0a}
 
 .mz-t{margin:0 auto 14px;max-width:92%;font:700 14.5px/1.3 var(--font);color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .res .hero.mz .eyebrow{margin-bottom:6px}
+
+/* small flame: next to streak numbers and in the corner of a topic */
+.fire.sm{gap:3px;vertical-align:middle}.fire.sm svg{width:20px;height:20px}.fire.sm b{display:inline;font-size:inherit;line-height:1;color:inherit;margin:0}.fire.sm .sp{display:none}
+.fact .fire.sm,.stat .fire.sm{display:inline-flex;margin:0;font-size:24px;font-weight:800;color:#FF6A1A}.fact .fire.sm b,.stat .fire.sm b{color:var(--navy)}.fact .fire.sm.hot b,.stat .fire.sm.hot b{color:#B14CFF}
+html[data-theme=dark] .fact .fire.sm b,html[data-theme=dark] .stat .fire.sm b{color:var(--ink)}
+.lrow .rcol{display:flex;flex-direction:column;align-items:flex-end;align-self:stretch;justify-content:center;gap:8px;flex:none}
+.lrow .rcol .fire.sm{font-size:14px}.lrow .rcol .fire.sm svg{width:16px;height:16px}.lrow .rcol .fire.sm:not(:only-child){margin-bottom:auto}.lrow .rcol .fire.sm:not(:only-child)+*{margin-bottom:auto}
+.tp-hero,.feat{position:relative}.tp-hero>.tp-fire,.hero>.h-fire,.ft-fire{position:absolute;z-index:2;right:44px;top:14px;font-size:17px}.ft-fire{right:14px;top:10px;font-size:15px}
+.tp-fire .fire.sm,.h-fire .fire.sm{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px 6px 9px;color:#fff}
+

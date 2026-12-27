@@ -74,8 +74,32 @@ export function cleanQuestion(q) {
     return { concept: plain(q.concept).slice(0, L.concept), text, options, answer, why, quote };
   } catch (e) { return null; }
 }
-const askQuestions = (env, ctx, prompt) => askJson(env, { system: P.system(ctx), user: prompt, max: 3500,
+const teacherAsked = ctx => [ctx.teacherNote, ...ctx.instructions.slice(-5)].filter(Boolean).join(' | ');
+const askQuestions = (env, ctx, prompt) => askJson(env, { system: P.system(ctx), user: prompt, max: 3500, writing: true,
   check: j => { const a = Array.isArray(j.questions) ? j.questions : j.question ? [j.question] : []; const c = a.map(cleanQuestion).filter(Boolean); if (!c.length) throw new Error('no valid question'); return c; } });
+
+// ---- a second look at every new question: the AI is NOT told the marked answer and works it out from the sentences around the quote.
+// A question is kept only when it picks the same option. "None" or "more than one" throws the question away.
+// If this call cannot run, nothing is saved and the step is tried again later.
+function evidence(text, list) {
+  // found by position, not by line: PDF sentences often wrap over several lines
+  const flat = text.replace(/\s+/g, ' '), low = flat.toLowerCase().replace(/[‘’‛`´]/g, "'").replace(/[“”„]/g, '"').replace(/[–—‑]/g, '-'), spans = [];
+  for (const q of list) {
+    const k = norm(q.quote), i = low.indexOf(k);
+    if (i < 0) return windowFor(text, list.map(x => x.text + ' ' + x.quote).join(' '));
+    spans.push([Math.max(0, i - 700), Math.min(flat.length, i + k.length + 700)]);
+  }
+  const merged = [];
+  for (const x of spans.sort((a, b) => a[0] - b[0])) { const last = merged[merged.length - 1]; if (last && x[0] <= last[1]) last[1] = Math.max(last[1], x[1]); else merged.push(x); }
+  return merged.map(([a, b]) => flat.slice(a, b)).join('\n');
+}
+export async function answersHold(env, ctx, text, list) {
+  if (!list.length) return [];
+  const { data } = await askJson(env, { system: P.system(ctx), user: P.verify(evidence(text, list), list), max: 1500,
+    check: j => { if (!Array.isArray(j.answers)) throw new Error('no answers'); return j.answers; } });
+  const got = new Map(data.filter(x => x && Number.isInteger(x.i)).map(x => [x.i, Number(x.answer)]));
+  return list.map((q, i) => got.get(i) === q.answer);
+}
 
 async function insertQuestions(env, lessonId, list, twinOf, extraOf) {
   const pos = (await env.DB.prepare('SELECT COALESCE(MAX(pos), 0) AS m FROM questions WHERE lesson_id = ? AND twin_of IS NULL AND extra = 0').bind(lessonId).first()).m;
@@ -120,7 +144,7 @@ export const needExtra = (env, lessonId, limit) => env.DB.prepare('SELECT * FROM
 export async function makeExtras(env, l, ctx, text, rows) {
   if (!rows.length) return 0;
   const orig = rows.map(r => ({ id: r.id, concept: r.concept, text: r.text, options: JSON.parse(r.options), answer: r.answer, quote: r.quote }));
-  const { data } = await askJson(env, { system: P.system(ctx), user: P.extras(windowFor(text, orig.map(o => o.text).join(' ')), orig), max: 3500,
+  const { data } = await askJson(env, { system: P.system(ctx), user: P.extras(windowFor(text, orig.map(o => o.text).join(' ')), orig), max: 3500, writing: true,
     check: j => { if (!Array.isArray(j.extras)) throw new Error('no extras'); return j.extras; } });
   const taken = new Set((await env.DB.prepare('SELECT text FROM questions WHERE lesson_id = ?').bind(l.id).all()).results.map(r => norm(r.text)));
   const good = [], of = [];
@@ -131,8 +155,9 @@ export async function makeExtras(env, l, ctx, text, rows) {
     taken.add(norm(c.text)); good.push({ ...c, concept: o.concept || c.concept }); of.push(o.id);
   }
   for (let i = of.length - 1; i >= 0; i--) { const has = await env.DB.prepare('SELECT 1 AS x FROM questions WHERE extra_of = ?').bind(of[i]).first(); const still = await env.DB.prepare('SELECT 1 AS x FROM questions WHERE id = ?').bind(of[i]).first(); if (has || !still) { of.splice(i, 1); good.splice(i, 1); } }
-  if (good.length) await insertQuestions(env, l.id, good, null, of);
-  return good.length;
+  const holds = await answersHold(env, ctx, text, good), kept = good.filter((q, i) => holds[i]), keptOf = of.filter((x, i) => holds[i]);
+  if (kept.length) await insertQuestions(env, l.id, kept, null, keptOf);
+  return kept.length;
 }
 export async function refreshExtras(env, l) {
   if (!(await takeLock(env, 'x' + l.id, 90_000))) return false;
@@ -150,7 +175,7 @@ const sameOptions = (a, b) => { const x = new Set(a.map(norm)); return b.filter(
 export async function makeTwins(env, l, ctx, text, rows) {
   if (!rows.length) return 0;
   const orig = rows.map(r => ({ id: r.id, concept: r.concept, text: r.text, options: JSON.parse(r.options), answer: r.answer, quote: r.quote }));
-  const { data } = await askJson(env, { system: P.system(ctx), user: P.twins(windowFor(text, orig.map(o => o.text).join(' ')), orig), max: 3500,
+  const { data } = await askJson(env, { system: P.system(ctx), user: P.twins(windowFor(text, orig.map(o => o.text).join(' ')), orig), max: 3500, writing: true,
     check: j => { if (!Array.isArray(j.twins)) throw new Error('no twins'); return j.twins; } });
   const good = [], of = [];
   for (const t of data) {
@@ -161,8 +186,9 @@ export async function makeTwins(env, l, ctx, text, rows) {
   }
   // a question that got a twin while the AI was thinking (another run, or a teacher edit) is not given a second one
   for (let i = of.length - 1; i >= 0; i--) { const has = await env.DB.prepare('SELECT 1 AS x FROM questions WHERE twin_of = ?').bind(of[i]).first(); const still = await env.DB.prepare('SELECT 1 AS x FROM questions WHERE id = ?').bind(of[i]).first(); if (has || !still) { of.splice(i, 1); good.splice(i, 1); } }
-  if (good.length) await insertQuestions(env, l.id, good, of);
-  return good.length;
+  const holds = await answersHold(env, ctx, text, good), kept = good.filter((q, i) => holds[i]), keptOf = of.filter((x, i) => holds[i]);
+  if (kept.length) await insertQuestions(env, l.id, kept, keptOf);
+  return kept.length;
 }
 // originals that have no twin yet (new, changed, or the AI has not got to them)
 export const needTwin = (env, lessonId, limit) => env.DB.prepare('SELECT * FROM questions q WHERE q.lesson_id = ? AND q.twin_of IS NULL AND NOT EXISTS (SELECT 1 FROM questions t WHERE t.twin_of = q.id) ORDER BY q.pos LIMIT ?').bind(lessonId, limit).all().then(r => r.results);
@@ -174,7 +200,7 @@ async function takeLock(env, id, ms) {
   return r.meta.changes > 0;
 }
 export async function refreshTwins(env, l) {
-  if (!(await takeLock(env, l.id, 90_000))) return false;      // someone is already writing them: that run will finish the job
+  if (!(await takeLock(env, l.id, 300_000))) return false;      // someone is already writing them: that run will finish the job
   try {
     const ctx = await lessonContext(env, l), text = await lessonText(env, l.id);
     for (let i = 0; i < 4; i++) {
@@ -204,8 +230,8 @@ export const resetTwin = (env, qid) => env.DB.batch([
 export async function addQuestions(env, l, count, about) {
   const text = await lessonText(env, l.id), ctx = await lessonContext(env, l);
   const have = (await env.DB.prepare('SELECT text FROM questions WHERE lesson_id = ? AND twin_of IS NULL AND extra = 0').bind(l.id).all()).results.map(r => r.text);
-  const { data } = await askQuestions(env, ctx, P.write(windowFor(text, about), about || 'the whole lesson', count, have));
-  const ok = data.filter(q => sourceFound(q.quote, text)).slice(0, count);
+  const { data } = await askQuestions(env, ctx, P.write(windowFor(text, about), about || 'the whole lesson', count, have, teacherAsked(ctx)));
+  const found = data.filter(q => sourceFound(q.quote, text)).slice(0, count), holds = await answersHold(env, ctx, text, found), ok = found.filter((q, i) => holds[i]);
   if (!ok.length) return 0;
   const ids = await insertQuestions(env, l.id, ok);
   try { const rows = (await env.DB.prepare(`SELECT * FROM questions WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results; await writeHints(env, ctx, rows); } catch (e) {}
@@ -234,7 +260,7 @@ export async function rewriteQuestion(env, l, row, instruction) {
 // ---- the lock: only one worker moves a job at a time
 async function lock(env, id) {
   const r = await env.DB.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 0, ?, ?) ON CONFLICT(k) DO UPDATE SET locked_until = excluded.locked_until WHERE rate_limits.locked_until < ?')
-    .bind('job:' + id, now() + 45_000, now(), now()).run();
+    .bind('job:' + id, now() + 180_000, now(), now()).run();
   return r.meta.changes > 0;
 }
 const unlock = (env, id) => env.DB.prepare('DELETE FROM rate_limits WHERE k = ?').bind('job:' + id).run();
@@ -291,10 +317,17 @@ const UNITS = {
     const upTo = plan.slice(0, idx + 1).reduce((a, b) => a + b, 0), n = Math.max(1, Math.min(upTo - done, asked - done, 5)), c = cs[idx];
     const have = (await env.DB.prepare('SELECT text FROM questions WHERE lesson_id = ? AND twin_of IS NULL AND extra = 0').bind(l.id).all()).results.map(r => r.text);
     try {
-      const { data, provider } = await askQuestions(env, ctx, P.write(windowFor(text, c.name + ' ' + c.summary), c.name, n, have));
-      const ok = data.slice(0, n), ids = await insertQuestions(env, l.id, ok);
+      const { data, provider } = await askQuestions(env, ctx, P.write(windowFor(text, c.name + ' ' + c.summary), c.name, n, have, teacherAsked(ctx)));
+      const first = data.slice(0, n).filter(q => sourceFound(q.quote, text)), holds = await answersHold(env, ctx, text, first), ok = first.filter((q, i) => holds[i]);
+      if (ok.length < n) say(job, 'Left out ' + plural(n - ok.length, 'question', 'questions') + ' that could not be confirmed from your file.');
+      if (!ok.length) { job.dry++; return; }
+      const ids = await insertQuestions(env, l.id, ok);
       job.dry = 0; s.done = done + ids.length; s.note = c.name; say(job, 'Wrote ' + plural(ids.length, 'question', 'questions') + ' on “' + c.name + '”. (' + provider + ')');
-    } catch (e) { if (!(e instanceof AiError)) { job.dry++; return; } throw e; }
+    } catch (e) {
+      // an AI that answers with no usable question has run out of material: keep what is already written instead of failing the lesson
+      if (!(e instanceof AiError) || (done > 0 && (e.tried || []).some(t => t.includes('no valid question')))) { job.dry++; return; }
+      throw e;
+    }
   },
   async check(env, l, job, text) {
     const s = job.steps.check, rows = (await env.DB.prepare('SELECT id, text, quote FROM questions WHERE lesson_id = ? AND twin_of IS NULL AND extra = 0 ORDER BY pos').bind(l.id).all()).results;
@@ -311,9 +344,9 @@ const UNITS = {
     s.state = 'run'; s.total = total; job.extraTry = job.extraTry || {};
     const rows = (await needExtra(env, l.id, 60)).filter(r => (job.extraTry[r.id] || 0) < 3).slice(0, 4);
     const left = async () => total - (await needExtra(env, l.id, 500)).length;
-    if (!rows.length) { s.done = await left(); Object.assign(s, { state: 'done', note: s.done + ' of ' + total + ' have an extra' }); say(job, 'Wrote the extra questions.'); if (s.done < total) say(job, 'The AI could not write an extra for ' + plural(total - s.done, 'question', 'questions') + '.'); return; }
+    if (!rows.length) { s.done = await left(); Object.assign(s, { state: 'done', note: s.done + ' of ' + total + ' have an extra' }); say(job, 'Wrote the extra questions.'); if (s.done < total) say(job, 'Tibeb could not write an extra for ' + plural(total - s.done, 'question', 'questions') + '.'); return; }
     for (const r of rows) job.extraTry[r.id] = (job.extraTry[r.id] || 0) + 1;
-    try { await makeExtras(env, l, ctx, text, rows); } catch (e) { say(job, 'The AI did not answer while writing extra questions.'); }
+    try { await makeExtras(env, l, ctx, text, rows); } catch (e) { say(job, 'Tibeb did not answer while writing extra questions.'); }
     s.done = await left(); s.note = s.done + ' of ' + total + ' done';
   },
   async twins(env, l, job, text, ctx) {
@@ -323,7 +356,7 @@ const UNITS = {
     const left = async () => total - (await needTwin(env, l.id, 500)).length;
     if (!rows.length) { s.done = await left(); Object.assign(s, { state: 'done', note: s.done + ' of ' + total + ' have a twin' }); say(job, 'Wrote the twin questions.'); return; }
     for (const r of rows) job.twinTry[r.id] = (job.twinTry[r.id] || 0) + 1;
-    try { await makeTwins(env, l, ctx, text, rows); } catch (e) { say(job, 'The AI did not answer while writing twins.'); }
+    try { await makeTwins(env, l, ctx, text, rows); } catch (e) { say(job, 'Tibeb did not answer while writing twins.'); }
     s.done = await left(); s.note = s.done + ' of ' + total + ' done';
   },
   async hints(env, l, job, text, ctx) {

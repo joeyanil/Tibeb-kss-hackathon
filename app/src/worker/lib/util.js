@@ -57,7 +57,7 @@ export function direct(t) {
   let s = String(t == null ? '' : t).trim(); if (!s) return s;
   for (let i = 0; i < 3; i++) {
     s = s.replace(new RegExp('^(?:according to|based on|as (?:stated|said|mentioned|explained|described|shown) in|per|from|in)\\s+(?:the|this|your|our)\\s+' + SRC + '(?:\\s+provided)?\\s*,?\\s*', 'i'), '')
-         .replace(new RegExp('^(?:the|this|your|our)\\s+' + SRC + '\\s+(?:states?|says?|mentions?|explains?|describes?|notes?|tells us|shows?|teaches|defines?|indicates?|highlights?|points out|covers?|talks about)\\s*(?:that\\s*)?,?\\s*', 'i'), '');
+         .replace(new RegExp('^(?:the|this|your|our)\\s+' + SRC + '\\s+(?:states?|says?|mentions?|explains?|describes?|notes?|tells us|shows?|teaches|defines?|indicates?|highlights?|points out|covers?|talks about)\\s*(?:that\\s*)?[,:]?\\s*', 'i'), '');
   }
   s = s.replace(new RegExp(',?\\s*(?:as|according to)\\s+(?:stated |said |mentioned |explained |described )?(?:in )?(?:the|this|your|our)\\s+' + SRC + '\\b', 'gi'), '')
        .replace(new RegExp('\\b(?:the|this|your|our)\\s+' + SRC + '\\s+(?:states?|says?|mentions?|explains?|describes?)\\s+that\\s+', 'gi'), '');

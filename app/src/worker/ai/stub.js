@@ -34,6 +34,11 @@ export async function stub({ user }) {
     }
     return JSON.stringify(task === 'rewrite' ? { question: out[0] } : { questions: out });
   }
+  if (task === 'verify') {
+    const qs = JSON.parse(user.split('\n').find(l => l.startsWith('[{'))), flat = text.replace(/\s+/g, ' ');
+    return JSON.stringify({ answers: qs.map(q => { const s = q.text.replace(/^(?:(?:Fill in the missing word: |Which word belongs here\? |Complete this idea from the lesson: ))+/, '');
+      return { i: q.i, answer: s.includes('_____') ? q.options.findIndex(o => flat.includes(s.replace('_____', o))) : 0 }; }) });
+  }
   if (task === 'twins') {
     const qs = JSON.parse(user.split('\n').find(l => l.startsWith('[{'))), words = [...new Set(text.match(/[A-Za-z]{6,}/g) || [])];
     return JSON.stringify({ twins: qs.map(q => { const w = q.options.indexOf(q.right) >= 0 ? q.right : q.options[0], wrong = words.filter(x => !q.options.includes(x) && x.toLowerCase() !== w.toLowerCase()).slice(0, 3);

@@ -25,14 +25,14 @@ If it is not teaching material return: {"usable": false, "reason": "one plain se
 
 // the style of each new question: A (direct) and C (exam) take turns, so every idea gets both
 export const stylePlan = (n, have) => Array.from({ length: n }, (_, i) => ((have + i) % 2 === 0 ? 'A' : 'C'));
-export const write = (text, concept, n, existing) => `TASK:write
+export const write = (text, concept, n, existing, asked = '') => `TASK:write
 USED FOR: these become real practice questions that students answer on their phones. The teacher will read each one and can edit or delete it. The right answer, the quote and the "why" are shown to the student after they answer.
 LESSON TEXT:
 """
 ${text}
 """
 Write ${n} multiple-choice question${n === 1 ? '' : 's'} about this idea: "${concept}". Stay on this idea. Follow every rule in the brief.
-Styles, in this order: ${stylePlan(n, existing.length).map((x, i) => (i + 1) + '=' + (x === 'A' ? 'STYLE A (direct)' : 'STYLE C (exam: choose the type that fits the idea and the lesson)')).join(', ')}. Never write a story question.
+${asked ? 'THE TEACHER ASKED FOR THIS. Do it first: it comes before the style order below (but never break the source rule, the two styles or the limits): ' + asked + '\n' : ''}Styles, in this order: ${stylePlan(n, existing.length).map((x, i) => (i + 1) + '=' + (x === 'A' ? 'STYLE A (direct)' : 'STYLE C (exam: choose the type that fits the idea and the lesson)')).join(', ')}. Never write a story question.
 Fields:
 - "text": the question, a full sentence, at most ${L.question} characters, ends with a question mark or is a clear fill-in sentence with one blank written as _____.
 - "options": exactly 4 different strings, each at most ${L.option} characters, no letters or numbers in front.
@@ -112,6 +112,18 @@ Return JSON:
 {"overall": "ONE sentence, at most 140 characters: how the class is doing and the one idea that needs attention.",
  "summary": "At most 420 characters, 3 to 4 sentences: the main pattern first, then smaller ones, then ONE last sentence with a gentle suggestion for the teacher (for example 'A quick recap of X would clear up the biggest one.'). Only suggest something that follows from the wrong answers.",
  "lessons": [{"lesson": "title copied exactly from the facts", "overall": "ONE sentence about this lesson", "note": "At most 380 characters: which concepts in this lesson are missed and what students confuse, then one last gentle suggestion sentence."}]}`;
+
+// the second look at new questions. The marked answer is deliberately not sent.
+export const verify = (text, list) => `TASK:verify
+USED FOR: checking new practice questions before students see them.
+LESSON TEXT:
+"""
+${text}
+"""
+Answer each question yourself using ONLY the lesson text above. Positions start at 0. Give -1 if the text does not settle it, or if more than one option is right, or if none is right.
+Questions:
+${JSON.stringify(list.map((q, i) => ({ i, text: q.text, options: q.options })))}
+Return: {"answers": [{"i": 0, "answer": 2}]}`;
 
 // Insights does not need the lesson brief. It needs the platform, the privacy rule and the output rule.
 export const insightSystem = `You are the analyst inside Tibeb KSS, a school practice website where students in Ethiopia (Grade 9 to 12) practise multiple-choice questions made from their teacher's lessons. Your job is to study the students' wrong answers and tell the teacher, in a friendly human voice, where students struggle. You work only from the counted facts you are given, never see student names and never invent any. Use simple English that a busy teacher reads in seconds. Reply with ONE JSON object and nothing else.`;

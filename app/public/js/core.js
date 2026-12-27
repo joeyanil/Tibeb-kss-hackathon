@@ -238,7 +238,7 @@ function withNote(t, rowHtml){
   if(!t.hasNote) return rowHtml;
   return '<div class="trw">'+rowHtml+'<a class="tnote" href="/topic/'+encodeURIComponent(t.id)+'/note">'+ic('book')+'<span><b>Study Note</b> <small>Read it before you practise</small></span>'+ic('chev')+'</a></div>';
 }
-var APP = { version: '0.31.8', date:'20 December 2026' };
+var APP = { version: '0.34.0', date:'27 December 2026' };
 /* History: 0.1 student join + practice | 0.2 accounts, login, reset | 0.3 mastery levels + wrong-answer hints | 0.4 student profile and menus | 0.5 teacher invite links + sign-up | 0.6 teacher portal + classes from real school subject lists | 0.7 upload, AI questions with source quotes, review | 0.8 lessons reach students, chat with the AI, dropdown engine | 0.9 teacher insights from real answers, teacher pictures | 0.9.1 Insights redesigned around "what should I do next" | 0.9.2 removed explanations the screens do not need | 0.9.3 Tests got their own tab (timed, from the teacher's notes, one try, teacher sees results), profile menu close button, Insights redesigned | 0.9.4 swipe to close sheets, swipe between test questions, Insights lesson by lesson with concepts, questions and students  | 0.10 owner page for teacher invites, teacher header, plainer wording, orbs behind text  | 0.11 Insights rebuilt small and real: concepts students lack, AI analysis, students to check; sample students removed | 0.12 Insights: one summary card, every topic listed, each topic has its own AI findings page; copy rewritten for clarity | 0.13 merged your Insights (0.9.9) as the Insights page; profile menu on every main page; Tests intro; wrong-answer card shows only the explanation | 0.13 your Insights (0.9.9) is the Insights page; profile menu on every main page; Tests intro; wrong-answer card shows only the explanation | 0.14 upload and AI job run as real steps (bytes sent, paragraphs read, questions written and checked one by one, can resume); mastery rule: know every question in two rounds; missed questions come back */
 var AVIMG = { m1:'/img/av-m1.webp', m2:'/img/av-m2.webp', f1:'/img/av-f1.webp', f2:'/img/av-f2.webp' };
 AVIMG.tm = '/img/av-tm.webp'; AVIMG.tf = '/img/av-tf.webp';
@@ -275,3 +275,10 @@ function toast(msg){
   t.addEventListener('touchend', function(e){ if(!tx) return; var p = e.changedTouches[0]; if(Math.abs(p.clientX - tx.x) > 40 || p.clientY - tx.y < -24) off(); tx = null; }, { passive:true });
 }
 
+/* a flame with a streak number. In practice it starts from two; the small one (next to streak numbers and on topics) from one. It burns: the flame flickers, the glow breathes, two sparks rise. */
+function fireHtml(n, small){
+  if(n < (small ? 1 : 2)) return '';
+  return '<span class="fire'+(n >= 5 ? ' hot' : '')+(small ? ' sm' : '')+'" role="img" aria-label="'+(small ? 'Streak '+n : n+' right answers in a row')+'"><svg viewBox="5.5 0.5 13 21.5" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M12.6 1.5c.5 3.1-1 4.9-2.6 6.8C8.5 10.1 7 12 7 14.8 7 18.200 9.200 21 12 21s5-2.800 5-6.200c0-2-.8-3.600-1.900-4.800-.2 1.200-.8 2-1.700 2.400.7-3.900-.1-7.700-.8-10.900z"/><path class="f2" d="M12 21c-1.700 0-3-1.400-3-3.200 0-1.500 1-2.500 1.800-3.500.4-.5.800-1 1-1.700.9.900 3.200 2.600 3.200 5.200C15 19.600 13.700 21 12 21z"/><circle class="sp s1" cx="9" cy="6" r=".9"/><circle class="sp s2" cx="15.500" cy="7" r=".7"/></svg><b>'+n+'</b></span>';
+}
+/* a streak written as a number: with the small flame once it is 1 or more */
+function streakNum(n){ n = n || 0; return n > 0 ? fireHtml(n, true) : '0'; }

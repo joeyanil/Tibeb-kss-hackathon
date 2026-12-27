@@ -31,7 +31,6 @@
   "vars": {
     "SCHOOL_NAME": "Kilinto Secondary School",
     "SCHOOL_SHORT": "KSS",
-    "AI_ORDER": "groq,gemini,cloudflare",
     // Only used when BREVO_API_KEY is set. The sender must be verified in Brevo.
     "MAIL_FROM": "Tibeb KSS <you@example.com>"
   }

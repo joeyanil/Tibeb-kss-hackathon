@@ -77,6 +77,10 @@ function pageTeacherSetup(el){
     og.subjects.forEach(function(x){ if(x.k === 'cte'){ if(g.subjects.indexOf('cte') < 0) g.subjects.push('cte'); g.cte += (g.cte ? ', ' : '') + x.name; } else if(x.k === 'other'){ g.other = true; g.otherText += (g.otherText ? ', ' : '') + x.name; } else g.subjects.push(x.k); });
     S.groups[k] = g;
   });
+  /* first-time setup: what is typed is kept on this phone, so a reload or a trip to another app loses nothing */
+  var DRAFT = 'tibeb.tsetup', fresh = !old.first;
+  if(fresh) try { var dr = JSON.parse(localStorage.getItem(DRAFT) || 'null'); if(dr && dr.email === acc.email && Date.now() - dr.t < 864e5 * 7) S = dr.S; } catch(e){}
+  function draft(){ if(fresh) try { localStorage.setItem(DRAFT, JSON.stringify({ email:acc.email, t:Date.now(), S:S })); } catch(e){} }
   function chip(on, attr, label, sq){ return '<button type="button" class="tp-b'+(sq ? ' sq' : '')+'" role="checkbox" aria-checked="'+(on ? 'true' : 'false')+'" '+attr+'>'+ic('check')+label+'</button>'; }
   function sync(){ var keys = groupKeys(S); Object.keys(S.groups).forEach(function(k){ if(keys.indexOf(k) < 0) delete S.groups[k]; }); keys.forEach(function(k){ if(!S.groups[k]) S.groups[k] = { subjects:[], cte:'', other:false, otherText:'', sections:[] }; }); return keys; }
   function secLabel(g){ return g.sections.length ? g.sections.slice().sort().join(', ') : 'Choose sections'; }
@@ -118,7 +122,7 @@ function pageTeacherSetup(el){
     refresh();
   }
   function refresh(){
-    var pr = problem(); go_.classList.toggle('is-off', !!pr); go_.setAttribute('aria-disabled', pr ? 'true' : 'false'); $('#tpNeed', el).textContent = '';
+    draft(); var pr = problem(); go_.classList.toggle('is-off', !!pr); go_.setAttribute('aria-disabled', pr ? 'true' : 'false'); $('#tpNeed', el).textContent = '';
     var sum = $('#tpSum', el), keys = groupKeys(S);
     sum.innerHTML = pr ? '' : ic('info')+'<span>'+keys.map(function(k){ var g = S.groups[k]; return '<b>'+groupLabel(k)+'</b>: '+esc(groupSubjects(g).map(subjLabel).join(', '))+' ('+g.sections.length+(g.sections.length === 1 ? ' section' : ' sections')+')'; }).join('<br>')+'</span>';
     sum.style.display = pr ? 'none' : '';
@@ -145,7 +149,7 @@ function pageTeacherSetup(el){
     var out = { first:S.first.trim(), last:S.last.trim(), gender:S.gender, groups:{} };
     groupKeys(S).forEach(function(k){ out.groups[k] = { subjects:groupSubjects(S.groups[k]), sections:S.groups[k].sections.slice().sort() }; });
     busy = true; go_.disabled = true; go_.textContent = 'Saving…';
-    API.saveTeacherProfile(out).then(function(r){ if(!alive) return; store.data.account.profile = r.profile; store.save(); toast('Saved. Welcome, ' + r.profile.first + '.'); go('/t/'); })
+    API.saveTeacherProfile(out).then(function(r){ try { localStorage.removeItem(DRAFT); } catch(e){} if(!alive) return; store.data.account.profile = r.profile; store.save(); toast('Saved. Welcome, ' + r.profile.first + '.'); go('/t/'); })
     .catch(function(){ if(!alive) return; busy = false; go_.disabled = false; go_.innerHTML = 'Save and continue '+ic('arrow'); $('#tpErr', el).innerHTML = '<div class="err" style="margin-top:14px">'+ic('wifi')+'<span>We couldn’t save. Check your internet and try again.</span></div>'; });
   }
   el.addEventListener('click', onClick);
@@ -361,7 +365,7 @@ function pageAccount(el){
       '<h1 class="pname" tabindex="-1">'+esc(p.firstName+' '+p.lastName)+'</h1><p class="school">'+esc(SCHOOL.name)+'</p>'+
       '<div class="chips"><span class="chip dk">Grade '+esc(p.grade)+'</span>'+(p.stream && STREAMS[p.stream] ? '<span class="chip dk">'+STREAMS[p.stream].name+'</span>' : '')+'<span class="chip dk">Section '+esc(p.section)+'</span>'+(p.gender ? '<span class="chip dk">'+esc(p.gender)+'</span>' : '')+'</div>'+
       '<button class="btn light sm" data-act="look">'+ic('edit')+'Change my look</button></section>'+
-    '<div class="stats3"><div class="stat"><b class="num"><span class="cnt" data-to="'+st.n+'">'+st.n+'</span></b><span>Topics started</span></div><div class="stat"><b class="num"><span class="cnt" data-to="'+st.avg+'">'+st.avg+'</span>%</b><span>Grade mastery</span></div><div class="stat"><b class="num"><span class="cnt" data-to="'+(store.data.bestStreak || 0)+'">'+(store.data.bestStreak || 0)+'</span></b><span>Highest streak</span></div></div>'+
+    '<div class="stats3"><div class="stat"><b class="num"><span class="cnt" data-to="'+st.n+'">'+st.n+'</span></b><span>Topics started</span></div><div class="stat"><b class="num"><span class="cnt" data-to="'+st.avg+'">'+st.avg+'</span>%</b><span>Grade mastery</span></div><div class="stat"><b class="num">'+streakNum(store.data.bestStreak)+'</b><span>Highest streak</span></div></div>'+
     '<div class="sec-h"><h2>Student code</h2></div><div class="idc-code" style="box-shadow:var(--clay);background:var(--surface)"><span><b class="code">'+esc(store.data.guestId)+'</b></span><button class="btn ghost sm" data-act="copy" aria-label="Copy your student code">'+ic('copy')+'Copy</button></div>'+
     '<div class="sec-h"><h2>Settings</h2></div><div class="card setcard">'+prefHtml()+'</div>'+
     '<div class="sec-h"><h2>Your account</h2></div>'+accountBlock(acc)+

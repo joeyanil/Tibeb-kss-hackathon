@@ -21,9 +21,10 @@ const env = { GROQ_API_KEY: 'a', GROQ_API_KEY_2: 'b', GROQ_API_KEY_X: 'no', GEMI
 ok(keysOf(env, 'GROQ_API_KEY').join() === 'a,b', 'two Groq keys are found, a stray name is not');
 ok(keysOf(env, 'GEMINI_API_KEY').length === 0, 'a blank key counts as missing');
 ok(aiStatus({}).ready === false && aiStatus({ AI: {} }).ready === true && aiStatus({ AI: {} }).main === false, 'AI status: none / only Cloudflare');
-console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 { const { direct } = await import('../src/worker/lib/util.js');
-  const t = (a, b, m) => { if (direct(a) !== b) { console.log('FAIL', m, JSON.stringify(direct(a))); process.exitCode = 1; } };
+  const t = (a, b, m) => { if (direct(a) !== b) { console.log('FAIL', m, JSON.stringify(direct(a))); fails++; } };
+  t('The lesson says: Cells divide.', 'Cells divide.', 'a colon after the lead-in goes too');
   t('The lesson states that animals without a backbone are invertebrates, so that is the correct term.', 'Animals without a backbone are invertebrates, so that is the correct term.', 'lesson states');
   t('According to the notes, plants make food.', 'Plants make food.', 'according to');
   t('Think about what the nucleus controls.', 'Think about what the nucleus controls.', 'plain stays'); }
+console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);

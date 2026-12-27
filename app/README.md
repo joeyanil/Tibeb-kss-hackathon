@@ -4,7 +4,7 @@ The full platform: website, API, database migrations, AI lesson pipeline, tests 
 
 ## Run it on your computer
 
-Needs [Node.js 20+](https://nodejs.org).
+Needs [Node.js 22.12+](https://nodejs.org).
 
 ```bash
 npm install

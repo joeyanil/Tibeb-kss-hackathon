@@ -25,7 +25,7 @@ function aiContext(l){
 /* Tells the teacher / owner when the AI is not set up. `owner` adds the fix. */
 function aiBanner(owner){
   var a = CONFIG.ai; if(!a || a.main) return '';
-  var fix = owner ? ' Add <b>GROQ_API_KEY</b> (and <b>GROQ_API_KEY_2</b>, <b>GEMINI_API_KEY</b>) as secrets on the Worker in Cloudflare.' : ' Ask the school owner to add the AI keys.';
+  var fix = owner ? ' Add <b>GROQ_API_KEY</b> (and <b>GROQ_API_KEY_2</b>, <b>GEMINI_API_KEY</b>) as secrets on the Worker in Cloudflare.' : ' Ask the school owner to finish the setup.';
   if(!a.ready) return '<div class="err" role="alert" style="margin:14px 0">'+ic('info')+'<span><b>Tibeb is not set up.</b> Lessons can’t be turned into questions yet.'+fix+'</span></div>';
   return '<div class="warn" role="note" style="margin:14px 0">'+ic('info')+'<span><b>Tibeb is running on backup.</b> Questions will still be written, but with a small daily limit and lower quality.'+fix+'</span></div>';
 }

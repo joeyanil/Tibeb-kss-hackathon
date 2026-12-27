@@ -82,12 +82,12 @@ function pageTopic(el, id){
     var m = t.mastery, started = typeof m === 'number', pct = started ? m : 0, k = levelIdx(m);
     var label = !started ? 'Start practice' : m >= 100 ? 'Practice again' : 'Keep practicing';
     el.innerHTML = '<div class="page"><div class="tp-top"><a class="icon-btn" href="'+topicBack()+'" aria-label="Go back">'+ic('back')+'</a><span class="chip w">Grade '+esc(p.grade)+' · '+esc(t.subjectName)+'</span></div>'+
-      '<section class="hero tp-hero" aria-label="'+esc(t.title)+'">'+ORBS+'<p class="eyebrow">Your progress</p><h1 tabindex="-1">'+esc(t.title)+'</h1><p class="by">Teacher: '+esc(t.teacher)+' · '+t.count+' questions</p>'+
+      '<section class="hero tp-hero" aria-label="'+esc(t.title)+'">'+ORBS+(t.bestStreak > 0 ? '<span class="tp-fire">'+fireHtml(t.bestStreak, true)+'</span>' : '')+'<p class="eyebrow">Your progress</p><h1 tabindex="-1">'+esc(t.title)+'</h1><p class="by">Teacher: '+esc(t.teacher)+' · '+t.count+' questions</p>'+
       '<div class="big num"><span class="cnt" data-to="'+pct+'">'+pct+'</span><small>%</small></div>'+
       '<div class="bar" role="img" aria-label="Your mastery '+pct+' percent"><i style="width:'+pct+'%"></i></div>'+
       '<span class="lvl">'+esc(levelName(m))+'</span><p class="by" style="margin-top:10px">'+(started ? 'Mastery · ' + (t.sets.a.mastered + (t.sets.b ? t.sets.b.mastered : 0)) + ' of ' + (t.sets.a.total + (t.sets.b ? t.sets.b.total : 0)) + ' questions' : '')+'</p>'+
       (t.ready ? '<div class="hrow"><button class="btn gold block" data-act="start">'+label+' '+ic('arrow')+'</button></div>' : '<p class="by" style="margin-top:18px">Your teacher is still getting the questions ready.</p>')+'</section>'+
-      noteCardHtml(t)+'<div class="facts"><div class="fact"><b>'+t.perRound+'</b><span>New per round</span></div><div class="fact"><b>'+(t.bestStreak || 0)+'</b><span>Best streak</span></div><div class="fact"><b><span class="cnt" data-to="'+t.sessions+'">'+t.sessions+'</span></b><span>Rounds done</span></div></div>'+
+      noteCardHtml(t)+'<div class="facts"><div class="fact"><b>'+t.perRound+'</b><span>New per round</span></div><div class="fact"><b>'+streakNum(t.bestStreak)+'</b><span>Best streak</span></div><div class="fact"><b><span class="cnt" data-to="'+t.sessions+'">'+t.sessions+'</span></b><span>Rounds done</span></div></div>'+
       (t.ready ? '' : '<div class="card empty" style="margin-top:14px"><span class="tile" aria-hidden="true">'+ic('file')+'</span><h2 class="h1" style="font-size:20px">Questions are on the way</h2><p>Check back soon. Your teacher is still adding them.</p></div>')+
       setsHtml(t)+meterHtml(m)+'</div>';
     var h = $('.tp-hero h1', el); if(h) h.focus({ preventScroll:true });
@@ -136,12 +136,13 @@ function pagePractice(el, id){
   }
   function problem(kind){
     var notReady = kind === 'notready';
+    if(kind === 'gone'){ root.innerHTML = topBar('')+'<main class="pr-main"><div class="card empty" style="margin-top:30px"><span class="tile" aria-hidden="true">'+ic('info')+'</span><h1 class="h1" style="font-size:22px">This topic isn&rsquo;t here any more</h1><p>Your teacher may have taken it down.</p><a class="btn link" href="/">Back home</a></div></main>'; M.enter(root, '.pr-top,.card'); return; }
     root.innerHTML = topBar('')+'<main class="pr-main"><div class="card empty" style="margin-top:30px"><span class="tile" aria-hidden="true">'+ic(notReady ? 'file' : 'wifi')+'</span><h1 class="h1" style="font-size:22px">'+(notReady ? 'Questions are on the way' : 'We couldn&rsquo;t load your questions')+'</h1><p>'+(notReady ? 'Your teacher is still adding them. Check back soon.' : 'Check your internet and try again.')+'</p><div style="height:16px"></div>'+(notReady ? '' : '<button class="btn blue" data-act="reload">Try again</button> ')+'<a class="btn link" href="/topic/'+encodeURIComponent(id)+'">Back to topic</a></div></main>';
     M.enter(root, '.pr-top,.card');
   }
   function allDone(r){
     var set = r.set === 'b' ? 'Set 2' : 'Set 1';
-    root.innerHTML = topBar('')+'<main class="pr-main"><div class="card empty" style="margin-top:30px"><span class="tile" aria-hidden="true">'+ic('medal')+'</span><h1 class="h1" style="font-size:22px">'+set+' is complete</h1><p>You have mastered every question in this set.</p><div style="height:16px"></div><a class="btn gold" href="/topic/'+encodeURIComponent(id)+'">Back to topic</a></div></main>';
+    root.innerHTML = topBar('')+'<main class="pr-main"><div class="card empty" style="margin-top:30px"><span class="tile" aria-hidden="true">'+ic('medal')+'</span><h1 class="h1" style="font-size:22px">'+set+' is complete</h1><p>Every question in this set is at mastery.</p><div style="height:16px"></div><a class="btn gold" href="/topic/'+encodeURIComponent(id)+'">Back to topic</a></div></main>';
     M.enter(root, '.pr-top,.card');
   }
   function renderQ(first){
@@ -222,17 +223,12 @@ function pagePractice(el, id){
       homeCache = null; subjCache = {}; S.busy = false; S.ended = true; result(r);
     }).catch(function(){ if(!alive) return; S.busy = false; if(b) b.textContent = 'See my result'; toast('We couldn’t save your round. Check your internet and try again.'); S.over = false; if(!over && S.qs) S.checked = true; });
   }
-  /* a flame with the number of right answers in a row, from two. It burns: the flame flickers, the glow breathes, two sparks rise. */
-  function fireHtml(n){
-    if(n < 2) return '';
-    return '<span class="fire'+(n >= 5 ? ' hot' : '')+'" role="img" aria-label="'+n+' right answers in a row"><svg viewBox="5.5 0.5 13 21.5" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M12.6 1.5c.5 3.1-1 4.9-2.6 6.8C8.5 10.1 7 12 7 14.8 7 18.200 9.200 21 12 21s5-2.800 5-6.200c0-2-.8-3.600-1.900-4.800-.2 1.200-.8 2-1.700 2.400.7-3.900-.1-7.700-.8-10.900z"/><path class="f2" d="M12 21c-1.700 0-3-1.400-3-3.200 0-1.500 1-2.500 1.800-3.500.4-.5.800-1 1-1.700.9.900 3.200 2.600 3.200 5.200C15 19.600 13.700 21 12 21z"/><circle class="sp s1" cx="9" cy="6" r=".9"/><circle class="sp s2" cx="15.500" cy="7" r=".7"/></svg><b>'+n+'</b></span>';
-  }
   /* the card shown once, when a student's meter reaches 100% */
   function masteryDone(r){
     root.innerHTML = '<div class="res"><section class="hero mz" aria-label="Mastery reached">'+ORBS+'<span class="mz-medal" aria-hidden="true">'+ic('medal')+'</span><p class="eyebrow">Mastery reached</p><h1 class="mz-t" tabindex="-1">'+esc(S.title)+'</h1>'+
       '<div class="mrow"><span>Topic</span><span class="num"><span class="cnt" data-from="'+r.topicBefore+'" data-to="100">100</span><small>%</small></span></div>'+
       '<div class="bar" role="img" aria-label="Mastery 100 percent"><i style="width:100%"></i></div></section>'+
-      '<div class="facts"><div class="fact"><b>'+r.correct+'/'+r.total+'</b><span>This round</span></div><div class="fact"><b>'+S.maxStreak+'</b><span>Streak this round</span></div><div class="fact"><b>'+(r.bestStreak || 0)+'</b><span>Best streak</span></div></div>'+
+      '<div class="facts"><div class="fact"><b>'+r.correct+'/'+r.total+'</b><span>This round</span></div><div class="fact"><b>'+streakNum(S.maxStreak)+'</b><span>Streak this round</span></div><div class="fact"><b>'+streakNum(r.bestStreak)+'</b><span>Best streak</span></div></div>'+
       '<div class="res-act" id="mzAct"><a class="btn gold block" href="/topic/'+encodeURIComponent(id)+'">Back to topic '+ic('arrow')+'</a></div></div>';
     window.scrollTo(0, 0); var h = $('.mz-t', root); if(h) h.focus({ preventScroll:true });
     M.resultIn(root, { before:r.topicBefore, after:100, confetti:true });
@@ -252,7 +248,7 @@ function pagePractice(el, id){
       '<div class="mrow"><span>Topic</span><span style="display:flex;align-items:center;gap:10px">'+(gain > 0 ? '<span class="gain">+'+gain+'%</span>' : '')+'<span class="num"><span class="cnt" data-from="'+tb+'" data-to="'+ta+'">'+ta+'</span><small>%</small></span></span></div>'+
       '<div class="bar" role="img" aria-label="Your mastery is now '+ta+' percent"><i style="width:'+ta+'%"></i></div>'+
       (ka > kb ? '<p class="lvup">You reached <b>'+esc(LEVELS[ka].name)+'</b>.</p>' : '')+'</section>'+
-      '<div class="facts">'+timeRow+'<div class="fact"><b>'+S.maxStreak+'</b><span>Streak this round</span></div><div class="fact"><b>'+(r.bestStreak || 0)+'</b><span>Best streak</span></div></div>'+nextLine+
+      '<div class="facts">'+timeRow+'<div class="fact"><b>'+streakNum(S.maxStreak)+'</b><span>Streak this round</span></div><div class="fact"><b>'+streakNum(r.bestStreak)+'</b><span>Best streak</span></div></div>'+nextLine+
       (missed.length ? '<div class="sec-h"><h2>Worth another look</h2></div><div class="card">'+missed.map(function(x){ return '<div class="rv"><b>'+esc(x.q.text)+'</b><span class="a">'+esc(x.q.options[x.answer])+'</span><small>'+esc(x.why)+'</small></div>'; }).join('')+'</div>' : '')+
       '<div class="res-act">'+(r.left ? '<button class="btn gold block" type="button" data-act="again">Next round '+ic('arrow')+'</button>' : '')+'<a class="btn ghost block" href="/topic/'+encodeURIComponent(id)+'">Back to topic</a></div></div>';
     window.scrollTo(0, 0); var h = $('.res .hero', root); if(h) h.setAttribute('tabindex', '-1');
@@ -293,7 +289,7 @@ function pagePractice(el, id){
       if(r.done){ allDone(r); return; }
       S = { qs:r.questions, i:0, sel:null, checked:false, busy:false, results:[], streak:0, maxStreak:0, title:r.topic.title, set:r.set, due:Date.now() + Math.max(0, r.due - r.now), over:false, ended:false, carried:r.carried, fresh:r.fresh };
       renderQ(true); runTick();
-    }).catch(function(e){ if(!alive) return; problem(e && e.code === 'notready' ? 'notready' : 'offline'); });
+    }).catch(function(e){ if(!alive) return; problem(e && e.code === 'notready' ? 'notready' : e && e.code === 'missing' ? 'gone' : 'offline'); });
   }
   el.addEventListener('click', onClick); document.addEventListener('keydown', onKey); start();
   return function(){ alive = false; stopTick(); el.removeEventListener('click', onClick); document.removeEventListener('keydown', onKey); closeModal(true); };

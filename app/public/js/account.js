@@ -161,7 +161,7 @@ function sheetUI(o){
 function howMeterSheet(){
   sheetUI({ title:'How your meter works', html:
     '<p class="lead" style="margin-top:6px">Your meter shows how many questions of a topic you really know, from 0 to 100%.</p>'+
-    '<ul class="rules2"><li><span class="pl fl">'+ic('check')+'</span><span><b>Question mastery</b><small>Answer it right when it is asked in a round. A mastered question never comes back, and your meter never goes down.</small></span></li>'+
+    '<ul class="rules2"><li><span class="pl fl">'+ic('check')+'</span><span><b>Question mastery</b><small>Answer it right when it is asked in a round. Once a question is at mastery it never comes back, and your meter never goes down.</small></span></li>'+
     '<li><span class="pl fl">'+ic('medal')+'</span><span><b>Topic mastery</b><small>Reach mastery in all of Set 1 for 50%. Reach it in Set 2, the same facts in new words, for 100%.</small></span></li>'+
     '<li><span class="pl fl">'+ic('book')+'</span><span><b>A wrong answer</b><small>That question comes back in your next round, together with new ones, until you get it right. Each round also has a timer.</small></span></li>'+
     '<li><span class="pl fl">'+ic('target')+'</span><span><b>Tests do not move it</b><small>A test is a check. Your score goes to your teacher. Practice is what builds the meter.</small></span></li></ul>'+

@@ -4,7 +4,7 @@ Three ways to run Tibeb KSS, from quickest to most complete.
 
 | Goal | Time | Needs |
 |---|---|---|
-| [1. Try it on your computer](#1-try-it-on-your-computer) | 2 minutes | Node.js 20+ |
+| [1. Try it on your computer](#1-try-it-on-your-computer) | 2 minutes | Node.js 22.12+ |
 | [2. Run it locally with real AI](#2-run-locally-with-real-ai) | 5 minutes | A free Groq or Gemini key |
 | [3. Host it on your own Cloudflare account](#3-host-it-on-your-own-cloudflare-account) | 15 minutes | A free Cloudflare account |
 
@@ -17,7 +17,7 @@ Browser (phone or computer)
 Cloudflare Worker  ── serves the website (public/) and the API (/api/*)
         |
         +── D1 database (SQLite)          students, lessons, questions, progress
-        +── AI providers, tried in order   Groq → Gemini → Cloudflare Workers AI
+        +── AI providers, tried in order   strongest model first: Gemini → Groq → Cloudflare
         +── Email (optional)               Brevo
 ```
 
@@ -97,7 +97,7 @@ Open your address and sign in with the owner email and password. In the owner ar
 | `GOOGLE_CLIENT_ID` | secret | optional | Shows "Continue with Google" |
 | `SCHOOL_NAME`, `SCHOOL_SHORT` | `wrangler.jsonc` vars | yes | Shown in the app |
 | `MAIL_FROM` | `wrangler.jsonc` vars | with Brevo | Sender address, verified in Brevo |
-| `AI_ORDER` | `wrangler.jsonc` vars | no | Which AI providers to try, in order |
+| `AI_CHAIN` | `wrangler.jsonc` vars or the dashboard | no | Models to try, strongest first (`provider:model`, comma separated) |
 | `AI_STUB` | local only | no | Use the built-in sample writer. Never set in production |
 
 ### Deploy from GitHub on every push
@@ -134,7 +134,7 @@ npx wrangler d1 export tibeb-kss --remote --output backup.sql
 
 | Problem | Fix |
 |---|---|
-| `Node.js 20 or newer is needed` | Install the LTS version from [nodejs.org](https://nodejs.org) |
+| `Node.js 22.12 or newer is needed` | Install the LTS version from [nodejs.org](https://nodejs.org) |
 | Port 8787 is busy | The demo picks the next free port by itself. Or run `PORT=9000 npm run demo` |
 | First start is slow | The first start prepares the local runtime and can take up to a minute |
 | The terminal shows odd symbols | Use a modern terminal (Windows Terminal, macOS Terminal, iTerm2, any Linux terminal) |

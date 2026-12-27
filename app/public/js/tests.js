@@ -12,7 +12,7 @@ function pageTests(el){
   function skel(){ return '<div class="page"><header class="hd"><span style="flex:1"><span class="sk" style="width:90px;height:12px"></span><span class="sk" style="width:150px;height:24px;margin-top:8px"></span></span></header><div class="sk" style="height:190px;border-radius:28px;margin-top:18px"></div>'+rowSkeleton(3)+'</div>'; }
   function row(t){
     var b = t.status === 'done' ? '<span class="tbadge ok">'+t.last.correct+'/'+t.last.total+'</span>' : t.status === 'open' ? '<span class="tbadge live">Started</span>' : '<span class="tbadge">New</span>';
-    return '<button type="button" class="lrow trow tr-'+t.status+'" data-test="'+t.id+'"><span class="tile2 '+t.cls+'" aria-hidden="true">'+ic(subIcon(t.subject))+'</span><span class="meta"><span class="name">'+esc(t.title)+'</span><span class="sub">'+esc(t.subjectName)+' · '+t.size+' questions · '+t.minutes+' min</span></span>'+b+'</button>';
+    return '<button type="button" class="lrow tst-row tr-'+t.status+'" data-test="'+t.id+'"><span class="tile2 '+t.cls+'" aria-hidden="true">'+ic(subIcon(t.subject))+'</span><span class="meta"><span class="name">'+esc(t.title)+'</span><span class="sub">'+esc(t.subjectName)+' · '+t.size+' questions · '+t.minutes+' min</span></span>'+b+'</button>';
   }
   function draw(L){
     var todo = L.filter(function(t){ return t.status !== 'done'; }), done = L.filter(function(t){ return t.status === 'done'; });

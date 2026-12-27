@@ -11,8 +11,8 @@ const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1', FOR
 export function die(msg) { console.error('\n  ' + msg + '\n'); process.exit(1); }
 
 export function preflight() {
-  const major = Number(process.versions.node.split('.')[0]);
-  if (major < 20) die(`Node.js 20 or newer is needed (you have ${process.versions.node}). Get it at https://nodejs.org`);
+  const [major, minor] = process.versions.node.split('.').map(Number);
+  if (major < 22 || (major === 22 && minor < 12)) die(`Node.js 22.12 or newer is needed (you have ${process.versions.node}). Get it at https://nodejs.org`);
   if (!existsSync(wranglerBin)) die('The dependencies are not installed yet. Run:  npm install');
 }
 
