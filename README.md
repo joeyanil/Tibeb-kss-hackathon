@@ -372,7 +372,6 @@ I built Tibeb with GPT and Claude helping me.
 - Reviewed the AI checks, database, security and settings.
 - Put the app live on Cloudflare Workers and D1.
 
-The full story of how AI was used is in [How Tibeb KSS was built with AI](AI_BUILD_PROCESS.md).
 
 <br>
 
@@ -426,7 +425,6 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 ├── screenshots/            app and terminal screenshots
 ├── art/                    README graphics
 ├── .github/workflows/      runs the tests on every update
-├── AI_BUILD_PROCESS.md     how GPT and Claude helped
 ├── get.mjs                 the installer
 ├── install.sh              one-line install for macOS and Linux
 ├── install.ps1             one-line install for Windows
