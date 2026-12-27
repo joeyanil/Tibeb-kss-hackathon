@@ -33,7 +33,7 @@ Tibeb KSS takes the teacher's own file, writes checked practice questions from i
 what the class still finds hard, before the exam.</p>
 
 <p><b>A real school problem, studied at Kilinto Secondary School.</b><br>
-Built solo by Joey Anley for the AIGEN Hackathon.</p>
+Made for the AIGEN Hackathon.</p>
 
 </div>
 
@@ -347,7 +347,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 </picture>
 </div>
 
-I am the only developer. I used AI as my assistant: I decided what to build, checked the results and sent back what was wrong.
+I built Tibeb with GPT and Claude helping me.
 
 **Day 1 · The problem and the design**
 - Used ChatGPT to study the revision problems at Kilinto Secondary School.
@@ -412,16 +412,30 @@ This repo holds the **project documentation, proposal, presentation, and demo vi
 
 ```text
 .
-├── app/        the platform: website, API, migrations, tests, demo data
-├── docs/       proposal (PDF) and presentation (PPTX)
-├── media/      demo video and GIF
-├── screenshots/ app and terminal screenshots
-├── art/        README graphics
-├── get.mjs     the installer (install.sh and install.ps1 call it)
-└── LICENSE     MIT, with a short note on names and branding
+├── app/                    the platform
+│   ├── public/             website: pages, styles, scripts, images
+│   ├── src/worker/         API on Cloudflare Workers
+│   │   ├── routes/         sign-in, lessons, practice, tests, insights
+│   │   └── ai/             question writing and the source-sentence check
+│   ├── migrations/         database tables (Cloudflare D1)
+│   ├── test/               automated tests
+│   ├── scripts/            local demo and end-to-end test
+│   ├── demo-files/         sample lessons to upload
+│   ├── docs/AI.md          how the AI is used
+│   └── DEPLOY.md           how to host your own copy
+├── docs/                   proposal (PDF) and presentation (PPTX)
+├── media/                  demo video and GIF
+├── screenshots/            app and terminal screenshots
+├── art/                    README graphics
+├── .github/workflows/      runs the tests on every update
+├── AI_BUILD_PROCESS.md     how GPT and Claude helped
+├── get.mjs                 the installer
+├── install.sh              one-line install for macOS and Linux
+├── install.ps1             one-line install for Windows
+└── LICENSE                 MIT License
 ```
 
-Released under the [MIT licence](LICENSE). You are welcome to read, run and learn from it. Please keep the credit.
+Released under the [MIT License](LICENSE).
 
 <br>
 
@@ -433,7 +447,7 @@ Released under the [MIT licence](LICENSE). You are welcome to read, run and lear
 </picture>
 </div>
 
-Tibeb KSS is designed, built, and maintained solo by **Joey Anley**, a Grade 11 Web Design student — from the Cloudflare Worker backend and the question-generation pipeline to the student and teacher-facing UI. GitHub: [@joeyanil](https://github.com/joeyanil).
+Developed by: **Joey Anley** ([@joeyanil](https://github.com/joeyanil))
 
 <br>
 
