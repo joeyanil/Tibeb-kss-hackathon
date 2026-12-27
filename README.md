@@ -286,7 +286,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/architecture-dark.svg">
-  <img alt="Tibeb KSS full system architecture: students, teachers, owner and visitors reach one Cloudflare Worker with a security gate, an API router, an AI lesson pipeline, a cron job and a D1 database, which calls Groq, Gemini, Workers AI, Brevo and Google Sign-In" src="art/architecture-light.svg" width="760" style="max-width:100%;height:auto">
+  <img alt="Tibeb KSS full system architecture: students, teachers, owner and visitors reach one Cloudflare Worker with a security gate, an API router, an AI lesson pipeline, a cron job and a D1 database, which calls Gemini, Groq, Workers AI, Brevo and Google Sign-In" src="art/architecture-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
 
 <br><br>

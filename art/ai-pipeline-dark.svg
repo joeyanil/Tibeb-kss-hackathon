@@ -167,11 +167,11 @@
 <circle cx="58" cy="1534" r="18" fill="#F0ABFC" fill-opacity=".14" stroke="#F0ABFC" stroke-opacity=".5"/>
 <g transform="translate(47.5 1523.5) scale(0.875)" fill="none" stroke="#F0ABFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></g>
 <text x="88" y="1540" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="17" font-weight="700" fill="#E2E8F0" text-anchor="start">Provider fallback</text>
-<rect x="40" y="1564" width="64" height="28" rx="14.0" fill="#38BDF8" fill-opacity=".14" stroke="#38BDF8" stroke-opacity=".55"/>
-<text x="72.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="middle">Groq</text>
-<path d="M107 1578 H119" fill="none" stroke="#9AA7C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#ah-9AA7C0)"/>
-<rect x="124" y="1564" width="82" height="28" rx="14.0" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".55"/>
-<text x="165.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#8B5CF6" text-anchor="middle">Gemini</text>
+<rect x="40" y="1564" width="82" height="28" rx="14.0" fill="#38BDF8" fill-opacity=".14" stroke="#38BDF8" stroke-opacity=".55"/>
+<text x="81.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="middle">Gemini</text>
+<path d="M125 1578 H137" fill="none" stroke="#9AA7C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#ah-9AA7C0)"/>
+<rect x="142" y="1564" width="64" height="28" rx="14.0" fill="#8B5CF6" fill-opacity=".14" stroke="#8B5CF6" stroke-opacity=".55"/>
+<text x="174.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#8B5CF6" text-anchor="middle">Groq</text>
 <path d="M209 1578 H221" fill="none" stroke="#9AA7C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" marker-end="url(#ah-9AA7C0)"/>
 <rect x="232" y="1564" width="102" height="28" rx="14.0" fill="#F0ABFC" fill-opacity=".14" stroke="#F0ABFC" stroke-opacity=".55"/>
 <text x="283.0" y="1582.55" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="600" fill="#F0ABFC" text-anchor="middle">Workers AI</text>
