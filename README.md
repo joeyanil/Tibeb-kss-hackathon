@@ -502,6 +502,11 @@ Released under the [MIT License](LICENSE).
 
 Developed by: **Joey Anley** ([@joeyanil](https://github.com/joeyanil))
 
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/signature-dark.svg">
+  <img alt="Studying should mean answering, not only reading again. Signed, Joey." src="art/signature-light.svg" width="420">
+</picture></p>
+
 <br>
 
 <div align="center">
