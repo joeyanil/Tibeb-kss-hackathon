@@ -5,12 +5,24 @@
 set -eu
 URL="${TIBEB_GET_URL:-https://raw.githubusercontent.com/joeyanil/Tibeb-kss-hackathon/main/get.mjs}"
 
+# shows the one command that installs Node.js on this computer
+node_help() {
+  if [ "$(uname -s)" = Darwin ]; then
+    cmd='f=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep -o '\''node-v[0-9.]*\.pkg'\'') && curl -fLo "/tmp/$f" "https://nodejs.org/dist/latest-v24.x/$f" && sudo installer -pkg "/tmp/$f" -target /'
+  else
+    cmd='curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install 24'
+  fi
+  printf '  Install it with this one command, then run the Tibeb command again:\n\n    %s\n\n' "$cmd" >&2
+}
+
 if ! command -v node >/dev/null 2>&1; then
-  printf '\n  Node.js is not installed.\n  Install the LTS version from https://nodejs.org, then run this command again.\n\n' >&2
+  printf '\n  Node.js is not installed.\n' >&2
+  node_help
   exit 1
 fi
 if ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=12)?0:1)'; then
-  printf '\n  Node.js 22.12 or newer is needed (you have %s).\n  Install the LTS version from https://nodejs.org, then run this command again.\n\n' "$(node -v)" >&2
+  printf '\n  Node.js 22.12 or newer is needed (you have %s).\n' "$(node -v)" >&2
+  node_help
   exit 1
 fi
 

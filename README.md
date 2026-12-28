@@ -136,7 +136,37 @@ Nothing to install. Open **[tibeb.kssedu.workers.dev](https://tibeb.kssedu.worke
 
 ### Option B. Run your own copy (everything, including teacher and owner)
 
-One command, about a minute. It needs only [Node.js 22.12+](https://nodejs.org). No Cloudflare account, no API keys, no database to install.
+One command, about a minute. No Cloudflare account, no API keys, no database to install.
+
+#### Requirements
+
+- **Computer:** Windows 11 (64-bit Intel or AMD; Windows 10 may work), macOS 13.5 or newer, or 64-bit Linux such as Ubuntu 22.04 or newer
+- **Internet** for the first run
+- **Node.js 22.12 or newer**
+
+No Node.js, or an older one? Run the command for your computer, then continue below.
+
+Windows (PowerShell). Afterwards, close PowerShell and open it again:
+
+```powershell
+winget install -e --id OpenJS.NodeJS.24
+```
+
+macOS (it asks for your Mac password):
+
+```bash
+f=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep -o 'node-v[0-9.]*\.pkg') && curl -fLo "/tmp/$f" "https://nodejs.org/dist/latest-v24.x/$f" && sudo installer -pkg "/tmp/$f" -target /
+```
+
+Linux:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install 24
+```
+
+If your computer does not meet these, use [Option A](#option-a-use-the-live-platform).
+
+#### Run it
 
 **macOS / Linux**
 
