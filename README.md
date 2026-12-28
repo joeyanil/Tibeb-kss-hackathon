@@ -502,10 +502,14 @@ Released under the [MIT License](LICENSE).
 
 Developed by: **Joey Anley** ([@joeyanil](https://github.com/joeyanil))
 
+<p align="center"><picture><img src="art/divider.svg" alt="" width="720"></picture></p>
+
 <p align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/signature-dark.svg">
   <img alt="Studying should mean answering, not only reading again. Signed, Joey." src="art/signature-light.svg" width="420">
 </picture></p>
+
+<p align="center"><picture><img src="art/now-terminal.svg" alt="Terminal: Joey Anley, student developer. Building Tibeb. Next: a pilot with 2 to 3 teachers. Learning AI, security and motion design." width="520"></picture></p>
 
 <br>
 
