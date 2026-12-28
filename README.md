@@ -20,7 +20,7 @@
 
 <br><br>
 
-<sub><a href="#problem">Why Tibeb</a> · <a href="#helps">How it helps</a> · <a href="#try-it">Try it</a> · <a href="#demo">Videos</a> · <a href="#screenshots">Screenshots</a> · <a href="#how-it-works">Features</a> · <a href="#journey">Built with AI</a> · <a href="#developer">Developer</a></sub>
+<sub><a href="#problem">The Problem</a> · <a href="#helps">The Solution</a> · <a href="#try-it">Run Tibeb</a> · <a href="#demo">Videos</a> · <a href="#screenshots">Preview</a> · <a href="#how-it-works">Main Features</a> · <a href="#journey">Development</a> · <a href="#developer">About Me</a></sub>
 
 <br>
 
@@ -83,7 +83,7 @@ If Hana asks a general AI chatbot, it might teach things her teacher hasn't cove
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-helps-dark.svg">
-  <img alt="How It Helps" src="art/title-helps-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="The Solution" src="art/title-helps-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -120,7 +120,7 @@ The next step is a three-week pilot with two or three teachers.
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-tryit-dark.svg">
-  <img alt="How To Try Tibeb" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="Run Tibeb" src="art/title-tryit-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -164,7 +164,7 @@ f=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep -o 'no
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install 24
 ```
 
-#### Run Tibeb
+#### Start Tibeb
 
 **macOS / Linux**
 
@@ -221,7 +221,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-demo-dark.svg">
-  <img alt="Demo Video" src="art/title-demo-light.svg" width="600" style="max-width:100%;height:auto">
+  <img alt="Videos" src="art/title-demo-light.svg" width="600" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -252,7 +252,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-screenshots-dark.svg">
-  <img alt="Screenshots" src="art/title-screenshots-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="Preview" src="art/title-screenshots-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -283,7 +283,7 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-whatitdoes-dark.svg">
-  <img alt="What Tibeb Does" src="art/title-whatitdoes-light.svg" width="760" style="max-width:100%;height:auto">
+  <img alt="Main Features" src="art/title-whatitdoes-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -306,11 +306,21 @@ Prefer to read the code first? Everything is in [`app/`](app/). If the one-line 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-trust-dark.svg">
-  <img alt="Built On Trust" src="art/title-trust-light.svg" width="728" style="max-width:100%;height:auto">
+  <img alt="Safety" src="art/title-trust-light.svg" width="728" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-Every generated question must carry a sentence copied **word-for-word** from the teacher's own uploaded file. The server checks the quote actually exists in the source — if it doesn't, the question is deleted automatically (capitals, spacing and quote marks are ignored when matching). A second AI check then answers each new question without being told the marked answer, and the question is thrown away if the two disagree. AI can still make mistakes, so teachers review and can edit or delete questions. The AI never grades anything; right/wrong, mastery, and test scores are all decided server-side. Text inside uploaded files is always treated as data, never as instructions.
+**Questions come from the lesson**
+
+- Each question includes a sentence copied **word for word** from the teacher's file.
+- If that sentence isn't in the file, the question is deleted.
+- A second AI check answers the question on its own. If it disagrees, the question is removed.
+
+**People stay in control**
+
+- AI can make mistakes, so teachers can review, edit or delete any question.
+- AI never grades. The server decides answers, mastery and test scores.
+- Text inside an uploaded file is never treated as an instruction.
 
 <br>
 
@@ -318,11 +328,19 @@ Every generated question must carry a sentence copied **word-for-word** from the
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-howbuilt-dark.svg">
-  <img alt="How It's Built" src="art/title-howbuilt-light.svg" width="728" style="max-width:100%;height:auto">
+  <img alt="Tech Stack" src="art/title-howbuilt-light.svg" width="728" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-A single Cloudflare Worker serves both the site and the API, with data in Cloudflare D1 — chosen to stay fast and free to run even on weak school internet. Question generation is chained across three AI providers (tried in order) so the app keeps working even if one free tier runs out for the day. Transactional email runs on a free provider tier. An automated test suite covers the app and runs on GitHub for every change. It uses a built-in sample AI, not the live providers.
+| Part | What Tibeb uses |
+|---|---|
+| Website and server | One Cloudflare Worker |
+| Database | Cloudflare D1 |
+| AI | Gemini, Groq and Workers AI. If one is unavailable, the next takes over. |
+| Email | Brevo, free plan |
+| Tests | Run on GitHub for every change, using a sample AI |
+
+It is built to stay fast on weak school internet and free to run.
 
 <br>
 
@@ -369,7 +387,7 @@ A single Cloudflare Worker serves both the site and the API, with data in Cloudf
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-journey-dark.svg">
-  <img alt="Built In Five Days With AI" src="art/title-journey-light.svg" width="728" style="max-width:100%;height:auto">
+  <img alt="Development" src="art/title-journey-light.svg" width="728" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -407,7 +425,7 @@ I built Tibeb with GPT and Claude helping me.
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-live-dark.svg">
-  <img alt="What's Live" src="art/title-live-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="Project Status" src="art/title-live-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 
@@ -429,11 +447,22 @@ I built Tibeb with GPT and Claude helping me.
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-aboutrepo-dark.svg">
-  <img alt="About This Repo" src="art/title-aboutrepo-light.svg" width="760" style="max-width:100%;height:auto">
+  <img alt="Repository" src="art/title-aboutrepo-light.svg" width="760" style="max-width:100%;height:auto">
 </picture>
 </div>
 
-This repo holds the **project documentation, proposal, presentation, and demo video**, plus the **full source code** of the app in [`app/`](app/) with a one-command local demo (see [How to try Tibeb](#try-it)). The live platform runs the same code on Cloudflare with real AI and real email. It is at an early stage. Lesson text is sent to the AI providers to write questions; student names are not. The demo uses only fictional accounts and data on your own computer.
+**What's inside**
+
+- The full app code in [`app/`](app/)
+- A one-command local demo (see [Run Tibeb](#try-it))
+- The proposal, presentation and demo video
+
+**Good to know**
+
+- Tibeb is at an early stage.
+- The live site uses real AI and real email.
+- Lesson text is sent to AI providers to write questions. Student names are not.
+- The demo uses only made-up accounts and data, stored on your computer.
 
 ```text
 .
@@ -467,7 +496,7 @@ Released under the [MIT License](LICENSE).
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="art/title-developer-dark.svg">
-  <img alt="Developer" src="art/title-developer-light.svg" width="632" style="max-width:100%;height:auto">
+  <img alt="About Me" src="art/title-developer-light.svg" width="632" style="max-width:100%;height:auto">
 </picture>
 </div>
 

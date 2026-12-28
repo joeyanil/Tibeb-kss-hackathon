@@ -1,8 +1,8 @@
-<svg width="632" height="96" viewBox="0 0 632 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How To Try Tibeb">
+<svg width="632" height="96" viewBox="0 0 632 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Run Tibeb">
 <defs><linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2FF"/><stop offset="1" stop-color="#F8FAFF"/></linearGradient>
 <linearGradient id="accL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0284C7"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
 <filter id="glowL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<text x="316" y="58" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#0F172A">How To Try Tibeb</text>
+<text x="316" y="58" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="-1" fill="#0F172A">Run Tibeb</text>
 <rect x="316" y="74" width="200" height="4" rx="2" fill="url(#accL)"><animate attributeName="width" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.83333;0.93333;0.995;1" values="0;0;200;200;0;0;0"/><animate attributeName="x" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.83333;0.93333;0.995;1" values="316;316;216;216;316;316;316"/></rect>
 <g transform="translate(316 76)"><g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.2;0.53333;0.83333;0.995;1" values="-110 0;-110 0;110 0;-110 0;110 0;110 0;-110 0"/><circle r="6" fill="#7C3AED" filter="url(#glowL)"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" keyTimes="0;0.03333;0.1;0.8;0.9;0.995;1" values="0;0;1;1;0;0;0"/></circle></g></g>
 </svg>
