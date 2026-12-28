@@ -509,7 +509,7 @@ Developed by: **Joey Anley** ([@joeyanil](https://github.com/joeyanil))
   <img alt="Studying should mean answering, not only reading again. Signed, Joey." src="art/signature-light.svg" width="420">
 </picture></p>
 
-<p align="center"><picture><img src="art/terminal-now.svg" alt="Terminal: Joey Anley, student developer. Building Tibeb and DockerX. Researching local AI models and agents. Security: reverse engineering and CTFs. Next: a Tibeb pilot with 2 to 3 teachers." width="520"></picture></p>
+<p align="center"><picture><img src="art/terminal-profile.svg" alt="Terminal: Joey Anley, student developer. Building Tibeb and DockerX. Researching local AI models and agents. Security: reverse engineering and CTFs. Next: a Tibeb pilot with 2 to 3 teachers." width="520"></picture></p>
 
 <br>
 
