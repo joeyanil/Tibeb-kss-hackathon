@@ -1,6 +1,6 @@
 import { aiStatus } from '../ai/providers.js';
 import { HttpError, fail, json, body, str, int, email as vEmail, password as vPass, now, MIN, HOUR, DAY, rid, token, guestCode, sha256,
-  hashPassword, safeEqual, waitLeft, touch, lockLeft, miss, clearMiss, clearMissPrefix, allow } from '../lib/util.js';
+  hashPassword, safeEqual, claim, lockLeft, countTry, clearMiss, clearMissPrefix, allow } from '../lib/util.js';
 import { startSession, endSession, setCookie, clearCookie, requireUser, currentUser } from '../lib/auth.js';
 import { meView } from '../lib/people.js';
 import { sendMail, mailOn, emailLogo } from '../lib/mail.js';
@@ -55,14 +55,10 @@ const codeHash = (e, c) => sha256('code:' + e + ':' + c);
 // At most 4 code emails per address per day until the code is used. After that nothing is sent and nothing is shown:
 // the page behaves as before, and the last code that was sent keeps working.
 async function codeQuota(env, email) {
-  const k = 'codemail:' + email, r = await env.DB.prepare('SELECT n, locked_until FROM rate_limits WHERE k = ?').bind(k).first();
-  if (r && r.locked_until > now()) {
-    if (r.n >= 4) return false;
-    await env.DB.prepare('UPDATE rate_limits SET n = n + 1 WHERE k = ?').bind(k).run();
-    return true;
-  }
-  await env.DB.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 1, ?, ?) ON CONFLICT(k) DO UPDATE SET n = 1, locked_until = excluded.locked_until, at = excluded.at').bind(k, now() + DAY, now()).run();
-  return true;
+  const t = now(), r = await env.DB.prepare(`INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?1, 1, ?3, ?2)
+    ON CONFLICT(k) DO UPDATE SET n = CASE WHEN locked_until > ?2 THEN n + 1 ELSE 1 END, locked_until = CASE WHEN locked_until > ?2 THEN locked_until ELSE ?3 END, at = CASE WHEN locked_until > ?2 THEN at ELSE ?2 END
+    WHERE locked_until <= ?2 OR n < 4`).bind('codemail:' + email, t, t + DAY).run();
+  return r.meta.changes > 0;
 }
 async function sendCode(env, req, email, purpose, extra = {}) {
   if (!(await codeQuota(env, email))) return undefined;
@@ -75,11 +71,12 @@ async function sendCode(env, req, email, purpose, extra = {}) {
 async function checkCode(env, email, purpose, given) {
   const r = await env.DB.prepare('SELECT * FROM email_codes WHERE email = ? AND purpose = ?').bind(email, purpose).first();
   if (!r || r.expires_at < now()) fail(410, 'expired');
-  if (r.tries >= 5) { await env.DB.prepare('DELETE FROM email_codes WHERE email = ? AND purpose = ?').bind(email, purpose).run(); fail(429, 'too_many'); }
-  if (!safeEqual(await codeHash(email, String(given || '').replace(/\D/g, '').slice(0, 6)), r.code_hash)) {
-    await env.DB.prepare('UPDATE email_codes SET tries = tries + 1 WHERE email = ? AND purpose = ?').bind(email, purpose).run(); fail(400, 'bad_code');
-  }
-  await env.DB.prepare('DELETE FROM email_codes WHERE email = ? AND purpose = ?').bind(email, purpose).run();
+  // the guess is counted before it is compared: at most 5 are ever compared, even if they all arrive together
+  const counted = await env.DB.prepare('UPDATE email_codes SET tries = tries + 1 WHERE email = ? AND purpose = ? AND tries < 5').bind(email, purpose).run();
+  if (!counted.meta.changes) { await env.DB.prepare('DELETE FROM email_codes WHERE email = ? AND purpose = ?').bind(email, purpose).run(); fail(429, 'too_many'); }
+  if (!safeEqual(await codeHash(email, String(given || '').replace(/\D/g, '').slice(0, 6)), r.code_hash)) fail(400, 'bad_code');
+  const used = await env.DB.prepare('DELETE FROM email_codes WHERE email = ? AND purpose = ? AND code_hash = ?').bind(email, purpose, r.code_hash).run();
+  if (!used.meta.changes) fail(410, 'expired');                   // another request used this code a moment earlier
   await clearMiss(env.DB, 'codemail:' + email);
   return r;
 }
@@ -159,13 +156,14 @@ export const routes = [
     // A second, looser counter per address slows down someone trying many different emails.
     const b = await body(req), e = vEmail(b.email), key = 'login:' + e + ':' + ip(req), ipKey = 'loginip:' + ip(req);
     const left = Math.max(await lockLeft(env.DB, key), await lockLeft(env.DB, ipKey)); if (left) fail(429, 'locked', { wait: left });
+    if (!(await countTry(env.DB, key)) || !(await countTry(env.DB, ipKey, 60, 5 * MIN))) fail(429, 'locked', { wait: Math.max(1, await lockLeft(env.DB, key), await lockLeft(env.DB, ipKey)) });
     const u = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(e).first();
     // the same work is done whether or not the email exists, so the time taken tells nothing
     const given = typeof b.password === 'string' ? b.password.slice(0, 200) : '';
     const calc = (await hashPassword(given, u && u.pass_salt ? u.pass_salt : DUMMY_SALT)).hash;
     const ok = u && u.pass_hash && safeEqual(calc, u.pass_hash);
     // unknown email, Google-only account and wrong password all look the same from outside (same answer, same work, same time)
-    if (!ok) { await miss(env.DB, key); await miss(env.DB, ipKey, 60, 5 * MIN); fail(401, 'bad'); }
+    if (!ok) fail(401, 'bad');
     await clearMiss(env.DB, key); await clearMiss(env.DB, ipKey);
     return withSession(env, req, u);
   }],
@@ -211,15 +209,13 @@ export const routes = [
   ['POST', '/api/auth/verify/resend', async ({ env, req }) => {
     const u = await requireUser(env, req);
     if (!u.email || u.email_verified) return json({ ok: true });
-    const left = await waitLeft(env.DB, 'v:' + u.id, 45_000); if (left) fail(429, 'wait', { seconds: left });
-    await touch(env.DB, 'v:' + u.id); await sendVerify(env, req, u); return json({ ok: true });
+    const left = await claim(env.DB, 'v:' + u.id, 45_000); if (left) fail(429, 'wait', { seconds: left }); await sendVerify(env, req, u); return json({ ok: true });
   }],
 
   // ---- forgot password: the same answer for everyone
   ['POST', '/api/auth/forgot', async ({ env, req }) => {
     const e = vEmail((await body(req)).email);
-    const left = await waitLeft(env.DB, 'r:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
-    await touch(env.DB, 'r:' + e);
+    const left = await claim(env.DB, 'r:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const u = await env.DB.prepare('SELECT * FROM users WHERE email = ?').bind(e).first();
     if (u && u.pass_hash && mailOn(env)) {
       const t = await makeToken(env, u.id, 'reset', DAY);
@@ -257,18 +253,16 @@ export const routes = [
       const u = await newStudent(env, e, h.hash, h.salt), me = await meView(env, u);
       return withSession(env, req, u, { ...me, isNew: true, done: true });
     }
-    const left = await waitLeft(env.DB, 'j:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
-    await touch(env.DB, 'j:' + e);
+    const left = await claim(env.DB, 'j:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const dev = await sendCode(env, req, e, 'join', { hash: h.hash, salt: h.salt });
     return json({ sent: true, ...(dev ? { devCode: dev } : {}) });
   }],
   ['POST', '/api/auth/join/resend', async ({ env, req }) => {
     const e = vEmail((await body(req)).email);
     if (!(await allow(env.DB, 'join:' + ip(req), 12, HOUR))) fail(429, 'slow_down');
-    const left = await waitLeft(env.DB, 'j:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const r = await env.DB.prepare('SELECT pass_hash, pass_salt FROM email_codes WHERE email = ? AND purpose = \'join\'').bind(e).first();
     if (!r) fail(410, 'expired');
-    await touch(env.DB, 'j:' + e);
+    const left = await claim(env.DB, 'j:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const dev = await sendCode(env, req, e, 'join', { hash: r.pass_hash, salt: r.pass_salt });
     return json({ sent: true, ...(dev ? { devCode: dev } : {}) });
   }],
@@ -343,8 +337,7 @@ export const routes = [
       await claimInvite(env, b.token, inv, id, e, { verified: 1, provider: 'password', hash: h.hash, salt: h.salt, sub: null });
       return withSession(env, req, await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(id).first());
     }
-    const left = await waitLeft(env.DB, 'tj:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
-    await touch(env.DB, 'tj:' + e);
+    const left = await claim(env.DB, 'tj:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const dev = await sendCode(env, req, e, 'teacher', { hash: h.hash, salt: h.salt });
     return json({ sent: true, ...(dev ? { devCode: dev } : {}) });
   }],
@@ -352,10 +345,9 @@ export const routes = [
     const b = await body(req), e = vEmail(b.email);
     if (!(await allow(env.DB, 'tjoin:' + ip(req), 12, HOUR))) fail(429, 'slow_down');
     await findInvite(env, b.token);
-    const left = await waitLeft(env.DB, 'tj:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const r = await env.DB.prepare('SELECT pass_hash, pass_salt FROM email_codes WHERE email = ? AND purpose = \'teacher\'').bind(e).first();
     if (!r) fail(410, 'expired');
-    await touch(env.DB, 'tj:' + e);
+    const left = await claim(env.DB, 'tj:' + e, 45_000); if (left) fail(429, 'wait', { seconds: left });
     const dev = await sendCode(env, req, e, 'teacher', { hash: r.pass_hash, salt: r.pass_salt });
     return json({ sent: true, ...(dev ? { devCode: dev } : {}) });
   }],

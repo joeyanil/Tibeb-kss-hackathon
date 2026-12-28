@@ -13,7 +13,7 @@ import { askJson, AiError, readImageText, aiLimit } from './providers.js';
 import * as P from './prompts.js';
 import { LIMITS as L } from './brief.js';
 import { norm, sourceFound, paragraphs } from './extract.js';
-import { now, rid, str, allow, direct } from '../lib/util.js';
+import { now, rid, str, allow, direct, takeLock, freeLock } from '../lib/util.js';
 import { SUBJECT_NAMES, STREAMS } from '../lib/school.js';
 import { recalcLesson } from '../routes/student.js';
 import { refreshNote } from './notes.js';
@@ -160,14 +160,14 @@ export async function makeExtras(env, l, ctx, text, rows) {
   return kept.length;
 }
 export async function refreshExtras(env, l) {
-  if (!(await takeLock(env, 'x' + l.id, 90_000))) return false;
+  const held = await takeLock(env.DB, lockKey('x' + l.id), 90_000); if (!held) return false;
   try {
     const ctx = await lessonContext(env, l), text = await lessonText(env, l.id);
     for (let i = 0; i < 4; i++) { const ok = await untried(env, l.id, 'extraTry'); const rows = (await needExtra(env, l.id, 40)).filter(ok).slice(0, 4); if (!rows.length) break; await bumpTry(env, l.id, 'extraTry', rows.map(r => r.id)); if (!(await makeExtras(env, l, ctx, text, rows))) break; }
     const nh = (await env.DB.prepare('SELECT * FROM questions WHERE lesson_id = ? AND extra = 1 AND hints IS NULL LIMIT 4').bind(l.id).all()).results;
     if (nh.length) { try { await writeHints(env, ctx, nh); } catch (e) {} }
   } catch (e) { /* the cron tries again */ }
-  await env.DB.prepare('DELETE FROM rate_limits WHERE k = ?').bind(lockKey('x' + l.id)).run();
+  await freeLock(env.DB, lockKey('x' + l.id), held);
 }
 
 // ---- twins: one hidden twin for every question that has none. Returns how many were made.
@@ -194,13 +194,8 @@ export async function makeTwins(env, l, ctx, text, rows) {
 export const needTwin = (env, lessonId, limit) => env.DB.prepare('SELECT * FROM questions q WHERE q.lesson_id = ? AND q.twin_of IS NULL AND NOT EXISTS (SELECT 1 FROM questions t WHERE t.twin_of = q.id) ORDER BY q.pos LIMIT ?').bind(lessonId, limit).all().then(r => r.results);
 // only one run per lesson at a time: pressing "Try again" many times, a teacher edit and the cron cannot write the same twins twice
 const lockKey = id => 'twinlock:' + id;
-async function takeLock(env, id, ms) {
-  const r = await env.DB.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 1, ?, ?) ON CONFLICT(k) DO UPDATE SET locked_until = excluded.locked_until, at = excluded.at WHERE rate_limits.locked_until < ?')
-    .bind(lockKey(id), now() + ms, now(), now()).run();
-  return r.meta.changes > 0;
-}
 export async function refreshTwins(env, l) {
-  if (!(await takeLock(env, l.id, 300_000))) return false;      // someone is already writing them: that run will finish the job
+  const held = await takeLock(env.DB, lockKey(l.id), 300_000); if (!held) return false;      // someone is already writing them: that run will finish the job
   try {
     const ctx = await lessonContext(env, l), text = await lessonText(env, l.id);
     for (let i = 0; i < 4; i++) {
@@ -212,7 +207,7 @@ export async function refreshTwins(env, l) {
       if (!made) break;
     }
   } catch (e) { /* the cron tries again */ }
-  await env.DB.prepare('DELETE FROM rate_limits WHERE k = ?').bind(lockKey(l.id)).run();
+  await freeLock(env.DB, lockKey(l.id), held);
   const cur = await env.DB.prepare('SELECT status FROM lessons WHERE id = ?').bind(l.id).first();
   if (cur && cur.status === 'published') await recalcLesson(env, l.id);    // a new twin is new to every student, so their meters are worked out again
 }
@@ -258,12 +253,7 @@ export async function rewriteQuestion(env, l, row, instruction) {
 }
 
 // ---- the lock: only one worker moves a job at a time
-async function lock(env, id) {
-  const r = await env.DB.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 0, ?, ?) ON CONFLICT(k) DO UPDATE SET locked_until = excluded.locked_until WHERE rate_limits.locked_until < ?')
-    .bind('job:' + id, now() + 180_000, now(), now()).run();
-  return r.meta.changes > 0;
-}
-const unlock = (env, id) => env.DB.prepare('DELETE FROM rate_limits WHERE k = ?').bind('job:' + id).run();
+const lock = (env, id) => takeLock(env.DB, 'job:' + id, 180_000);
 const save = (env, id, job) => env.DB.prepare('UPDATE lessons SET job = ? WHERE id = ?').bind(JSON.stringify(job), id).run();
 
 const UNITS = {
@@ -404,7 +394,7 @@ async function finish(env, l, job) {
 
 // Moves a job forward for up to `budgetMs`. Safe to call many times, from the page or from the cron.
 export async function advance(env, id, budgetMs = 22_000) {
-  if (!(await lock(env, id))) return;
+  const held = await lock(env, id); if (!held) return;
   const t0 = now(); let l, job;
   try {
     l = await env.DB.prepare('SELECT * FROM lessons WHERE id = ?').bind(id).first();
@@ -433,7 +423,7 @@ export async function advance(env, id, budgetMs = 22_000) {
         await save(env, id, job); return;                     // the next poll or the cron tries again
       }
     }
-  } finally { await unlock(env, id); }
+  } finally { await freeLock(env.DB, 'job:' + id, held); }
 }
 export async function advanceStuck(env) {
   await env.DB.prepare("DELETE FROM lesson_images WHERE lesson_id IN (SELECT id FROM lessons WHERE status != 'generating')").run();       // photos are never kept

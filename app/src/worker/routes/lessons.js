@@ -1,5 +1,5 @@
 // The teacher's side: upload, watch the AI work, check the questions, talk to the AI, publish.
-import { json, body, fail, str, int, rid, now, allow, HOUR, waitLeft, touch, direct } from '../lib/util.js';
+import { json, body, fail, str, int, rid, now, allow, HOUR, direct } from '../lib/util.js';
 import { requireUser, requireVerified } from '../lib/auth.js';
 import { SUBJECT_NAMES, SECTIONS } from '../lib/school.js';
 import { teacherName } from '../lib/people.js';

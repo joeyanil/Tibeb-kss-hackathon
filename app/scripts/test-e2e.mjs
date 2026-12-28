@@ -13,4 +13,14 @@ migrate(STATE);
 const srv = startServer({ port: PORT, state: STATE, vars: { AI_STUB: '1', OWNER_EMAIL: OWNER.email, OWNER_PASSWORD: OWNER.password } });
 await waitUp(BASE, srv);
 const t = spawn(process.execPath, ['test/run.mjs'], { cwd: root, stdio: 'inherit', env: { ...process.env, BASE, OWNER_EMAIL: OWNER.email, OWNER_PASSWORD: OWNER.password } });
-t.on('exit', async code => { await stopServer(srv.proc); rmSync(STATE, { recursive: true, force: true }); process.exit(code ?? 1); });
+t.on('exit', async code => {
+  await stopServer(srv.proc);
+  if (code === 0) {                                  // a second, fresh server with the test mail switch: many requests at once must not pass a limit
+    rmSync(STATE, { recursive: true, force: true }); migrate(STATE);
+    const srv2 = startServer({ port: PORT, state: STATE, vars: { AI_STUB: '1', MAIL_STUB: '1' } });
+    await waitUp(BASE, srv2);
+    code = await new Promise(res => spawn(process.execPath, ['test/race.mjs'], { cwd: root, stdio: 'inherit', env: { ...process.env, BASE } }).on('exit', res));
+    await stopServer(srv2.proc);
+  }
+  rmSync(STATE, { recursive: true, force: true }); process.exit(code ?? 1);
+});

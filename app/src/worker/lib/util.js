@@ -96,32 +96,41 @@ export async function body(req) {
 }
 
 // ---- rate limits in D1. wait(): "once every N seconds". Used for reset mails, uploads, AI chat.
-export async function waitLeft(db, key, ms) {
+// Every limit below checks AND counts in one database statement, so many requests arriving together cannot all slip past it.
+// "Once every ms": returns 0 and starts the wait, or returns the seconds still to wait.
+export async function claim(db, key, ms) {
+  const t = now(), w = await db.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?1, 0, 0, ?2) ON CONFLICT(k) DO UPDATE SET at = ?2 WHERE ?2 - at >= ?3').bind(key, t, ms).run();
+  if (w.meta.changes > 0) return 0;
   const r = await db.prepare('SELECT at FROM rate_limits WHERE k = ?').bind(key).first();
-  const left = r ? Math.ceil((ms - (now() - r.at)) / 1000) : 0;
-  return left > 0 ? left : 0;
-}
-export async function touch(db, key) {
-  await db.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 0, 0, ?) ON CONFLICT(k) DO UPDATE SET at = excluded.at').bind(key, now()).run();
+  return Math.max(1, Math.ceil((ms - (t - (r ? r.at : t))) / 1000));
 }
 export async function lockLeft(db, key) {
   const r = await db.prepare('SELECT locked_until FROM rate_limits WHERE k = ?').bind(key).first();
   return r && r.locked_until > now() ? Math.ceil((r.locked_until - now()) / 1000) : 0;
 }
-// Wrong answers in a row: the 5th locks for 1 minute, and every wrong try after that doubles the lock (up to 15 minutes).
-// A right answer (clearMiss) starts it over. The count is NOT reset when the lock starts, so a patient attacker cannot stay at 5 tries a minute.
-export async function miss(db, key, max = 5, lockMs = MIN) {
-  const r = await db.prepare('SELECT n FROM rate_limits WHERE k = ?').bind(key).first();
-  const n = (r ? r.n : 0) + 1, lock = n >= max ? now() + Math.min(15 * MIN, lockMs * 2 ** Math.min(10, n - max)) : 0;
-  await db.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET n = excluded.n, locked_until = excluded.locked_until, at = excluded.at')
-    .bind(key, n, lock, now()).run();
+// Tries in a row: the 5th locks for 1 minute, and every try after that doubles the lock (up to 15 minutes).
+// The try is counted BEFORE the answer is checked; returns false when locked. A right answer (clearMiss) starts it over.
+// The count is NOT reset when the lock starts, so a patient attacker cannot stay at 5 tries a minute.
+export async function countTry(db, key, max = 5, lockMs = MIN) {
+  const r = await db.prepare(`INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?1, 1, CASE WHEN ?2 <= 1 THEN ?3 + ?4 ELSE 0 END, ?3)
+    ON CONFLICT(k) DO UPDATE SET n = n + 1, at = ?3, locked_until = CASE WHEN n + 1 >= ?2 THEN ?3 + MIN(?5, ?4 * (1 << MIN(10, n + 1 - ?2))) ELSE 0 END
+    WHERE locked_until <= ?3`).bind(key, max, now(), lockMs, 15 * MIN).run();
+  return r.meta.changes > 0;
 }
 export async function clearMiss(db, key) { await db.prepare('DELETE FROM rate_limits WHERE k = ?').bind(key).run(); }
 export async function clearMissPrefix(db, prefix) { await db.prepare('DELETE FROM rate_limits WHERE substr(k, 1, ?) = ?').bind(prefix.length, prefix).run(); }
 // A fixed window counter: allow() returns false when more than `max` calls were made in `windowMs`.
 export async function allow(db, key, max, windowMs) {
-  const t = now(), r = await db.prepare('SELECT n, at FROM rate_limits WHERE k = ?').bind(key).first();
-  if (!r || t - r.at > windowMs) { await db.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 1, 0, ?) ON CONFLICT(k) DO UPDATE SET n = 1, at = excluded.at').bind(key, t).run(); return true; }
-  if (r.n >= max) return false;
-  await db.prepare('UPDATE rate_limits SET n = n + 1 WHERE k = ?').bind(key).run(); return true;
+  const r = await db.prepare(`INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?1, 1, 0, ?2)
+    ON CONFLICT(k) DO UPDATE SET n = CASE WHEN ?2 - at > ?3 THEN 1 ELSE n + 1 END, at = CASE WHEN ?2 - at > ?3 THEN ?2 ELSE at END
+    WHERE ?2 - at > ?3 OR n < ?4`).bind(key, now(), windowMs, max).run();
+  return r.meta.changes > 0;
 }
+// A lock for one job at a time. takeLock returns a stamp (0 = someone else has it); freeLock only removes the lock if it is still ours,
+// so a slow run cannot remove the lock of the run that came after it.
+export async function takeLock(db, key, ms) {
+  const t = now(), until = t + ms;
+  const r = await db.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?1, 0, ?2, ?3) ON CONFLICT(k) DO UPDATE SET locked_until = ?2, at = ?3 WHERE locked_until < ?3').bind(key, until, t).run();
+  return r.meta.changes > 0 ? until : 0;
+}
+export const freeLock = (db, key, stamp) => db.prepare('DELETE FROM rate_limits WHERE k = ? AND locked_until = ?').bind(key, stamp).run();

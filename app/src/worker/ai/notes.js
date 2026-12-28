@@ -4,7 +4,7 @@
 import { askJson, AiError } from './providers.js';
 import * as P from './prompts.js';
 import { norm } from './extract.js';
-import { now, direct } from '../lib/util.js';
+import { now, direct, takeLock, freeLock } from '../lib/util.js';
 import { lessonContext, lessonText, windowFor, plain } from './pipeline.js';
 
 const jparse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } };
@@ -54,15 +54,9 @@ export const resetNote = (env, id, keep) => keep
   ? env.DB.prepare("UPDATE notes SET state = 'writing', tries = 0, body = NULL, updated_at = ? WHERE lesson_id = ?").bind(now(), id).run()
   : env.DB.prepare('DELETE FROM notes WHERE lesson_id = ?').bind(id).run();
 
-async function takeLock(env, id, ms) {
-  const r = await env.DB.prepare('INSERT INTO rate_limits (k, n, locked_until, at) VALUES (?, 1, ?, ?) ON CONFLICT(k) DO UPDATE SET locked_until = excluded.locked_until, at = excluded.at WHERE rate_limits.locked_until < ?')
-    .bind(LOCK(id), now() + ms, now(), now()).run();
-  return r.meta.changes > 0;
-}
-
 // Writes as many sections as the time allows. Safe to call again and again (page poll, cron): it carries on where it stopped.
 export async function refreshNote(env, l, budgetMs = 20_000) {
-  if (!(await takeLock(env, l.id, 70_000))) return;
+  const held = await takeLock(env.DB, LOCK(l.id), 70_000); if (!held) return;
   const t0 = now();
   try {
     let n = await noteRow(env, l.id);
@@ -101,5 +95,5 @@ export async function refreshNote(env, l, budgetMs = 20_000) {
     }
     if (tries >= 6) await env.DB.prepare("UPDATE notes SET state = 'failed', updated_at = ? WHERE lesson_id = ?").bind(now(), l.id).run();
   } catch (e) { /* the cron tries again */ }
-  finally { await env.DB.prepare('DELETE FROM rate_limits WHERE k = ?').bind(LOCK(l.id)).run(); }
+  finally { await freeLock(env.DB, LOCK(l.id), held); }
 }
