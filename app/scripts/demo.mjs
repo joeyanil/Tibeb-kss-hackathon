@@ -127,7 +127,7 @@ async function seed(report) {
     if (have.includes(les.title)) { done++; continue; }
     const f = new FormData();
     f.append('file', new Blob([readFileSync(join(root, 'demo-files', les.file))], { type: 'text/plain' }), les.file);
-    f.append('meta', JSON.stringify({ group: '9', subject: les.subject, sections: ['A', 'B'], count: 6, title: les.title }));
+    f.append('meta', JSON.stringify({ group: '9', subject: les.subject, sections: ['A', 'B'], count: 15, title: les.title }));
     const made = need(await teacher.call('POST', '/api/lessons', undefined, f), 'uploading ' + les.title);
     let L = made;
     for (let i = 0; i < 120 && L.status === 'generating'; i++) {
