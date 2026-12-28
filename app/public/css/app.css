@@ -399,6 +399,6 @@ html[data-theme=dark] .btn.bad-btn{color:#2b0a0a}
 html[data-theme=dark] .fact .fire.sm b,html[data-theme=dark] .stat .fire.sm b{color:var(--ink)}
 .lrow .rcol{display:flex;flex-direction:column;align-items:flex-end;align-self:stretch;justify-content:center;gap:8px;flex:none}
 .lrow .rcol .fire.sm{font-size:14px}.lrow .rcol .fire.sm svg{width:16px;height:16px}.lrow .rcol .fire.sm:not(:only-child){margin-bottom:auto}.lrow .rcol .fire.sm:not(:only-child)+*{margin-bottom:auto}
-.tp-hero,.feat{position:relative}.tp-hero>.tp-fire,.hero>.h-fire,.ft-fire{position:absolute;z-index:2;right:44px;top:14px;font-size:17px}.ft-fire{right:14px;top:10px;font-size:15px}
+.tp-hero,.feat{position:relative}.tp-hero>.tp-fire,.hero>.h-fire,.ft-fire{position:absolute;z-index:2;right:44px;top:14px;font-size:17px}.ft-fire{right:14px;top:10px;font-size:15px}.feat .tag{position:relative}.feat .tag .ft-fire{right:12px;top:50%;transform:translateY(-50%);letter-spacing:0;line-height:1}
 .tp-fire .fire.sm,.h-fire .fire.sm{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px 6px 9px;color:#fff}
 

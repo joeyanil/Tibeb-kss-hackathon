@@ -83,7 +83,7 @@ function pageHome(el, subjectId){
   }
   function feature(t){
     var m = typeof t.mastery === 'number' ? t.mastery : 0;
-    return withNote(t, '<button class="feat" data-topic="'+t.id+'">'+(t.bestStreak > 0 ? '<span class="ft-fire">'+fireHtml(t.bestStreak, true)+'</span>' : '')+'<span class="tag">Suggested</span><span class="top"><span class="ft" aria-hidden="true">'+ic(subIcon(t.subject))+'</span>'+
+    return withNote(t, '<button class="feat" data-topic="'+t.id+'">'+'<span class="tag">Suggested'+(t.bestStreak > 0 ? '<span class="ft-fire">'+fireHtml(t.bestStreak, true)+'</span>' : '')+'</span><span class="top"><span class="ft" aria-hidden="true">'+ic(subIcon(t.subject))+'</span>'+
       '<span class="meta"><b>'+esc(t.title)+'</b><small>'+esc(t.subjectName)+' · '+t.count+' questions</small></span>'+(typeof t.mastery === 'number' ? '<span class="fp num"><span class="cnt" data-to="'+m+'">'+m+'</span>%</span>' : '<span class="fp fnew">New</span>')+'</span>'+
       '<span class="fbar" role="img" aria-label="Your mastery '+m+' percent"><i style="width:'+m+'%"></i></span></button>');
   }
