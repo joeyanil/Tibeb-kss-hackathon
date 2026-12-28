@@ -170,7 +170,7 @@ function howMeterSheet(){
 function aboutSheet(){
   sheetUI({ title:'About Tibeb KSS', html:
     '<p class="lead" style="margin-top:6px">Tibeb KSS helps the students of Kilinto Secondary School practise any lesson until they know it.</p>'+
-    '<ul class="rules2"><li><span class="pl fl">'+ic('users')+'</span><span><b>Developed by 2019 G11 Students.</b></span></li></ul>'+
+    '<ul class="rules2"><li><span class="pl fl">'+ic('users')+'</span><span><b>Developed by Joey Anley, Kilinto Secondary School.</b></span></li></ul>'+
     '<p class="fine">Version '+APP.version+' · '+APP.date+'</p><div class="sh-act"><button class="btn ghost block" type="button" data-sh="close" data-first>Close</button></div>' });
 }
 function avatarSheet(){
