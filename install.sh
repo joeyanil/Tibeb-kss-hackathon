@@ -12,7 +12,7 @@ node_help() {
   else
     cmd='curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install 24'
   fi
-  printf '  Install it with this one command, then run the Tibeb command again:\n\n    %s\n\n' "$cmd" >&2
+  printf '  Install Node.js, then run Tibeb again:\n\n    %s\n\n' "$cmd" >&2
 }
 
 if ! command -v node >/dev/null 2>&1; then

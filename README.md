@@ -140,33 +140,31 @@ One command, about a minute. No Cloudflare account, no API keys, no database to 
 
 #### Requirements
 
-- **Computer:** Windows 11 (64-bit Intel or AMD; Windows 10 may work), macOS 13.5 or newer, or 64-bit Linux such as Ubuntu 22.04 or newer
-- **Internet** for the first run
-- **Node.js 22.12 or newer**
+- Windows 11, macOS 13.5+ or Ubuntu 22.04+
+- Node.js 22.12+
+- Internet
 
-No Node.js, or an older one? Run the command for your computer, then continue below.
+#### Install Node.js
 
-Windows (PowerShell). Afterwards, close PowerShell and open it again:
+**Windows** (then reopen PowerShell)
 
 ```powershell
 winget install -e --id OpenJS.NodeJS.24
 ```
 
-macOS (it asks for your Mac password):
+**macOS**
 
 ```bash
 f=$(curl -fsSL https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt | grep -o 'node-v[0-9.]*\.pkg') && curl -fLo "/tmp/$f" "https://nodejs.org/dist/latest-v24.x/$f" && sudo installer -pkg "/tmp/$f" -target /
 ```
 
-Linux:
+**Linux**
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash && . "$HOME/.nvm/nvm.sh" && nvm install 24
 ```
 
-If your computer does not meet these, use [Option A](#option-a-use-the-live-platform).
-
-#### Run it
+#### Run Tibeb
 
 **macOS / Linux**
 
